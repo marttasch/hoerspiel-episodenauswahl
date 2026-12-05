@@ -20,6 +20,18 @@ function Icon({ children, ...props }: IconProps) {
   );
 }
 
+/** Old radio with antenna, speaker and tuning scale (Suchlauf button). */
+export function RadioIcon(props: IconProps) {
+  return (
+    <Icon strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M6 8l11-5" />
+      <rect x="3" y="8" width="18" height="13" rx="2" />
+      <circle cx="8.5" cy="14.5" r="3" />
+      <path d="M14.5 12h3M14.5 14.5h3M14.5 17h3" />
+    </Icon>
+  );
+}
+
 /** Radio dial: circle with four short ticks (Zufall / Suchlauf). */
 export function DialIcon(props: IconProps) {
   return (

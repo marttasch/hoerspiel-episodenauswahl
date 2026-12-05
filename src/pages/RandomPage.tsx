@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { animate, motionValue, useReducedMotion } from 'motion/react';
-import { DialIcon } from '@/components/icons';
+import { RadioIcon } from '@/components/icons';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { EpisodesState } from '@/components/EpisodesState';
 import { Description } from '@/components/episode/Description';
@@ -223,7 +223,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
           className="label flex h-13 w-full items-center justify-between rounded-md bg-accent px-[18px] text-sm font-bold text-on-accent transition-opacity disabled:cursor-wait disabled:opacity-70"
         >
           Suchlauf starten
-          <DialIcon />
+          <RadioIcon width={28} height={28} />
         </button>
       </div>
 
