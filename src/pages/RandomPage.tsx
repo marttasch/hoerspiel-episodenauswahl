@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { animate, motionValue, useReducedMotion } from 'motion/react';
+import { animate, motion, motionValue, useReducedMotion } from 'motion/react';
 import { DialIcon, HeartIcon } from '@/components/icons';
 import { EpisodesState } from '@/components/EpisodesState';
 import { Dial } from '@/components/random/Dial';
@@ -9,11 +9,9 @@ import { StreamingLinks } from '@/components/StreamingLinks';
 import { pickRandomEpisode, randomCandidates } from '@/data/random';
 import { useResolvedTheme, useRouteSeries } from '@/hooks';
 import { displayTitle, formatDate } from '@/lib/format';
+import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/useAppStore';
 import type { Episode, SeriesConfig } from '@/types';
-
-/** Duration of the needle sweep in seconds. */
-export const SCAN_DURATION = 1.3;
 
 
 /** Zufall: random pick with the radio dial ("Suchlauf"). */
@@ -25,7 +23,7 @@ export function RandomPage() {
     <>
       <SymbolBackdrop symbol={series.symbol} />
       <section className="relative flex flex-col">
-        <div className="flex h-11 items-center">
+        <div className="flex h-12 items-center">
           <img
             src={resolved === 'dark' ? series.logo.onDark : series.logo.onLight}
             alt={series.name}
@@ -110,11 +108,11 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         update(to);
       } else {
         update(from);
-        const { keyframes, times } = scanPath(from, to);
+        const { keyframes, times, ease, duration } = scanPath(from, to);
         await animate(motionValue(from), keyframes, {
-          duration: SCAN_DURATION,
+          duration,
           times,
-          ease: ['easeInOut', 'easeInOut', 'easeInOut', 'easeOut'],
+          ease,
           onUpdate: update,
         });
       }
@@ -148,19 +146,27 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
 
   return (
     <div className="relative flex flex-col">
-      {/* Sits in the header row above (h-11), opposite the series logo. */}
+      {/* Sits in the header row above (h-12), opposite the series logo. */}
       <button
         type="button"
         onClick={() => shown && toggleFavorite(series.id, shown.id)}
         disabled={!shown || scanning}
         aria-pressed={isFavorite}
         aria-label={isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
-        className={
-          'absolute -top-11 right-0 flex size-11 items-center justify-center rounded-md border border-edge bg-glass backdrop-blur-sm transition-colors disabled:opacity-50 ' +
-          (isFavorite ? 'text-accent' : 'text-text')
-        }
+        className={cn(
+          'absolute -top-12 right-0 flex size-12 items-center justify-center rounded-md border text-accent backdrop-blur-sm transition-colors active:scale-95 disabled:opacity-50',
+          isFavorite ? 'border-accent bg-accent-tint' : 'border-edge bg-glass',
+        )}
       >
-        <HeartIcon fill={isFavorite ? 'currentColor' : 'none'} />
+        <motion.span
+          key={isFavorite ? 'on' : 'off'}
+          initial={isFavorite && !reducedMotion ? { scale: 0.5 } : false}
+          animate={{ scale: 1 }}
+          transition={{ type: 'spring', stiffness: 500, damping: 14 }}
+          className="flex"
+        >
+          <HeartIcon width={26} height={26} strokeWidth={2.25} fill={isFavorite ? 'currentColor' : 'none'} />
+        </motion.span>
       </button>
       <div className="relative mt-4 h-[290px]">
         {shown ? (
