@@ -70,8 +70,11 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - Empty state: hint + ZUM ZUFALL / FOLGEN DURCHSUCHEN
   - Rows: opacity fade, ease-in-out, never clipped. Remove: fade out (0.35 s), then the gap closes; undo: gap opens, then fade in (Motion, reduced motion: instant) (user)
   - Episodes opened from Favoriten keep the FAVORITEN tab active, also on prev/next (router state `from: 'favoriten'`) (user)
-- [ ] `feat/series-picker` – per-series accent colour
-  - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)
+- [x] `feat/series-picker` – Serien
+  - Poster cards: tilted cover collage (15 regular covers spread over the numbering, newest first) behind a dark scrim, logo, name, "240 Folgen · 31 Specials" from the loaded data (user picked collage)
+  - Active series: accent bar at the card bottom + "AKTIV" tag only, no coloured border (user)
+  - Darstellung pinned to the bottom of the page, above it a subtle hairline divider (user)
+  - `loadEpisodes`/`useEpisodes` option `keepIfNotCurrent`, so the picker loads every series' data
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
@@ -117,5 +120,6 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Zufall built (`feat/random`): store version 2 persists `picked` + `pickHistory`; streaming buttons show only platforms the episode links to.
 - 2026-12-05: Suchen: type filter only (Alle/Folgen/Specials), newest first + switchable, search on title/number/year (not description), 2-column grid, pinned heading + search field (user).
 - 2026-12-05: Folge: cover like Zufall (tilted + big number), collapsed description with "Mehr lesen", prev/next by number, age in the label line (user).
+- 2026-12-05: Serien: poster cards with a cover collage, active = bottom accent bar + AKTIV tag, Darstellung at the bottom behind a hairline (user).
 - 2026-12-05: Favoriten: list layout, last added first, remove with 5 s undo, empty state with hint + buttons (user).
 - 2026-12-05: Zufall header: heart button top right (user); scan goes directly to the target with a small wobble instead of the end-to-end sweep (user).

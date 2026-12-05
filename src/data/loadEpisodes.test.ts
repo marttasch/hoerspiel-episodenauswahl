@@ -88,6 +88,15 @@ describe('loadEpisodes', () => {
     expect(entry('ddf')).toEqual({ status: 'ready', episodes: ddfFile.episodes });
   });
 
+  it('keeps a response for a series that is not current when asked to (series picker)', async () => {
+    useAppStore.getState().setCurrentSeries('ddf');
+    await loadEpisodes('ddf-kids', vi.fn(async () => jsonResponse(kidsFile)), {
+      keepIfNotCurrent: true,
+    });
+    expect(entry('ddf-kids')).toEqual({ status: 'ready', episodes: kidsFile.episodes });
+    expect(entry('ddf')).toBeUndefined();
+  });
+
   it('rejects data that belongs to another series', async () => {
     useAppStore.getState().setCurrentSeries('ddf');
     await loadEpisodes('ddf', vi.fn(async () => jsonResponse(kidsFile)));

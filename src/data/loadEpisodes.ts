@@ -4,6 +4,15 @@ import type { Episode, EpisodesFile } from '@/types';
 
 type Fetch = typeof fetch;
 
+export interface LoadOptions {
+  /**
+   * Keep the response even if the series is not the current one (series
+   * picker, which shows every series at once). Data is still only ever
+   * stored under the id it was requested for.
+   */
+  keepIfNotCurrent?: boolean;
+}
+
 /** Requests in flight, per series id, so concurrent callers share one fetch. */
 const inFlight = new Map<string, Promise<void>>();
 
@@ -21,9 +30,13 @@ function isEpisodesFile(data: unknown, seriesId: string): data is EpisodesFile {
  * - Responses are only stored under the id they were requested for, and only
  *   if that series is still the current one when they arrive. Otherwise they
  *   are dropped (and the entry reset), so a late response can never show up
- *   for another series.
+ *   for another series – unless `keepIfNotCurrent` is set.
  */
-export function loadEpisodes(seriesId: string, fetchImpl: Fetch = fetch): Promise<void> {
+export function loadEpisodes(
+  seriesId: string,
+  fetchImpl: Fetch = fetch,
+  { keepIfNotCurrent = false }: LoadOptions = {},
+): Promise<void> {
   const series = getSeries(seriesId);
   if (!series) return Promise.reject(new Error(`Unbekannte Serie: ${seriesId}`));
 
@@ -35,7 +48,8 @@ export function loadEpisodes(seriesId: string, fetchImpl: Fetch = fetch): Promis
 
   setEpisodesEntry(seriesId, { status: 'loading' });
 
-  const isStale = () => useAppStore.getState().currentSeries !== seriesId;
+  const isStale = () =>
+    !keepIfNotCurrent && useAppStore.getState().currentSeries !== seriesId;
 
   const request = (async () => {
     try {
