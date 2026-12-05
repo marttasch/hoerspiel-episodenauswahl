@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronRightIcon, ExternalLinkIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
-const clamp = { 4: 'line-clamp-4', 8: 'line-clamp-8' } as const;
+const clamp = { 6: 'line-clamp-6', 8: 'line-clamp-8' } as const;
 
 /**
- * Episode description, cut to 8 (or 4) lines with a "Mehr lesen" toggle. The toggle
+ * Episode description, cut to 8 (or 6) lines with a "Mehr lesen" toggle. The toggle
  * only appears when the text really is longer (measured, follows resizes).
  */
 export function Description({

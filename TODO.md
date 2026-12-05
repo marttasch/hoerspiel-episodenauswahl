@@ -55,7 +55,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - Scan = one smooth move to the target, slight overshoot, fine-tune before stopping; 1.5–2.2 s by distance (Motion); reduced motion jumps; auto-scan on first open or when the saved pick is gone
   - Heart (favourite) button top right, 48 px, accent colour, pop on add; no series-switch button in the header
   - Confirmed: 3-digit numbers may overlap the cover; short platform labels (icons maybe later); big "???" in logo colours
-- [x] `feat/random-description` – Zufall shows the episode description below the streaming links (4 lines + "Mehr lesen", `Description` takes `lines`) (user)
+- [x] `feat/random-description` – Zufall shows the episode description below the streaming links (6 lines + "Mehr lesen", `Description` takes `lines`) (user)
 - [x] `feat/episode-nav-bottom` – Folge: ‹ prev · Offizielle Seite · next › row pinned above the tab bar (sticky, glass + hairline) (user)
 - [x] `feat/random-share` – Zufall: share button next to the heart (shares `/<series>/folge/<n>`), "Offizielle Seite" link below the description, bigger series logo (max 180×44 px); SUCHLAUF STARTEN button uses a radio icon (`RadioIcon`, 28 px) (user)
 - [x] `feat/random-more-info` – official page link moved to the end of the Zufall description as "Mehr Infos" (hidden by the clamp until "Mehr lesen"); tab renamed ZUFALL → SUCHLAUF with the radio icon; Mehr Infos in text colour + external-link icon; "Mehr lesen" restyled: fading cut-off text, centred label + chevron between hairlines (user)

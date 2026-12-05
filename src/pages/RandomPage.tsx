@@ -233,7 +233,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         <Description
           key={shown.id}
           text={shown.description}
-          lines={4}
+          lines={6}
           moreLink={shown.pageLink || undefined}
           className="animate-reveal px-1 pt-5"
         />
