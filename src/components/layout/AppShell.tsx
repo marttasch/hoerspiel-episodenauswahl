@@ -19,7 +19,7 @@ export function AppShell() {
   return (
     <>
       <div className="relative mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-bg text-text">
-        <main className="flex flex-1 flex-col px-5 pt-[max(3.5rem,env(safe-area-inset-top))] pb-6">
+        <main className="flex flex-1 flex-col px-5 pt-(--page-top) pb-6">
           <Outlet />
         </main>
         <TabBar seriesId={seriesId} />

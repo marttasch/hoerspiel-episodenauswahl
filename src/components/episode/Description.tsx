@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronRightIcon, ExternalLinkIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
-const clamp = { 6: 'line-clamp-6', 8: 'line-clamp-8' } as const;
+const clamp = { 8: 'line-clamp-8' } as const;
 
 /**
- * Episode description, cut to 8 (or 6) lines with a "Mehr lesen" toggle. The toggle
+ * Episode description, cut to 8 lines with a "Mehr lesen" toggle. The toggle
  * only appears when the text really is longer (measured, follows resizes).
+ * `lines="all"` shows the whole text without a toggle (Zufall scrolls it).
  */
 export function Description({
   text,
@@ -15,7 +16,7 @@ export function Description({
   className,
 }: {
   text: string;
-  lines?: keyof typeof clamp;
+  lines?: keyof typeof clamp | 'all';
   /** External page appended to the text as "Mehr Infos" (clamped with it). */
   moreLink?: string;
   className?: string;
@@ -26,11 +27,11 @@ export function Description({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || expanded || typeof ResizeObserver === 'undefined') return;
+    if (!el || expanded || lines === 'all' || typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(() => setOverflows(el.scrollHeight > el.clientHeight + 1));
     observer.observe(el);
     return () => observer.disconnect();
-  }, [text, moreLink, expanded]);
+  }, [text, moreLink, expanded, lines]);
 
   if (text.trim() === '' && !moreLink) return null;
 
@@ -41,9 +42,9 @@ export function Description({
         id="episode-description"
         className={cn(
           'm-0 text-[15px] leading-[1.6] text-soft',
-          !expanded && clamp[lines],
+          !expanded && lines !== 'all' && clamp[lines],
           // Cut-off text fades out instead of ending in a hard line.
-          !expanded && overflows && 'mask-[linear-gradient(to_bottom,black_55%,transparent)]',
+          !expanded && lines !== 'all' && overflows && 'mask-[linear-gradient(to_bottom,black_55%,transparent)]',
         )}
       >
         {text}
@@ -63,7 +64,7 @@ export function Description({
           </>
         )}
       </p>
-      {(overflows || expanded) && (
+      {lines !== 'all' && (overflows || expanded) && (
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
