@@ -22,56 +22,36 @@ export interface ScanPath {
   duration: number;
 }
 
-/** How far the needle runs past the target before tuning back (share of the dial). */
+/** How far the needle runs past the target before fine-tuning (share of the dial). */
 export const OVERSHOOT = 0.012;
+
+/** Seconds of the fine-tuning at the end. */
+const FINE_TUNE = 0.7;
 
 const clamp01 = (p: number) => Math.min(Math.max(p, 0), 1);
 
-/** Seconds a move over `distance` (share of the dial) takes. */
-const moveTime = (distance: number) => 0.12 + 0.55 * distance;
-
 /**
- * Needle path of a scan from `from` to `to` (both 0…1), modelled on a radio
- * seeking a station: the needle speeds up and slows down between stations,
- * briefly catches one or two stations on the way (longer scans), then runs a
- * little past the target and tunes back onto it. `random` (0…1) varies where
- * and how long it stops; inject it for tests.
+ * Needle path of a scan from `from` to `to` (both 0…1), like tuning a radio:
+ * one smooth move to the target that runs a little past it, then a slow
+ * fine-tune back and forth with shrinking steps before it stops.
+ * Takes 2 s for a short scan and up to 3 s across the whole dial.
  */
-export function scanPath(from: number, to: number, random: () => number = Math.random): ScanPath {
+export function scanPath(from: number, to: number): ScanPath {
   const distance = Math.abs(to - from);
   const dir = to >= from ? 1 : -1;
-  const along = (f: number) => clamp01(from + dir * distance * f);
+  const duration = 2 + distance;
+  const move = duration - FINE_TUNE;
 
-  // Stations caught on the way, as a share of the distance.
-  const stops =
-    distance > 0.35
-      ? [0.2 + 0.2 * random(), 0.55 + 0.2 * random()]
-      : distance > 0.12
-        ? [0.3 + 0.4 * random()]
-        : [];
+  const keyframes = [
+    from,
+    clamp01(to + dir * OVERSHOOT), // main move, a little past the target
+    clamp01(to - dir * OVERSHOOT * 0.4), // fine-tune back
+    clamp01(to + dir * OVERSHOOT * 0.12),
+    to,
+  ];
+  const durations = [move, 0.3, 0.22, 0.18];
+  const ease: Ease[] = ['easeInOut', 'easeInOut', 'easeInOut', 'easeOut'];
 
-  const keyframes = [from];
-  const durations: number[] = [];
-  const ease: Ease[] = [];
-  const add = (position: number, seconds: number, e: Ease) => {
-    durations.push(seconds);
-    ease.push(e);
-    keyframes.push(position);
-  };
-
-  let at = from;
-  for (const f of stops) {
-    const station = along(f);
-    add(station, moveTime(Math.abs(station - at)), 'easeInOut');
-    add(station, 0.12 + 0.1 * random(), 'linear'); // holds on the station, moves on
-    at = station;
-  }
-  const past = clamp01(to + dir * OVERSHOOT);
-  add(past, moveTime(Math.abs(past - at)), 'easeOut');
-  add(clamp01(to - dir * OVERSHOOT * 0.25), 0.2, 'easeInOut');
-  add(to, 0.16, 'easeInOut');
-
-  const duration = durations.reduce((a, b) => a + b, 0);
   const times = [0];
   for (const d of durations) times.push(times[times.length - 1] + d / duration);
   times[times.length - 1] = 1;

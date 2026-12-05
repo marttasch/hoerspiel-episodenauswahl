@@ -10,11 +10,9 @@ describe('dial maths', () => {
     for (const n of [1, 47, 200, 241]) expect(numberAt(dialPosition(n, 241), 241)).toBe(n);
   });
 
-  const fixed = () => 0.5;
-
   it('starts at the current position and ends exactly on the target', () => {
     for (const [from, to] of [[0, 0.8], [0.9, 0.1], [0.5, 0.52], [0.3, 0.3]]) {
-      const path = scanPath(from, to, fixed);
+      const path = scanPath(from, to);
       expect(path.keyframes[0]).toBe(from);
       expect(path.keyframes.at(-1)).toBe(to);
       expect(path.times[0]).toBe(0);
@@ -24,32 +22,25 @@ describe('dial maths', () => {
     }
   });
 
-  it('catches stations on the way, more on longer scans', () => {
-    const holds = (from: number, to: number) => {
-      const k = scanPath(from, to, fixed).keyframes;
-      return k.filter((p, i) => i > 0 && p === k[i - 1]).length;
-    };
-    expect(holds(0, 0.9)).toBe(2);
-    expect(holds(0.2, 0.45)).toBe(1);
-    expect(holds(0.5, 0.55)).toBe(0);
+  it('moves to the target in one go, without stopping on the way', () => {
+    const k = scanPath(0.1, 0.9).keyframes;
+    expect(k[1]).toBeCloseTo(0.9 + OVERSHOOT);
+    for (let i = 1; i < k.length; i++) expect(k[i]).not.toBe(k[i - 1]);
   });
 
-  it('runs a little past the target and tunes back', () => {
-    const up = scanPath(0.2, 0.6, fixed).keyframes;
-    expect(up.at(-3)).toBeCloseTo(0.6 + OVERSHOOT);
-    expect(up.at(-2)).toBeLessThan(0.6);
-    const down = scanPath(0.8, 0.3, fixed).keyframes;
-    expect(down.at(-3)).toBeCloseTo(0.3 - OVERSHOOT);
+  it('fine-tunes around the target with shrinking steps', () => {
+    const up = scanPath(0.2, 0.6).keyframes.slice(1).map((p) => p - 0.6);
+    expect(up[0]).toBeGreaterThan(0);
+    expect(up[1]).toBeLessThan(0);
+    expect(up[2]).toBeGreaterThan(0);
+    for (let i = 1; i < up.length; i++) expect(Math.abs(up[i])).toBeLessThan(Math.abs(up[i - 1]));
+    expect(scanPath(0.8, 0.3).keyframes[1]).toBeCloseTo(0.3 - OVERSHOOT);
   });
 
-  it('moves only towards the target until the overshoot', () => {
-    const k = scanPath(0.1, 0.9, () => 0.9).keyframes;
-    for (let i = 1; i < k.length - 2; i++) expect(k[i]).toBeGreaterThanOrEqual(k[i - 1]);
-  });
-
-  it('takes longer for longer scans', () => {
-    expect(scanPath(0, 1, fixed).duration).toBeGreaterThan(scanPath(0.4, 0.5, fixed).duration);
-    expect(scanPath(0, 1, fixed).duration).toBeLessThan(2);
+  it('takes 2 to 3 seconds, longer for longer scans', () => {
+    expect(scanPath(0.4, 0.4).duration).toBe(2);
+    expect(scanPath(0, 1).duration).toBe(3);
+    expect(scanPath(0.2, 0.7).duration).toBe(2.5);
   });
 
   it('never leaves the dial at its ends', () => {
