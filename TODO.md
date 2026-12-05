@@ -52,9 +52,9 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 ## Phase 4 – Screens (one branch each, built to the chosen mockup)
 - [x] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
   - Store version 2: `picked` and `pickHistory` (last 10 per series) persisted, v1 migrated
-  - Scan = needle sweeps straight to the new episode and wobbles before stopping (Motion, ~1.3 s); reduced motion jumps; auto-scan on first open or when the saved pick is gone
-  - Heart (favourite) button top right; no series-switch button in the header
-  - Still open: 3-digit numbers overlap the cover; short platform labels (APPLE, YOUTUBE); big "???" in logo colours (red ? also for Kids)
+  - Scan = radio seek: needle catches 0–2 stations on the way, overshoots slightly and tunes back (Motion, ~0.5–1.8 s by distance); reduced motion jumps; auto-scan on first open or when the saved pick is gone
+  - Heart (favourite) button top right, 48 px, accent colour, pop on add; no series-switch button in the header
+  - Confirmed: 3-digit numbers may overlap the cover; short platform labels (icons maybe later); big "???" in logo colours
 - [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
