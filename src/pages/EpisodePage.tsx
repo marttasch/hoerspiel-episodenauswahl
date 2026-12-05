@@ -63,7 +63,7 @@ function EpisodeDetails({
     <>
       {/* Same background as Zufall: the series symbol, against the app column. */}
       <SymbolBackdrop symbol={series.symbol} />
-      <article className="relative flex flex-col">
+      <article className="relative flex flex-1 flex-col">
         <div className="relative flex h-12 items-center gap-2">
           <button type="button" onClick={back} aria-label="Zurück" className={glassButton}>
             <ChevronLeftIcon width={22} height={22} />
@@ -114,9 +114,13 @@ function EpisodeDetails({
           <Description key={episode.id} text={episode.description} />
         </div>
 
-        <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-4" />
+        <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-4 mb-6" />
 
-        <nav aria-label="Weitere Folgen" className="relative mt-4 grid grid-cols-[1fr_auto_1fr] items-center px-1">
+        {/* Pinned above the tab bar (its height: pt-2 + h-13 + pb + 1px border). */}
+        <nav
+          aria-label="Weitere Folgen"
+          className="sticky bottom-[calc(3.75rem+1px+max(0.5rem,env(safe-area-inset-bottom)))] z-[5] -mx-5 mt-auto -mb-6 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
+        >
           {previous ? (
             <Link
               to={episodePath(series.id, previous)}
