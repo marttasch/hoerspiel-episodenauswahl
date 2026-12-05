@@ -50,11 +50,15 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - Screens are placeholders (heading + episode count / plain lists) until phase 4
 
 ## Phase 4 – Screens (one branch each, built to the chosen mockup)
-- [ ] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
+- [x] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
+  - Store version 2: `picked` and `pickHistory` (last 10 per series) persisted, v1 migrated
+  - Scan = one smooth move to the target, slight overshoot, fine-tune before stopping; 1.5–2.2 s by distance (Motion); reduced motion jumps; auto-scan on first open or when the saved pick is gone
+  - Heart (favourite) button top right, 48 px, accent colour, pop on add; no series-switch button in the header
+  - Confirmed: 3-digit numbers may overlap the cover; short platform labels (icons maybe later); big "???" in logo colours
 - [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
-  - Open: episode count per series card ("237 FOLGEN") – load every series' episodes.json on the picker, or store a count? Decide in this branch.
+  - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
@@ -95,3 +99,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Phase 3: new localStorage key `hoerspiel-episodenauswahl` (version 1); episode data and random picks are in-memory only, keyed per series.
 - 2026-12-05: Deploy workflow on Node 22 (React Router 8, Vitest need it).
 - 2026-12-05: Phase 3 choices confirmed: tabs greyed out until a series is chosen; SUCHEN active on episode pages; `/ddf/folge/047` also opens Folge 47; shortName "Die drei ???" / "Kids".
+- 2026-12-05: Series picker counts come from the loaded data, never fixed counts in the config.
+- 2026-12-05: Zufall: auto-pick on first open (scan animation runs once); pick is saved across reloads (store version 2); cover/title not tappable; a new scan avoids the last 10 picks of that series.
+- 2026-12-05: Zufall built (`feat/random`): store version 2 persists `picked` + `pickHistory`; streaming buttons show only platforms the episode links to.
+- 2026-12-05: Zufall header: heart button top right (user); scan goes directly to the target with a small wobble instead of the end-to-end sweep (user).

@@ -12,7 +12,10 @@ export type EpisodesEntry =
   | { status: 'error'; error: string };
 
 export const STORAGE_KEY = 'hoerspiel-episodenauswahl';
-export const STORAGE_VERSION = 1;
+export const STORAGE_VERSION = 2;
+
+/** How many recent random picks per series a new scan avoids. */
+export const PICK_HISTORY_SIZE = 10;
 
 interface PersistedState {
   /** Last used series id, or null before the first choice. */
@@ -20,19 +23,22 @@ interface PersistedState {
   /** Favourite episode ids per series id. */
   favorites: Record<string, string[]>;
   theme: Theme;
+  /** Current random pick (episode id) per series id. Since version 2. */
+  picked: Record<string, string | undefined>;
+  /** Recent random picks per series id, oldest first, at most PICK_HISTORY_SIZE. Since version 2. */
+  pickHistory: Record<string, string[]>;
 }
 
 interface TransientState {
   /** Episode data per series id (in-memory cache). */
   episodes: Record<string, EpisodesEntry | undefined>;
-  /** Currently picked random episode id per series id. */
-  picked: Record<string, string | undefined>;
 }
 
 interface Actions {
   setCurrentSeries: (seriesId: string) => void;
   toggleFavorite: (seriesId: string, episodeId: string) => void;
   setTheme: (theme: Theme) => void;
+  /** Set the current pick of a series; a defined id is also added to its history. */
   setPicked: (seriesId: string, episodeId: string | undefined) => void;
   setEpisodesEntry: (seriesId: string, entry: EpisodesEntry | undefined) => void;
 }
@@ -43,6 +49,8 @@ const initialPersisted: PersistedState = {
   currentSeries: null,
   favorites: {},
   theme: 'system',
+  picked: {},
+  pickHistory: {},
 };
 
 const themes: readonly Theme[] = ['system', 'light', 'dark'];
@@ -65,7 +73,38 @@ function sanitize(persisted: unknown): Partial<PersistedState> {
     }
     result.favorites = favorites;
   }
+  if (p.picked && typeof p.picked === 'object') {
+    const picked: Record<string, string> = {};
+    for (const [seriesId, id] of Object.entries(p.picked)) {
+      if (typeof id === 'string') picked[seriesId] = id;
+    }
+    result.picked = picked;
+  }
+  if (p.pickHistory && typeof p.pickHistory === 'object') {
+    const history: Record<string, string[]> = {};
+    for (const [seriesId, ids] of Object.entries(p.pickHistory)) {
+      if (Array.isArray(ids)) {
+        history[seriesId] = ids.filter((id) => typeof id === 'string').slice(-PICK_HISTORY_SIZE);
+      }
+    }
+    result.pickHistory = history;
+  }
   return result;
+}
+
+/**
+ * Upgrade older persisted state. v1 → v2 adds `picked` and `pickHistory`
+ * (empty); series, favourites and theme are kept as they are.
+ */
+export function migrate(persisted: unknown, version: number): unknown {
+  if (!persisted || typeof persisted !== 'object') return persisted;
+  if (version < 2) return { ...persisted, picked: {}, pickHistory: {} };
+  return persisted;
+}
+
+/** Append `id` to a pick history: no duplicates, newest last, capped. */
+function pushHistory(history: readonly string[], id: string): string[] {
+  return [...history.filter((h) => h !== id), id].slice(-PICK_HISTORY_SIZE);
 }
 
 export const useAppStore = create<AppState>()(
@@ -73,7 +112,6 @@ export const useAppStore = create<AppState>()(
     (set) => ({
       ...initialPersisted,
       episodes: {},
-      picked: {},
 
       setCurrentSeries: (seriesId) => set({ currentSeries: seriesId }),
 
@@ -89,7 +127,16 @@ export const useAppStore = create<AppState>()(
       setTheme: (theme) => set({ theme }),
 
       setPicked: (seriesId, episodeId) =>
-        set((state) => ({ picked: { ...state.picked, [seriesId]: episodeId } })),
+        set((state) => ({
+          picked: { ...state.picked, [seriesId]: episodeId },
+          pickHistory:
+            episodeId === undefined
+              ? state.pickHistory
+              : {
+                  ...state.pickHistory,
+                  [seriesId]: pushHistory(state.pickHistory[seriesId] ?? [], episodeId),
+                },
+        })),
 
       setEpisodesEntry: (seriesId, entry) =>
         set((state) => ({ episodes: { ...state.episodes, [seriesId]: entry } })),
@@ -102,7 +149,10 @@ export const useAppStore = create<AppState>()(
         currentSeries: state.currentSeries,
         favorites: state.favorites,
         theme: state.theme,
+        picked: state.picked,
+        pickHistory: state.pickHistory,
       }),
+      migrate,
       merge: (persisted, current) => ({ ...current, ...sanitize(persisted) }),
     },
   ),
@@ -112,3 +162,8 @@ export const useAppStore = create<AppState>()(
 const noFavorites: string[] = [];
 export const selectFavorites = (seriesId: string) => (state: AppState) =>
   state.favorites[seriesId] ?? noFavorites;
+
+/** Recent pick ids of one series (stable empty array when none). */
+const noHistory: string[] = [];
+export const selectPickHistory = (seriesId: string) => (state: AppState) =>
+  state.pickHistory[seriesId] ?? noHistory;
