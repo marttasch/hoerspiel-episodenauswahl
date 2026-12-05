@@ -15,7 +15,8 @@ Rollback point: tag `legacy-v1` (the app before the rebuild).
 - [x] Publish as a private page; user picked A
 - [x] Record the chosen direction under "Decisions"
 - [x] Work out A: Zufall, Durchsuchen, Folge, Favoriten, Serien – dark, light, Kids variant
-- [ ] User approves the series accent colours (DDF #D7191F, Kids #0A6FC2) and the A screens
+- [x] Active bottom tab highlighted with a tinted background pill
+- [ ] Tweak accent colours: DDF light-mode red not liked yet (currently #D7191F in both modes); Kids #0A6FC2
 
 Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 
@@ -30,6 +31,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 
 ## Phase 3 – New app scaffold (`feat/rebuild-scaffold`)
 - [ ] Replace `src/` with React + TS + Vite + Tailwind + shadcn/ui + Motion + Zustand
+- [ ] Series config: accent colour per mode (`accent: { dark, light }`)
 - [ ] Routes: `/:series`, `/:series/folge/:id`, `/:series/suche`, `/:series/favoriten`
 - [ ] Series registry (config per series), store keyed per series
 - [ ] `404.html` fallback for deep links on GitHub Pages
@@ -71,3 +73,4 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Design direction A "Kinosaal" (cover-focused, Space Grotesk headings + Inter body).
 - 2026-12-05: Dark + light mode: follows the system by default, manual switch (System / Hell / Dunkel) on the Serien tab.
 - 2026-12-05: Per-series look = accent colour + series logo; layout and fonts stay the same. Claude proposes colours, user approves.
+- 2026-12-05: Each series has separate accent colours for dark and light mode. Active bottom tab gets a tinted background.
