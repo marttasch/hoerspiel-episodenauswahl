@@ -37,10 +37,10 @@ describe('dial maths', () => {
     expect(scanPath(0.8, 0.3).keyframes[1]).toBeCloseTo(0.3 - OVERSHOOT);
   });
 
-  it('takes 2 to 3 seconds, longer for longer scans', () => {
-    expect(scanPath(0.4, 0.4).duration).toBe(2);
-    expect(scanPath(0, 1).duration).toBe(3);
-    expect(scanPath(0.2, 0.7).duration).toBe(2.5);
+  it('takes 1.5 to 2.2 seconds, longer for longer scans', () => {
+    expect(scanPath(0.4, 0.4).duration).toBeCloseTo(1.5);
+    expect(scanPath(0, 1).duration).toBeCloseTo(2.2);
+    expect(scanPath(0.2, 0.7).duration).toBeCloseTo(1.85);
   });
 
   it('never leaves the dial at its ends', () => {

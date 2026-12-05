@@ -26,7 +26,7 @@ export interface ScanPath {
 export const OVERSHOOT = 0.012;
 
 /** Seconds of the fine-tuning at the end. */
-const FINE_TUNE = 0.7;
+const FINE_TUNE = 0.55;
 
 const clamp01 = (p: number) => Math.min(Math.max(p, 0), 1);
 
@@ -34,12 +34,12 @@ const clamp01 = (p: number) => Math.min(Math.max(p, 0), 1);
  * Needle path of a scan from `from` to `to` (both 0…1), like tuning a radio:
  * one smooth move to the target that runs a little past it, then a slow
  * fine-tune back and forth with shrinking steps before it stops.
- * Takes 2 s for a short scan and up to 3 s across the whole dial.
+ * Takes 1.5 s for a short scan and up to 2.2 s across the whole dial.
  */
 export function scanPath(from: number, to: number): ScanPath {
   const distance = Math.abs(to - from);
   const dir = to >= from ? 1 : -1;
-  const duration = 2 + distance;
+  const duration = 1.5 + 0.7 * distance;
   const move = duration - FINE_TUNE;
 
   const keyframes = [
@@ -49,7 +49,7 @@ export function scanPath(from: number, to: number): ScanPath {
     clamp01(to + dir * OVERSHOOT * 0.12),
     to,
   ];
-  const durations = [move, 0.3, 0.22, 0.18];
+  const durations = [move, 0.24, 0.17, 0.14];
   const ease: Ease[] = ['easeInOut', 'easeInOut', 'easeInOut', 'easeOut'];
 
   const times = [0];
