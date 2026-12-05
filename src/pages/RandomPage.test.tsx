@@ -114,7 +114,7 @@ describe('RandomPage', () => {
     await findEpisodeHeading(47);
     await userEvent.click(screen.getByRole('button', { name: 'Folge teilen' }));
     expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/ddf/folge/47`);
-    expect(screen.getByRole('link', { name: 'Offizielle Seite' })).toHaveAttribute('href', episode.pageLink);
+    expect(screen.getByRole('link', { name: /^Mehr Infos/ })).toHaveAttribute('href', episode.pageLink);
   });
 
   it('toggles the shown episode as a favourite with the heart button', async () => {

@@ -1,7 +1,7 @@
 import type { ComponentType, SVGProps } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { cn } from '@/lib/utils';
-import { DialIcon, GridIcon, HeartIcon, SearchIcon } from '@/components/icons';
+import { GridIcon, HeartIcon, RadioIcon, SearchIcon } from '@/components/icons';
 import { cameFromFavorites } from '@/lib/navState';
 
 interface Tab {
@@ -18,7 +18,7 @@ interface Tab {
 const episodePage = /^\/[^/]+\/(folge|special)\//;
 
 const tabs: Tab[] = [
-  { label: 'Zufall', to: (s) => `/${s}`, icon: DialIcon, needsSeries: true },
+  { label: 'Suchlauf', to: (s) => `/${s}`, icon: RadioIcon, needsSeries: true },
   {
     label: 'Suchen',
     to: (s) => `/${s}/suchen`,

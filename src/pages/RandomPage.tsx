@@ -25,8 +25,9 @@ export function RandomPage() {
   return (
     <>
       <SymbolBackdrop symbol={series.symbol} />
-      <section className="relative flex flex-col">
-        <div className="flex h-12 items-center">
+      {/* Fills the screen above the tab bar; the description scrolls inside. */}
+      <section className="relative flex h-[calc(100dvh-var(--page-top)-1.5rem-var(--tabbar-h))] flex-col">
+        <div className="flex h-12 shrink-0 items-center">
           <img
             src={resolved === 'dark' ? series.logo.onDark : series.logo.onLight}
             alt={series.name}
@@ -145,7 +146,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
   const title = shown ? displayTitle(shown.title) : 'Suchlauf …';
 
   return (
-    <div className="relative flex flex-col">
+    <div className="relative flex min-h-0 flex-1 flex-col">
       {/* Share + heart sit in the header row above (h-12), opposite the series logo. */}
       <ShareButton
         title={shown ? `${series.name} – Folge ${shown.number}: ${displayTitle(shown.title)}` : series.name}
@@ -159,7 +160,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         disabled={scanning}
         className="absolute -top-12 right-0"
       />
-      <div className="relative mt-4 h-[290px]">
+      <div className="relative mt-4 h-[290px] shrink-0">
         {shown ? (
           <img
             key={shown.id}
@@ -191,11 +192,11 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         </span>
       </div>
 
-      <div className="px-1 pt-4">
+      <div className="shrink-0 px-1 pt-4">
         <Dial max={max} position={position} needleRef={needleRef} />
       </div>
 
-      <div className="flex flex-col gap-1.5 px-1 pt-4">
+      <div className="flex shrink-0 flex-col gap-1.5 px-1 pt-4">
         <div className="label text-xs text-muted">{shown ? formatDate(shown.date) : ' '}</div>
         <h1
           className={
@@ -215,7 +216,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         </h1>
       </div>
 
-      <div className="px-1 pt-5">
+      <div className="shrink-0 px-1 pt-5">
         <button
           type="button"
           onClick={startScan}
@@ -227,21 +228,23 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         </button>
       </div>
 
-      {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4" />}
+      {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4 shrink-0" />}
 
-      {shown && (
-        <Description key={shown.id} text={shown.description} lines={4} className="animate-reveal px-1 pt-5" />
-      )}
-
-      {shown?.pageLink && (
-        <a
-          href={shown.pageLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="label mt-1 flex h-11 items-center self-start px-1 text-[11px] text-muted underline underline-offset-4 hover:text-text"
+      {shown && (shown.description.trim() !== '' || shown.pageLink) && (
+        <div
+          key={shown.id}
+          tabIndex={0}
+          role="region"
+          aria-label="Beschreibung"
+          className="mt-4 min-h-24 flex-1 overflow-y-auto overscroll-contain px-1 pt-3 pb-6 mask-[linear-gradient(to_bottom,transparent,black_12px,black_calc(100%-28px),transparent)] focus-visible:-outline-offset-2"
         >
-          Offizielle Seite
-        </a>
+          <Description
+            text={shown.description}
+            lines="all"
+            moreLink={shown.pageLink || undefined}
+            className="animate-reveal"
+          />
+        </div>
       )}
 
       <p aria-live="polite" role="status" className="sr-only">

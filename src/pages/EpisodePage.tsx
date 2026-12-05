@@ -116,10 +116,10 @@ function EpisodeDetails({
 
         <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-4 mb-6" />
 
-        {/* Pinned above the tab bar (its height: pt-2 + h-13 + pb + 1px border). */}
+        {/* Pinned above the tab bar. */}
         <nav
           aria-label="Weitere Folgen"
-          className="sticky bottom-[calc(3.75rem+1px+max(0.5rem,env(safe-area-inset-bottom)))] z-[5] -mx-5 mt-auto -mb-6 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
+          className="sticky bottom-(--tabbar-h) z-[5] -mx-5 mt-auto -mb-6 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
         >
           {previous ? (
             <Link

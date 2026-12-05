@@ -71,7 +71,7 @@ describe('routes', () => {
     await screen.findByRole('heading', { name: 'Suchen' });
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' });
     expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent('Suchen');
-    expect(screen.getByRole('link', { name: 'Zufall' })).toHaveAttribute('href', '/ddf');
+    expect(screen.getByRole('link', { name: 'Suchlauf' })).toHaveAttribute('href', '/ddf');
     expect(screen.getByRole('link', { name: 'Favoriten' })).toHaveAttribute('href', '/ddf/favoriten');
     expect(screen.getByRole('link', { name: 'Serien' })).toHaveAttribute('href', '/serien');
   });
