@@ -230,18 +230,13 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
       {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4" />}
 
       {shown && (
-        <Description key={shown.id} text={shown.description} lines={4} className="animate-reveal px-1 pt-5" />
-      )}
-
-      {shown?.pageLink && (
-        <a
-          href={shown.pageLink}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="label mt-1 flex h-11 items-center self-start px-1 text-[11px] text-muted underline underline-offset-4 hover:text-text"
-        >
-          Offizielle Seite
-        </a>
+        <Description
+          key={shown.id}
+          text={shown.description}
+          lines={4}
+          moreLink={shown.pageLink || undefined}
+          className="animate-reveal px-1 pt-5"
+        />
       )}
 
       <p aria-live="polite" role="status" className="sr-only">

@@ -58,6 +58,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `feat/random-description` – Zufall shows the episode description below the streaming links (4 lines + "Mehr lesen", `Description` takes `lines`) (user)
 - [x] `feat/episode-nav-bottom` – Folge: ‹ prev · Offizielle Seite · next › row pinned above the tab bar (sticky, glass + hairline) (user)
 - [x] `feat/random-share` – Zufall: share button next to the heart (shares `/<series>/folge/<n>`), "Offizielle Seite" link below the description, bigger series logo (max 180×44 px); SUCHLAUF STARTEN button uses a radio icon (`RadioIcon`, 28 px) (user)
+- [x] `feat/random-more-info` – official page link moved to the end of the Zufall description as "Mehr Infos" (hidden by the clamp until "Mehr lesen"); tab renamed ZUFALL → SUCHLAUF with the radio icon (user)
 - [x] `fix/doubled-title-prefix` – Folge 235 title ("Die drei ??? - Die drei ??? und das Fantasmofon"); validate.py flags titles starting with the series name
 - [x] `feat/browse-search` – Suchen
   - Type filter ALLE · FOLGEN · SPECIALS (specials incl. boxes; hidden when a series has none), no era chips

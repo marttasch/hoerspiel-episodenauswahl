@@ -20,7 +20,7 @@ function Icon({ children, ...props }: IconProps) {
   );
 }
 
-/** Old radio with antenna, speaker and tuning scale (Suchlauf button). */
+/** Old radio with antenna, speaker and tuning scale (Suchlauf button, Zufall tab). */
 export function RadioIcon(props: IconProps) {
   return (
     <Icon strokeLinecap="round" strokeLinejoin="round" {...props}>
@@ -28,16 +28,6 @@ export function RadioIcon(props: IconProps) {
       <rect x="3" y="8" width="18" height="13" rx="2" />
       <circle cx="8.5" cy="14.5" r="3" />
       <path d="M14.5 12h3M14.5 14.5h3M14.5 17h3" />
-    </Icon>
-  );
-}
-
-/** Radio dial: circle with four short ticks (Zufall / Suchlauf). */
-export function DialIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M3 12h3M18 12h3M12 3v3M12 18v3" />
-      <circle cx="12" cy="12" r="4" />
     </Icon>
   );
 }

@@ -10,10 +10,13 @@ const clamp = { 4: 'line-clamp-4', 8: 'line-clamp-8' } as const;
 export function Description({
   text,
   lines = 8,
+  moreLink,
   className,
 }: {
   text: string;
   lines?: keyof typeof clamp;
+  /** External page appended to the text as "Mehr Infos" (clamped with it). */
+  moreLink?: string;
   className?: string;
 }) {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -26,9 +29,9 @@ export function Description({
     const observer = new ResizeObserver(() => setOverflows(el.scrollHeight > el.clientHeight + 1));
     observer.observe(el);
     return () => observer.disconnect();
-  }, [text, expanded]);
+  }, [text, moreLink, expanded]);
 
-  if (text.trim() === '') return null;
+  if (text.trim() === '' && !moreLink) return null;
 
   return (
     <div className={cn('flex flex-col items-start gap-1', className)}>
@@ -38,6 +41,20 @@ export function Description({
         className={cn('m-0 text-[15px] leading-[1.6] text-soft', !expanded && clamp[lines])}
       >
         {text}
+        {moreLink && (
+          <>
+            {text.trim() !== '' && ' '}
+            <a
+              href={moreLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold whitespace-nowrap text-accent underline underline-offset-4"
+            >
+              Mehr Infos
+              <span className="sr-only"> (offizielle Seite, neuer Tab)</span>
+            </a>
+          </>
+        )}
       </p>
       {(overflows || expanded) && (
         <button
