@@ -184,7 +184,7 @@ function EmptyState({ seriesId }: { seriesId: string }) {
           to={`/${seriesId}`}
           className="label flex h-12 items-center justify-center rounded-md bg-accent px-3 text-[11px] font-bold text-on-accent no-underline"
         >
-          Zum Zufall
+          Zum Suchlauf
         </Link>
         <Link
           to={`/${seriesId}/suchen`}

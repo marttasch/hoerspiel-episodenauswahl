@@ -45,7 +45,7 @@ describe('FavoritesPage', () => {
   it('shows a hint and ways to find episodes when empty', async () => {
     renderAt('/ddf/favoriten');
     expect(await screen.findByText(/Tippe auf das Herz/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Zum Zufall' })).toHaveAttribute('href', '/ddf');
+    expect(screen.getByRole('link', { name: 'Zum Suchlauf' })).toHaveAttribute('href', '/ddf');
     expect(screen.getByRole('link', { name: 'Folgen durchsuchen' })).toHaveAttribute('href', '/ddf/suchen');
   });
 
