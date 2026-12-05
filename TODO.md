@@ -54,7 +54,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
-  - Open: episode count per series card ("237 FOLGEN") – load every series' episodes.json on the picker, or store a count? Decide in this branch.
+  - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
@@ -95,3 +95,5 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Phase 3: new localStorage key `hoerspiel-episodenauswahl` (version 1); episode data and random picks are in-memory only, keyed per series.
 - 2026-12-05: Deploy workflow on Node 22 (React Router 8, Vitest need it).
 - 2026-12-05: Phase 3 choices confirmed: tabs greyed out until a series is chosen; SUCHEN active on episode pages; `/ddf/folge/047` also opens Folge 47; shortName "Die drei ???" / "Kids".
+- 2026-12-05: Series picker counts come from the loaded data, never fixed counts in the config.
+- 2026-12-05: Zufall: auto-pick on first open (scan animation runs once); pick is saved across reloads (store version 2); cover/title not tappable; a new scan avoids the last 10 picks of that series.
