@@ -18,7 +18,7 @@ from config import SERIES
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TYPES = {"regular", "special", "box"}
 SPOT_CHECKS = {
-    "ddf": {1: "Super-Papagei", 6: "sprechende Totenkopf", 47: "giftige Gockel"},
+    "ddf": {1: "Super-Papagei", 6: "sprechende Totenkopf", 47: "giftige Gockel", 235: "und das Fantasmofon"},
     "ddf-kids": {1: "Panik im Paradies", 2: "Radio Rocky Beach"},
 }
 
@@ -54,6 +54,8 @@ def validate(series_id):
             errors.append(f"{e['id']}: no cover")
         elif not os.path.isfile(os.path.join(base, e["cover"])):
             errors.append(f"{e['id']}: cover file missing ({e['cover']})")
+        if e["title"].startswith("Die drei ???"):
+            errors.append(f"{e['id']}: title still starts with the series name ({e['title']!r})")
         if not e["description"]:
             warnings.append(f"{e['id']}: no description")
         if not e["links"]:

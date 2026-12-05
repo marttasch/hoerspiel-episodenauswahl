@@ -55,7 +55,9 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - Scan = one smooth move to the target, slight overshoot, fine-tune before stopping; 1.5–2.2 s by distance (Motion); reduced motion jumps; auto-scan on first open or when the saved pick is gone
   - Heart (favourite) button top right, 48 px, accent colour, pop on add; no series-switch button in the header
   - Confirmed: 3-digit numbers may overlap the cover; short platform labels (icons maybe later); big "???" in logo colours
-- [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
+- [x] `fix/doubled-title-prefix` – Folge 235 title ("Die drei ??? - Die drei ??? und das Fantasmofon"); validate.py flags titles starting with the series name
+- [ ] `feat/browse-search` – NEXT (new session). Open questions to ask first: filter chips (mockup: ALLE · KLASSIKER 1–50 · 80ER · 2000ER · NEU; Kids version?), sort order (newest first / by number / switchable), search fields (title, number, year – also description?)
+  - grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
   - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)

@@ -51,10 +51,17 @@ def slugify(text):
 
 
 def clean_title(title, prefixes):
+    """Strip the series name from the start of a title, also when the website
+    repeats it ("Die drei ??? - Die drei ??? und das Fantasmofon")."""
     title = " ".join(title.split())
-    for prefix in prefixes:
-        if title.startswith(prefix + " ") or title.startswith(prefix + ","):
-            return re.sub(r"^[-–:,]\s*", "", title[len(prefix) + 1:])
+    stripped = True
+    while stripped:
+        stripped = False
+        for prefix in prefixes:
+            if title.startswith(prefix + " ") or title.startswith(prefix + ","):
+                title = re.sub(r"^[-–:,]\s*", "", title[len(prefix) + 1:])
+                stripped = True
+                break
     return title
 
 
