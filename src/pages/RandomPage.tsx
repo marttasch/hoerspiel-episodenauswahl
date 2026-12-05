@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { animate, motionValue, useReducedMotion } from 'motion/react';
-import { DialIcon } from '@/components/icons';
+import { RadioIcon } from '@/components/icons';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { EpisodesState } from '@/components/EpisodesState';
 import { Description } from '@/components/episode/Description';
+import { ShareButton } from '@/components/episode/ShareButton';
 import { Dial } from '@/components/random/Dial';
 import { dialPosition, numberAt, preloadImage, scanPath } from '@/components/random/scan';
 import { SymbolBackdrop } from '@/components/SymbolBackdrop';
 import { StreamingLinks } from '@/components/StreamingLinks';
+import { episodePath } from '@/data/episodeRoutes';
 import { pickRandomEpisode, randomCandidates } from '@/data/random';
 import { useResolvedTheme, useRouteSeries } from '@/hooks';
 import { displayTitle, formatDate } from '@/lib/format';
@@ -28,8 +30,7 @@ export function RandomPage() {
           <img
             src={resolved === 'dark' ? series.logo.onDark : series.logo.onLight}
             alt={series.name}
-            width={72}
-            className="h-auto w-[72px]"
+            className="h-auto max-h-11 w-auto max-w-[180px]"
           />
         </div>
         <EpisodesState seriesId={series.id}>
@@ -145,7 +146,13 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
 
   return (
     <div className="relative flex flex-col">
-      {/* Sits in the header row above (h-12), opposite the series logo. */}
+      {/* Share + heart sit in the header row above (h-12), opposite the series logo. */}
+      <ShareButton
+        title={shown ? `${series.name} – Folge ${shown.number}: ${displayTitle(shown.title)}` : series.name}
+        url={shown ? new URL(episodePath(series.id, shown), window.location.origin).href : undefined}
+        disabled={!shown || scanning}
+        className="absolute -top-12 right-14"
+      />
       <FavoriteButton
         seriesId={series.id}
         episodeId={shown?.id}
@@ -216,7 +223,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
           className="label flex h-13 w-full items-center justify-between rounded-md bg-accent px-[18px] text-sm font-bold text-on-accent transition-opacity disabled:cursor-wait disabled:opacity-70"
         >
           Suchlauf starten
-          <DialIcon />
+          <RadioIcon width={28} height={28} />
         </button>
       </div>
 
@@ -224,6 +231,17 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
 
       {shown && (
         <Description key={shown.id} text={shown.description} lines={4} className="animate-reveal px-1 pt-5" />
+      )}
+
+      {shown?.pageLink && (
+        <a
+          href={shown.pageLink}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="label mt-1 flex h-11 items-center self-start px-1 text-[11px] text-muted underline underline-offset-4 hover:text-text"
+        >
+          Offizielle Seite
+        </a>
       )}
 
       <p aria-live="polite" role="status" className="sr-only">

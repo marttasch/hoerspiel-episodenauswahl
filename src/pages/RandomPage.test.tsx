@@ -73,7 +73,7 @@ describe('RandomPage', () => {
     expect(animateMock).toHaveBeenCalledTimes(1);
     // The scan starts at the dial's beginning.
     expect(animateMock.mock.calls[0][1]).toEqual(expect.arrayContaining([0]));
-    expect(screen.getByRole('status')).toHaveTextContent(/^Folge \d+: .+/);
+    expect(document.querySelector('[aria-live]')).toHaveTextContent(/^Folge \d+: .+/);
     expect(useAppStore.getState().pickHistory.ddf).toEqual([id]);
   });
 
@@ -103,6 +103,18 @@ describe('RandomPage', () => {
     renderAt('/ddf');
     await findEpisodeHeading(47);
     expect(document.getElementById('episode-description')).toHaveTextContent(episode.description.trim());
+  });
+
+  it('shares the episode page link and links to the official page', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { ...navigator, share: undefined, clipboard: { writeText } });
+    const episode = loadSeriesFile('ddf').episodes.find((e) => e.id === 'ddf-047')!;
+    useAppStore.getState().setPicked('ddf', 'ddf-047');
+    renderAt('/ddf');
+    await findEpisodeHeading(47);
+    await userEvent.click(screen.getByRole('button', { name: 'Folge teilen' }));
+    expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/ddf/folge/47`);
+    expect(screen.getByRole('link', { name: 'Offizielle Seite' })).toHaveAttribute('href', episode.pageLink);
   });
 
   it('toggles the shown episode as a favourite with the heart button', async () => {
@@ -152,7 +164,7 @@ describe('RandomPage', () => {
     const id = pickedId()!;
     const number = Number(id.slice(4));
     await findEpisodeHeading(number);
-    expect(screen.getByRole('status')).toHaveTextContent(new RegExp(`^Folge ${number}: `));
+    expect(document.querySelector('[aria-live]')).toHaveTextContent(new RegExp(`^Folge ${number}: `));
     expect(animateMock).toHaveBeenCalledTimes(1);
     expect(useAppStore.getState().pickHistory.ddf).toEqual(['ddf-047', id]);
     expect(screen.getByRole('button', { name: 'Suchlauf starten' })).toBeEnabled();
