@@ -230,21 +230,13 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
 
       {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4 shrink-0" />}
 
-      {shown && (shown.description.trim() !== '' || shown.pageLink) && (
-        <div
+      {shown && (
+        <Description
           key={shown.id}
-          tabIndex={0}
-          role="region"
-          aria-label="Beschreibung"
-          className="mt-4 min-h-24 flex-1 overflow-y-auto overscroll-contain px-1 pt-3 pb-6 mask-[linear-gradient(to_bottom,transparent,black_12px,black_calc(100%-28px),transparent)] focus-visible:-outline-offset-2"
-        >
-          <Description
-            text={shown.description}
-            lines="all"
-            moreLink={shown.pageLink || undefined}
-            className="animate-reveal"
-          />
-        </div>
+          text={shown.description}
+          moreLink={shown.pageLink || undefined}
+          className="mt-4"
+        />
       )}
 
       <p aria-live="polite" role="status" className="sr-only">
