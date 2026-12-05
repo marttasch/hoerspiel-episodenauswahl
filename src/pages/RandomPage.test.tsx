@@ -97,6 +97,21 @@ describe('RandomPage', () => {
     expect(pickedId()).toBe('ddf-047');
   });
 
+  it('toggles the shown episode as a favourite with the heart button', async () => {
+    useAppStore.getState().setPicked('ddf', 'ddf-047');
+    renderAt('/ddf');
+    await findEpisodeHeading(47);
+    const heart = screen.getByRole('button', { name: 'Zu Favoriten hinzufügen' });
+    expect(heart).toHaveAttribute('aria-pressed', 'false');
+
+    await userEvent.click(heart);
+    expect(useAppStore.getState().favorites.ddf).toEqual(['ddf-047']);
+    expect(screen.getByRole('button', { name: 'Aus Favoriten entfernen' })).toHaveAttribute('aria-pressed', 'true');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Aus Favoriten entfernen' }));
+    expect(useAppStore.getState().favorites.ddf).toEqual([]);
+  });
+
   it('keeps the pick of each series when switching series', async () => {
     useAppStore.getState().setPicked('ddf', 'ddf-047');
     useAppStore.getState().setPicked('ddf-kids', 'ddf-kids-047');

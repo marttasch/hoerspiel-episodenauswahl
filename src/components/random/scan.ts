@@ -14,17 +14,24 @@ export interface ScanPath {
   times: number[];
 }
 
+/** Overshoot of the first wobble, as a share of the dial width. */
+export const WOBBLE = 0.025;
+
+const clamp01 = (p: number) => Math.min(Math.max(p, 0), 1);
+
 /**
- * Needle path of a scan from `from` to `to` (both 0…1): it first runs to the
- * dial end farther away from the target, then sweeps back and settles there,
- * like a radio's station search. `times` split the duration by distance.
+ * Needle path of a scan from `from` to `to` (both 0…1): it sweeps straight
+ * to the target, overshoots a little and wobbles back and forth with
+ * shrinking amplitude before it stops, like a tuning needle settling.
+ * The sweep takes 70 % of the time, the wobble the rest.
  */
 export function scanPath(from: number, to: number): ScanPath {
-  const edge = to >= 0.5 ? 0 : 1;
-  const first = Math.abs(edge - from);
-  const second = Math.abs(to - edge);
-  if (first < 0.02 || first + second === 0) return { keyframes: [from, to], times: [0, 1] };
-  return { keyframes: [from, edge, to], times: [0, first / (first + second), 1] };
+  const dir = to >= from ? 1 : -1;
+  const wobble = [1, -0.5, 0.2].map((f) => clamp01(to + dir * f * WOBBLE));
+  return {
+    keyframes: [from, ...wobble, to],
+    times: [0, 0.7, 0.82, 0.92, 1],
+  };
 }
 
 /**

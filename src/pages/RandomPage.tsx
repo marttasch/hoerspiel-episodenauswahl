@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { animate, motionValue, useReducedMotion } from 'motion/react';
-import { DialIcon } from '@/components/icons';
+import { DialIcon, HeartIcon } from '@/components/icons';
 import { EpisodesState } from '@/components/EpisodesState';
 import { Dial } from '@/components/random/Dial';
 import { dialPosition, numberAt, preloadImage, scanPath } from '@/components/random/scan';
@@ -15,8 +15,6 @@ import type { Episode, SeriesConfig } from '@/types';
 /** Duration of the needle sweep in seconds. */
 export const SCAN_DURATION = 1.3;
 
-/** Ease-out curve for the last leg: the needle settles on the station. */
-const settle = [0.22, 1, 0.36, 1] as const;
 
 /** Zufall: random pick with the radio dial ("Suchlauf"). */
 export function RandomPage() {
@@ -59,11 +57,13 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
 
   const storedId = useAppStore((s) => s.picked[series.id]);
   const setPicked = useAppStore((s) => s.setPicked);
+  const toggleFavorite = useAppStore((s) => s.toggleFavorite);
   const reducedMotion = useReducedMotion() ?? false;
 
   // What is on screen. During a scan the store already holds the new pick,
   // but cover, title and number only switch when the needle lands.
   const [shownId, setShownId] = useState(() => findCandidate(storedId)?.id);
+  const isFavorite = useAppStore((s) => shownId !== undefined && (s.favorites[series.id] ?? []).includes(shownId));
   // A missing or outdated stored pick starts a scan right away (see effect).
   const [scanning, setScanning] = useState(() => shownId === undefined && candidates.length > 0);
   const [announcement, setAnnouncement] = useState('');
@@ -114,7 +114,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         await animate(motionValue(from), keyframes, {
           duration: SCAN_DURATION,
           times,
-          ease: keyframes.length > 2 ? ['easeInOut', settle] : [settle],
+          ease: ['easeInOut', 'easeInOut', 'easeInOut', 'easeOut'],
           onUpdate: update,
         });
       }
@@ -147,7 +147,21 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
   const title = shown ? displayTitle(shown.title) : 'Suchlauf …';
 
   return (
-    <div className="flex flex-col">
+    <div className="relative flex flex-col">
+      {/* Sits in the header row above (h-11), opposite the series logo. */}
+      <button
+        type="button"
+        onClick={() => shown && toggleFavorite(series.id, shown.id)}
+        disabled={!shown || scanning}
+        aria-pressed={isFavorite}
+        aria-label={isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
+        className={
+          'absolute -top-11 right-0 flex size-11 items-center justify-center rounded-md border border-edge bg-glass backdrop-blur-sm transition-colors disabled:opacity-50 ' +
+          (isFavorite ? 'text-accent' : 'text-text')
+        }
+      >
+        <HeartIcon fill={isFavorite ? 'currentColor' : 'none'} />
+      </button>
       <div className="relative mt-4 h-[290px]">
         {shown ? (
           <img
