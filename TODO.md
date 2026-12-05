@@ -61,7 +61,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - Sort newest first (default) / oldest first via toggle; search matches title, number, year (accents/case ignored, every word must match)
   - 2-column cover grid with "FOLGE 47 · 1989" labels (year added on request), heading + search field pinned while scrolling (user); state in the URL (`?q=&typ=&sort=`), scroll position restored when going back (`ScrollRestoration`)
 - [x] `feat/episode-detail` – Folge
-  - Tilted cover + giant number like Zufall, blurred cover backdrop; label `FOLGE 47 · 24.11.1989 · AB 8` (age omitted when unknown)
+  - Tilted cover + giant number and big series symbol backdrop, all like Zufall (user); label `FOLGE 47 · 24.11.1989 · AB 8` (age omitted when unknown)
   - Header: back (history back inside the app, else Suchen), share (system share sheet, else copy link), heart (`FavoriteButton`, shared with Zufall)
   - Description cut to 8 lines with "Mehr lesen" (only when longer); streaming links; ‹ prev · Offizielle Seite · next › by number (gaps skipped, none for specials)
 - [ ] `feat/series-picker` – per-series accent colour

@@ -1,11 +1,11 @@
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
-import { CoverBackdrop } from '@/components/episode/CoverBackdrop';
 import { Description } from '@/components/episode/Description';
 import { ShareButton } from '@/components/episode/ShareButton';
 import { EpisodesState } from '@/components/EpisodesState';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/components/icons';
 import { StreamingLinks } from '@/components/StreamingLinks';
+import { SymbolBackdrop } from '@/components/SymbolBackdrop';
 import { episodePath, neighbourEpisodes, resolveEpisode } from '@/data/episodeRoutes';
 import { useRouteSeries } from '@/hooks';
 import { displayTitle, episodeLabel, formatDate } from '@/lib/format';
@@ -59,99 +59,101 @@ function EpisodeDetails({
   };
 
   return (
-    <article className="relative flex flex-col">
-      <CoverBackdrop key={episode.id} src={cover} />
+    <>
+      {/* Same background as Zufall: the series symbol, against the app column. */}
+      <SymbolBackdrop symbol={series.symbol} />
+      <article className="relative flex flex-col">
+        <div className="relative flex h-12 items-center gap-2">
+          <button type="button" onClick={back} aria-label="Zurück" className={glassButton}>
+            <ChevronLeftIcon width={22} height={22} />
+          </button>
+          <span className="flex-1" />
+          <ShareButton title={`${series.name} – ${episodeLabel(episode)}: ${title}`} />
+          <FavoriteButton seriesId={series.id} episodeId={episode.id} />
+        </div>
 
-      <div className="relative flex h-12 items-center gap-2">
-        <button type="button" onClick={back} aria-label="Zurück" className={glassButton}>
-          <ChevronLeftIcon width={22} height={22} />
-        </button>
-        <span className="flex-1" />
-        <ShareButton title={`${series.name} – ${episodeLabel(episode)}: ${title}`} />
-        <FavoriteButton seriesId={series.id} episodeId={episode.id} />
-      </div>
+        {/* Tilted cover + giant number, as on Zufall. */}
+        <div className={isRegular ? 'relative mt-4 h-[290px]' : 'relative mt-4 h-[260px]'}>
+          <img
+            key={episode.id}
+            src={cover}
+            alt={`Cover: ${title}`}
+            width={228}
+            height={228}
+            decoding="async"
+            className="absolute top-4 left-1 size-[228px] -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
+          />
+          {isRegular && (
+            <>
+              <span
+                aria-hidden="true"
+                className="label absolute right-1 bottom-[112px] text-[11px] tracking-[0.2em] text-soft"
+              >
+                Folge
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute right-0 bottom-0 font-display text-[112px] leading-none font-bold tracking-[-0.04em] tabular-nums"
+              >
+                {episode.number}
+              </span>
+            </>
+          )}
+        </div>
 
-      {/* Tilted cover + giant number, as on Zufall. */}
-      <div className={isRegular ? 'relative mt-4 h-[290px]' : 'relative mt-4 h-[260px]'}>
-        <img
-          key={episode.id}
-          src={cover}
-          alt={`Cover: ${title}`}
-          width={228}
-          height={228}
-          decoding="async"
-          className="absolute top-4 left-1 size-[228px] -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
-        />
-        {isRegular && (
-          <>
-            <span
-              aria-hidden="true"
-              className="label absolute right-1 bottom-[112px] text-[11px] tracking-[0.2em] text-soft"
+        <div className="relative flex flex-col gap-1.5 px-1 pt-5">
+          <div className="label text-xs text-muted">{metaLine(episode)}</div>
+          <h1 className="m-0 text-[32px] leading-[1.1] text-balance">
+            <span className="sr-only">{episodeLabel(episode)}: </span>
+            {title}
+          </h1>
+        </div>
+
+        <div className="relative px-1 pt-3">
+          <Description key={episode.id} text={episode.description} />
+        </div>
+
+        <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-4" />
+
+        <nav aria-label="Weitere Folgen" className="relative mt-4 grid grid-cols-[1fr_auto_1fr] items-center px-1">
+          {previous ? (
+            <Link
+              to={episodePath(series.id, previous)}
+              aria-label={`Vorherige: ${episodeLabel(previous)}`}
+              className="label -ml-2 flex h-11 items-center gap-1 justify-self-start px-2 text-[11px] text-muted no-underline hover:text-text"
             >
-              Folge
-            </span>
-            <span
-              aria-hidden="true"
-              className="absolute right-0 bottom-0 font-display text-[112px] leading-none font-bold tracking-[-0.04em] tabular-nums"
+              <ChevronLeftIcon width={16} height={16} />
+              {episodeLabel(previous)}
+            </Link>
+          ) : (
+            <span />
+          )}
+          {episode.pageLink ? (
+            <a
+              href={episode.pageLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label flex h-11 items-center px-2 text-[11px] text-muted underline underline-offset-4 hover:text-text"
             >
-              {episode.number}
-            </span>
-          </>
-        )}
-      </div>
-
-      <div className="relative flex flex-col gap-1.5 px-1 pt-5">
-        <div className="label text-xs text-muted">{metaLine(episode)}</div>
-        <h1 className="m-0 text-[32px] leading-[1.1] text-balance">
-          <span className="sr-only">{episodeLabel(episode)}: </span>
-          {title}
-        </h1>
-      </div>
-
-      <div className="relative px-1 pt-3">
-        <Description key={episode.id} text={episode.description} />
-      </div>
-
-      <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-4" />
-
-      <nav aria-label="Weitere Folgen" className="relative mt-4 grid grid-cols-[1fr_auto_1fr] items-center px-1">
-        {previous ? (
-          <Link
-            to={episodePath(series.id, previous)}
-            aria-label={`Vorherige: ${episodeLabel(previous)}`}
-            className="label -ml-2 flex h-11 items-center gap-1 justify-self-start px-2 text-[11px] text-muted no-underline hover:text-text"
-          >
-            <ChevronLeftIcon width={16} height={16} />
-            {episodeLabel(previous)}
-          </Link>
-        ) : (
-          <span />
-        )}
-        {episode.pageLink ? (
-          <a
-            href={episode.pageLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="label flex h-11 items-center px-2 text-[11px] text-muted underline underline-offset-4 hover:text-text"
-          >
-            Offizielle Seite
-          </a>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            to={episodePath(series.id, next)}
-            aria-label={`Nächste: ${episodeLabel(next)}`}
-            className="label -mr-2 flex h-11 items-center gap-1 justify-self-end px-2 text-[11px] text-muted no-underline hover:text-text"
-          >
-            {episodeLabel(next)}
-            <ChevronRightIcon width={16} height={16} />
-          </Link>
-        ) : (
-          <span />
-        )}
-      </nav>
-    </article>
+              Offizielle Seite
+            </a>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <Link
+              to={episodePath(series.id, next)}
+              aria-label={`Nächste: ${episodeLabel(next)}`}
+              className="label -mr-2 flex h-11 items-center gap-1 justify-self-end px-2 text-[11px] text-muted no-underline hover:text-text"
+            >
+              {episodeLabel(next)}
+              <ChevronRightIcon width={16} height={16} />
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+      </article>
+    </>
   );
 }

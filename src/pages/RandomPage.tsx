@@ -5,7 +5,7 @@ import { FavoriteButton } from '@/components/FavoriteButton';
 import { EpisodesState } from '@/components/EpisodesState';
 import { Dial } from '@/components/random/Dial';
 import { dialPosition, numberAt, preloadImage, scanPath } from '@/components/random/scan';
-import { SymbolBackdrop } from '@/components/random/SymbolBackdrop';
+import { SymbolBackdrop } from '@/components/SymbolBackdrop';
 import { StreamingLinks } from '@/components/StreamingLinks';
 import { pickRandomEpisode, randomCandidates } from '@/data/random';
 import { useResolvedTheme, useRouteSeries } from '@/hooks';

@@ -38,8 +38,6 @@
   --tick-minor: #cfcdc6;
   --tick-major: #8e8c86;
   --cover-shadow: 0 24px 48px rgba(40, 30, 20, 0.3);
-  /* Folge: blurred cover behind the top of the page. */
-  --backdrop-opacity: 0.35;
 
   color-scheme: light;
 }
@@ -61,7 +59,6 @@
   --tick-minor: #3a3d4b;
   --tick-major: #6a6d7c;
   --cover-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
-  --backdrop-opacity: 0.55;
 
   color-scheme: dark;
 }
