@@ -1,17 +1,166 @@
+import { useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router';
+import { CloseIcon, SearchIcon, SortIcon } from '@/components/icons';
 import { EpisodesState } from '@/components/EpisodesState';
-import { EpisodeList } from '@/components/EpisodeList';
 import { PageHeading } from '@/components/PageHeading';
+import { EpisodeGrid } from '@/components/search/EpisodeGrid';
+import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
+import {
+  parseSortOrder,
+  parseTypeFilter,
+  queryTokens,
+  searchEpisodes,
+  type SortOrder,
+  type TypeFilter,
+} from '@/data/search';
 import { useRouteSeries } from '@/hooks';
+import type { Episode, SeriesConfig } from '@/types';
 
-/** Suchen – placeholder until phase 4 (grid, search). */
+const typeOptions: { value: TypeFilter; label: string }[] = [
+  { value: 'alle', label: 'Alle' },
+  { value: 'folgen', label: 'Folgen' },
+  { value: 'specials', label: 'Specials' },
+];
+
+const sortLabel: Record<SortOrder, string> = { neu: 'Neueste zuerst', alt: 'Älteste zuerst' };
+
+/**
+ * Suchen: search field (title, number, year), type filter, sort order and a
+ * cover grid. The state lives in the URL (`?q=&typ=&sort=`), so going back
+ * from an episode restores the search.
+ */
 export function SearchPage() {
   const series = useRouteSeries();
   return (
-    <section className="flex flex-col gap-6">
+    <section className="flex flex-col gap-5">
       <PageHeading eyebrow={series.name}>Suchen</PageHeading>
       <EpisodesState seriesId={series.id}>
-        {(episodes) => <EpisodeList seriesId={series.id} episodes={episodes} />}
+        {/* Keyed per series: a search never carries over to another series. */}
+        {(episodes) => <EpisodeSearch key={series.id} series={series} episodes={episodes} />}
       </EpisodesState>
     </section>
+  );
+}
+
+function EpisodeSearch({ series, episodes }: { series: SeriesConfig; episodes: Episode[] }) {
+  const [params, setParams] = useSearchParams();
+  const type = parseTypeFilter(params.get('typ'));
+  const sort = parseSortOrder(params.get('sort'));
+  // The field keeps its own state so typing never waits for a navigation.
+  const [query, setQuery] = useState(() => params.get('q') ?? '');
+
+  const hasSpecials = episodes.some((e) => e.type !== 'regular');
+  const results = searchEpisodes(episodes, { query, type, sort });
+  const filtering = queryTokens(query).length > 0 || type !== 'alle';
+
+  /** Write one value to the URL; defaults are left out. Replaces the entry, keeps the scroll. */
+  const update = (key: string, value: string, fallback: string) => {
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value === fallback) next.delete(key);
+        else next.set(key, value);
+        return next;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  };
+
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    update('q', value.trim() === '' ? '' : value, '');
+  };
+
+  const reset = () => {
+    setQuery('');
+    setParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.delete('q');
+      next.delete('typ');
+      return next;
+    }, { replace: true, preventScrollReset: true });
+  };
+
+  // Enter closes the on-screen keyboard; results are already live.
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    (document.activeElement as HTMLElement | null)?.blur();
+  };
+
+  return (
+    <div className="flex flex-col gap-4">
+      <form role="search" onSubmit={submit} className="relative">
+        <SearchIcon
+          width={18}
+          height={18}
+          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+        />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => changeQuery(e.target.value)}
+          placeholder="Titel, Nummer oder Jahr"
+          aria-label="Folgen durchsuchen"
+          enterKeyHint="search"
+          autoComplete="off"
+          spellCheck={false}
+          className="h-12 w-full appearance-none rounded-md border border-edge bg-surface pr-12 pl-11 text-[15px] text-text placeholder:text-muted focus-visible:outline-offset-0 [&::-webkit-search-cancel-button]:hidden"
+        />
+        {query !== '' && (
+          <button
+            type="button"
+            onClick={() => changeQuery('')}
+            aria-label="Suche leeren"
+            className="absolute top-0 right-0 flex size-12 items-center justify-center text-muted hover:text-text"
+          >
+            <CloseIcon width={18} height={18} />
+          </button>
+        )}
+      </form>
+
+      {hasSpecials && (
+        <SegmentedControl
+          value={type}
+          onValueChange={(value) => update('typ', value, 'alle')}
+          aria-label="Art"
+        >
+          {typeOptions.map((option) => (
+            <SegmentedControlItem key={option.value} value={option.value}>
+              {option.label}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+      )}
+
+      <div className="flex items-center justify-between gap-3">
+        <p aria-live="polite" className="label m-0 text-[11px] text-muted">
+          {filtering ? `${results.length} Treffer` : `${results.length} Folgen`}
+        </p>
+        <button
+          type="button"
+          onClick={() => update('sort', sort === 'neu' ? 'alt' : 'neu', 'neu')}
+          aria-label={`Sortierung: ${sortLabel[sort]}`}
+          className="label -mr-2 flex h-11 items-center gap-2 px-2 text-[11px] text-soft hover:text-text"
+        >
+          {sortLabel[sort]}
+          <SortIcon width={16} height={16} />
+        </button>
+      </div>
+
+      {results.length > 0 ? (
+        <EpisodeGrid series={series} episodes={results} />
+      ) : (
+        <div className="flex flex-col items-start gap-3 pt-2">
+          <p className="m-0 text-muted">Keine Folgen gefunden.</p>
+          <button
+            type="button"
+            onClick={reset}
+            className="label h-11 rounded-md border border-edge px-4 text-[11px]"
+          >
+            Suche zurücksetzen
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

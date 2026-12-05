@@ -21,3 +21,6 @@ if (!window.matchMedia) {
       dispatchEvent: () => false,
     }) as MediaQueryList;
 }
+
+// jsdom has no scrolling (ScrollRestoration calls window.scrollTo).
+window.scrollTo = () => {};
