@@ -54,6 +54,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
+  - Open: episode count per series card ("237 FOLGEN") – load every series' episodes.json on the picker, or store a count? Decide in this branch.
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
@@ -92,3 +93,5 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: "Zombie-Alarm" stays a special as the website lists it; gaps DDF 82 and Kids 54/84 stay open until data is provided.
 - 2026-12-05: Phase 3: delete legacy files (old src, public/data, public/assets; recoverable via tag legacy-v1); first visit starts on the series picker; episode URLs `/ddf/folge/47`, specials/boxes `/ddf/special/<slug>`.
 - 2026-12-05: Phase 3: new localStorage key `hoerspiel-episodenauswahl` (version 1); episode data and random picks are in-memory only, keyed per series.
+- 2026-12-05: Deploy workflow on Node 22 (React Router 8, Vitest need it).
+- 2026-12-05: Phase 3 choices confirmed: tabs greyed out until a series is chosen; SUCHEN active on episode pages; `/ddf/folge/047` also opens Folge 47; shortName "Die drei ???" / "Kids".
