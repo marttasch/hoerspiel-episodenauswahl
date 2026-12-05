@@ -1,4 +1,4 @@
-import { Outlet, useParams } from 'react-router';
+import { Outlet, ScrollRestoration, useParams } from 'react-router';
 import { getSeries } from '@/config/series';
 import { useThemeEffect } from '@/hooks';
 import { useAppStore } from '@/store/useAppStore';
@@ -25,6 +25,8 @@ export function AppShell() {
         <TabBar seriesId={seriesId} />
       </div>
       <Grain />
+      {/* Back from an episode returns to the same spot in the grid. */}
+      <ScrollRestoration />
     </>
   );
 }

@@ -1,3 +1,5 @@
+import type { Episode } from '@/types';
+
 /** `1989-11-24` → `24.11.1989` (no Date parsing, so no time-zone shifts). */
 export function formatDate(isoDate: string): string {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
@@ -10,4 +12,11 @@ export function formatDate(isoDate: string): string {
  */
 export function displayTitle(title: string): string {
   return /^und\s/.test(title) ? `… ${title}` : title;
+}
+
+const typeLabel = { special: 'Special', box: 'Box' } as const;
+
+/** Short label of an episode: `Folge 47`, `Special` or `Box`. */
+export function episodeLabel(episode: Pick<Episode, 'type' | 'number'>): string {
+  return episode.type === 'regular' ? `Folge ${episode.number}` : typeLabel[episode.type];
 }

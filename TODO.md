@@ -56,8 +56,10 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - Heart (favourite) button top right, 48 px, accent colour, pop on add; no series-switch button in the header
   - Confirmed: 3-digit numbers may overlap the cover; short platform labels (icons maybe later); big "???" in logo colours
 - [x] `fix/doubled-title-prefix` – Folge 235 title ("Die drei ??? - Die drei ??? und das Fantasmofon"); validate.py flags titles starting with the series name
-- [ ] `feat/browse-search` – NEXT (new session). Open questions to ask first: filter chips (mockup: ALLE · KLASSIKER 1–50 · 80ER · 2000ER · NEU; Kids version?), sort order (newest first / by number / switchable), search fields (title, number, year – also description?)
-  - grid/list, search by title, number, year (tab label "Suchen")
+- [x] `feat/browse-search` – Suchen
+  - Type filter ALLE · FOLGEN · SPECIALS (specials incl. boxes; hidden when a series has none), no era chips
+  - Sort newest first (default) / oldest first via toggle; search matches title, number, year (accents/case ignored, every word must match)
+  - 2-column cover grid with "FOLGE 47 · 1989" labels (year added on request), heading + search field pinned while scrolling (user); state in the URL (`?q=&typ=&sort=`), scroll position restored when going back (`ScrollRestoration`)
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
   - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)
@@ -104,4 +106,5 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Series picker counts come from the loaded data, never fixed counts in the config.
 - 2026-12-05: Zufall: auto-pick on first open (scan animation runs once); pick is saved across reloads (store version 2); cover/title not tappable; a new scan avoids the last 10 picks of that series.
 - 2026-12-05: Zufall built (`feat/random`): store version 2 persists `picked` + `pickHistory`; streaming buttons show only platforms the episode links to.
+- 2026-12-05: Suchen: type filter only (Alle/Folgen/Specials), newest first + switchable, search on title/number/year (not description), 2-column grid, pinned heading + search field (user).
 - 2026-12-05: Zufall header: heart button top right (user); scan goes directly to the target with a small wobble instead of the end-to-end sweep (user).
