@@ -90,7 +90,8 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 ## Phase 6 – Release prep
 - [ ] Update README
 - [ ] Daily scraper GitHub Action (`.github/workflows/update-data.yml`, commits to main → deploys)
-- [ ] **Ask before pushing** – the first push deploys the rebuild
+- [x] **Ask before pushing** – the first push deploys the rebuild (pushed 2026-12-05, deploy ok; git auth via `gh auth setup-git`)
+- [x] `chore/deploy-actions` – deploy workflow actions on current majors (all Node 24): checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5
 
 ## Later
 - [ ] Heard tracking (mark episodes as heard, random skips them)
@@ -119,6 +120,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: "Zombie-Alarm" stays a special as the website lists it; gaps DDF 82 and Kids 54/84 stay open until data is provided.
 - 2026-12-05: Phase 3: delete legacy files (old src, public/data, public/assets; recoverable via tag legacy-v1); first visit starts on the series picker; episode URLs `/ddf/folge/47`, specials/boxes `/ddf/special/<slug>`.
 - 2026-12-05: Phase 3: new localStorage key `hoerspiel-episodenauswahl` (version 1); episode data and random picks are in-memory only, keyed per series.
+- 2026-12-05: Rebuild is live (first push of main).
 - 2026-12-05: Deploy workflow on Node 22 (React Router 8, Vitest need it).
 - 2026-12-05: Phase 3 choices confirmed: tabs greyed out until a series is chosen; SUCHEN active on episode pages; `/ddf/folge/047` also opens Folge 47; shortName "Die drei ???" / "Kids".
 - 2026-12-05: Series picker counts come from the loaded data, never fixed counts in the config.
