@@ -25,8 +25,10 @@ export function RandomPage() {
   return (
     <>
       <SymbolBackdrop symbol={series.symbol} />
-      {/* Fills <main> above the tab bar; the description scrolls inside. */}
-      <section className="relative flex min-h-0 flex-1 flex-col">
+      {/* Pinned to the top like Folge and filling <main> exactly: the header sits
+          right below the status bar (cancels <main>'s top padding), the page
+          never scrolls, only the description does. */}
+      <section className="relative -mt-(--page-top) -mb-6 flex min-h-0 flex-1 flex-col overflow-hidden pt-[max(0.5rem,env(safe-area-inset-top))]">
         <div className="flex h-12 shrink-0 items-center">
           <img
             src={resolved === 'dark' ? series.logo.onDark : series.logo.onLight}
@@ -160,7 +162,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         disabled={scanning}
         className="absolute -top-12 right-0"
       />
-      <div className="relative mt-4 h-[290px] shrink-0">
+      <div className="relative h-[290px] shrink-0">
         {shown ? (
           <img
             key={shown.id}

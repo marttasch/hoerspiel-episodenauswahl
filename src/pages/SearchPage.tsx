@@ -96,13 +96,17 @@ function SearchView({ series }: { series: SeriesConfig }) {
   };
 
   return (
-    <section className="flex flex-col">
-      {/* Leaves the viewport exactly when the header below starts to stick. */}
-      <div ref={sentinelRef} aria-hidden="true" />
-      {/* Pinned: heading + search field stay on top while the grid scrolls. */}
+    // Starts at the very top of <main> (cancels its top padding).
+    <section className="-mt-(--page-top) flex flex-col">
+      {/* 1px at the very top: scrolled out as soon as the grid moves under the
+          header, which then shows its hairline. */}
+      <div ref={sentinelRef} aria-hidden="true" className="h-px" />
+      {/* Pinned from the start: covers <main>'s top padding too, so nothing
+          scrolls visibly above or behind it; the heading sits at the same
+          height as on Favoriten (--page-top). */}
       <div
         className={cn(
-          'sticky top-0 z-10 -mx-5 -mt-4 flex flex-col gap-4 border-b bg-bg px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 transition-colors',
+          'sticky top-0 z-10 -mx-5 -mt-px flex flex-col gap-4 border-b bg-bg px-5 pt-(--page-top) pb-4 transition-colors',
           stuck ? 'border-line' : 'border-transparent',
         )}
       >

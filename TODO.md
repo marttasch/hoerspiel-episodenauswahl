@@ -93,7 +93,8 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] **Ask before pushing** – the first push deploys the rebuild (pushed 2026-12-05, deploy ok; git auth via `gh auth setup-git`)
 - [x] Service worker: `skipWaiting` + `clientsClaim` + `cleanupOutdatedCaches`, so the new worker replaces the legacy app's worker right away (old app kept showing after the first deploy)
 - [x] `chore/deploy-actions` – deploy workflow actions on current majors (all Node 24): checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5
-- [x] Mobile feedback (`feat/rebuild-scaffold`, 2026-12-06): app fills the viewport (100dvh), only `<main>` scrolls, tab bar fixed; Folge pinned to the top (no extra top spacing, more room for the description); tab bar hidden until a series is chosen. Not yet checked on a phone after the change.
+- [x] Mobile feedback (`feat/rebuild-scaffold`, 2026-12-06): app fills the viewport (100dvh), only `<main>` scrolls, tab bar fixed; Folge pinned to the top (no extra top spacing, more room for the description); tab bar hidden until a series is chosen.
+- [x] Mobile feedback 2 (2026-12-06): Zufall pinned to the top, page never scrolls, only the description; Suchen header pinned from the start at the Favoriten heading height (grid no longer visible above/behind it). Not yet checked on a phone.
 
 ## Later
 - [ ] Heard tracking (mark episodes as heard, random skips them)
