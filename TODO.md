@@ -17,8 +17,8 @@ Rollback point: tag `legacy-v1` (the app before the rebuild).
 - [x] Work out A: Zufall, Durchsuchen, Folge, Favoriten, Serien – dark, light, Kids variant
 - [x] Active bottom tab highlighted with a tinted background pill
 - [x] Signature ideas (Kassettenregal, Sendersuchlauf, Große Fragezeichen); user picked 2+3 combined
-- [ ] User approves the combined Zufall screen (slim dial, big series symbol, grain, square buttons)
-- [ ] Roll the combined look out to Durchsuchen, Folge, Favoriten, Serien (dark + light)
+- [x] User approves the combined Zufall screen (slim dial, big series symbol, grain, square buttons)
+- [x] Roll the combined look out to Suchen, Folge, Favoriten, Serien (dark + light) – canvas page "Final"
 - [ ] Tweak accent colours: DDF light-mode red not liked yet (currently #D7191F in both modes); Kids #0A6FC2
 
 Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
@@ -44,7 +44,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 
 ## Phase 4 – Screens (one branch each, built to the chosen mockup)
 - [ ] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
-- [ ] `feat/browse-search` – grid/list, search by title, number, year
+- [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
 
