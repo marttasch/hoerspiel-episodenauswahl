@@ -52,7 +52,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 ## Phase 4 – Screens (one branch each, built to the chosen mockup)
 - [x] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
   - Store version 2: `picked` and `pickHistory` (last 10 per series) persisted, v1 migrated
-  - Scan = radio seek: needle catches 0–2 stations on the way, overshoots slightly and tunes back (Motion, ~0.5–1.8 s by distance); reduced motion jumps; auto-scan on first open or when the saved pick is gone
+  - Scan = one smooth move to the target, slight overshoot, slow fine-tune before stopping; 2–3 s by distance (Motion); reduced motion jumps; auto-scan on first open or when the saved pick is gone
   - Heart (favourite) button top right, 48 px, accent colour, pop on add; no series-switch button in the header
   - Confirmed: 3-digit numbers may overlap the cover; short platform labels (icons maybe later); big "???" in logo colours
 - [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
