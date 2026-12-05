@@ -64,6 +64,10 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - Tilted cover + giant number and big series symbol backdrop, all like Zufall (user); label `FOLGE 47 · 24.11.1989 · AB 8` (age omitted when unknown)
   - Header: back (history back inside the app, else Suchen), share (system share sheet, else copy link), heart (`FavoriteButton`, shared with Zufall)
   - Description cut to 8 lines with "Mehr lesen" (only when longer); streaming links; ‹ prev · Offizielle Seite · next › by number (gaps skipped, none for specials)
+- [x] `feat/favorites` – Favoriten
+  - List as in the mockup (64 px cover, `FOLGE 147 · 2011`, title, filled heart to remove), last added first, ids missing from the data skipped
+  - Removing shows "Folge 147 entfernt · RÜCKGÄNGIG" for 5 s; undo puts it back at its old position (`restoreFavorite`, no store version bump)
+  - Empty state: hint + ZUM ZUFALL / FOLGEN DURCHSUCHEN
 - [ ] `feat/series-picker` – per-series accent colour
   - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)
 
@@ -111,4 +115,5 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Zufall built (`feat/random`): store version 2 persists `picked` + `pickHistory`; streaming buttons show only platforms the episode links to.
 - 2026-12-05: Suchen: type filter only (Alle/Folgen/Specials), newest first + switchable, search on title/number/year (not description), 2-column grid, pinned heading + search field (user).
 - 2026-12-05: Folge: cover like Zufall (tilted + big number), collapsed description with "Mehr lesen", prev/next by number, age in the label line (user).
+- 2026-12-05: Favoriten: list layout, last added first, remove with 5 s undo, empty state with hint + buttons (user).
 - 2026-12-05: Zufall header: heart button top right (user); scan goes directly to the target with a small wobble instead of the end-to-end sweep (user).

@@ -1,27 +1,169 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { EpisodesState } from '@/components/EpisodesState';
-import { EpisodeList } from '@/components/EpisodeList';
+import { HeartIcon } from '@/components/icons';
 import { PageHeading } from '@/components/PageHeading';
-import { selectFavorites, useAppStore } from '@/store/useAppStore';
+import { episodePath } from '@/data/episodeRoutes';
 import { useRouteSeries } from '@/hooks';
+import { displayTitle, episodeLabel } from '@/lib/format';
+import { selectFavorites, useAppStore } from '@/store/useAppStore';
+import type { Episode, SeriesConfig } from '@/types';
 
-/** Favoriten – placeholder until phase 4. */
+/** How long the "Rückgängig" bar stays after removing a favourite. */
+const UNDO_MS = 5000;
+
+/** Favoriten: the series' favourites, last added first, removable with undo. */
 export function FavoritesPage() {
   const series = useRouteSeries();
-  const favoriteIds = useAppStore(selectFavorites(series.id));
-
   return (
-    <section className="flex flex-col gap-6">
-      <PageHeading eyebrow={`${favoriteIds.length} gemerkt`}>Favoriten</PageHeading>
+    <section className="flex flex-col gap-5">
+      <PageHeading eyebrow={series.name}>Favoriten</PageHeading>
       <EpisodesState seriesId={series.id}>
-        {(episodes) => {
-          const favorites = episodes.filter((e) => favoriteIds.includes(e.id));
-          return favorites.length > 0 ? (
-            <EpisodeList seriesId={series.id} episodes={favorites} />
-          ) : (
-            <p className="m-0 text-muted">Noch keine Favoriten.</p>
-          );
-        }}
+        {/* Keyed per series: a pending undo never carries over. */}
+        {(episodes) => <FavoritesList key={series.id} series={series} episodes={episodes} />}
       </EpisodesState>
     </section>
+  );
+}
+
+interface Removed {
+  episode: Episode;
+  /** Position in the stored list (oldest first), for undo. */
+  index: number;
+}
+
+function FavoritesList({ series, episodes }: { series: SeriesConfig; episodes: Episode[] }) {
+  const favoriteIds = useAppStore(selectFavorites(series.id));
+  const toggleFavorite = useAppStore((s) => s.toggleFavorite);
+  const restoreFavorite = useAppStore((s) => s.restoreFavorite);
+  const [removed, setRemoved] = useState<Removed | null>(null);
+
+  useEffect(() => {
+    if (!removed) return;
+    const timer = setTimeout(() => setRemoved(null), UNDO_MS);
+    return () => clearTimeout(timer);
+  }, [removed]);
+
+  // Stored oldest first; ids no longer in the data are skipped.
+  const byId = new Map(episodes.map((e) => [e.id, e]));
+  const favorites = favoriteIds
+    .flatMap((id) => byId.get(id) ?? [])
+    .reverse();
+
+  const remove = (episode: Episode) => {
+    setRemoved({ episode, index: favoriteIds.indexOf(episode.id) });
+    toggleFavorite(series.id, episode.id);
+  };
+
+  const undo = () => {
+    if (!removed) return;
+    restoreFavorite(series.id, removed.episode.id, removed.index);
+    setRemoved(null);
+  };
+
+  return (
+    <>
+      {favorites.length > 0 ? (
+        <div className="flex flex-col gap-3">
+          <p className="label m-0 text-[11px] text-muted">
+            {favorites.length === 1 ? '1 Folge' : `${favorites.length} Folgen`}
+          </p>
+          <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+            {favorites.map((episode) => (
+              <FavoriteRow key={episode.id} series={series} episode={episode} onRemove={remove} />
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <EmptyState seriesId={series.id} />
+      )}
+
+      {removed && (
+        <div
+          role="status"
+          className="fixed bottom-[calc(4.5rem+max(0.5rem,env(safe-area-inset-bottom)))] left-1/2 z-20 flex w-[min(440px,calc(100%-2.5rem))] -translate-x-1/2 items-center justify-between gap-3 rounded-md bg-text py-1 pr-1 pl-4 text-bg shadow-lg"
+        >
+          <span className="min-w-0 truncate text-sm">{episodeLabel(removed.episode)} entfernt</span>
+          <button
+            type="button"
+            onClick={undo}
+            className="label h-11 shrink-0 rounded-md px-3 text-[11px] text-bg hover:bg-bg/10"
+          >
+            Rückgängig
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
+function FavoriteRow({
+  series,
+  episode,
+  onRemove,
+}: {
+  series: SeriesConfig;
+  episode: Episode;
+  onRemove: (episode: Episode) => void;
+}) {
+  const label = episodeLabel(episode);
+  return (
+    <li className="flex items-center gap-2 rounded-md bg-surface p-2.5">
+      <Link
+        to={episodePath(series.id, episode)}
+        className="group flex min-w-0 flex-1 items-center gap-3.5 no-underline"
+      >
+        <img
+          src={`${series.assetBase}${episode.cover}`}
+          alt=""
+          width={64}
+          height={64}
+          loading="lazy"
+          decoding="async"
+          className="size-16 shrink-0 rounded-md bg-bg object-cover"
+        />
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="label text-[11px] tracking-[0.14em] text-muted">
+            {label} · {episode.date.slice(0, 4)}
+          </span>
+          <span className="line-clamp-2 text-[15px] leading-[1.3] font-semibold group-hover:text-accent">
+            {displayTitle(episode.title)}
+          </span>
+        </span>
+      </Link>
+      <button
+        type="button"
+        onClick={() => onRemove(episode)}
+        aria-label={`${label} aus Favoriten entfernen`}
+        className="flex size-11 shrink-0 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent-tint active:scale-95"
+      >
+        <HeartIcon width={22} height={22} fill="currentColor" />
+      </button>
+    </li>
+  );
+}
+
+function EmptyState({ seriesId }: { seriesId: string }) {
+  return (
+    <div className="flex flex-col items-start gap-5 pt-2">
+      <div className="flex items-start gap-3 text-soft">
+        <HeartIcon width={22} height={22} className="mt-0.5 shrink-0 text-accent" />
+        <p className="m-0 leading-relaxed">Tippe auf das Herz bei einer Folge, um sie hier zu sammeln.</p>
+      </div>
+      <div className="flex w-full flex-col gap-2.5">
+        <Link
+          to={`/${seriesId}`}
+          className="label flex h-12 items-center justify-center rounded-md bg-accent px-3 text-[11px] font-bold text-on-accent no-underline"
+        >
+          Zum Zufall
+        </Link>
+        <Link
+          to={`/${seriesId}/suchen`}
+          className="label flex h-12 items-center justify-center rounded-md border border-edge px-3 text-[11px] text-text no-underline"
+        >
+          Folgen durchsuchen
+        </Link>
+      </div>
+    </div>
   );
 }

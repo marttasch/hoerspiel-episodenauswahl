@@ -38,6 +38,19 @@ describe('useAppStore', () => {
     expect(selectFavorites('ddf-kids')(useAppStore.getState())).toEqual(['ddf-kids-001']);
   });
 
+  it('restores a removed favourite at its old position', () => {
+    const { toggleFavorite, restoreFavorite } = useAppStore.getState();
+    toggleFavorite('ddf', 'ddf-001');
+    toggleFavorite('ddf', 'ddf-047');
+    toggleFavorite('ddf', 'ddf-100');
+    toggleFavorite('ddf', 'ddf-047');
+    restoreFavorite('ddf', 'ddf-047', 1);
+    expect(selectFavorites('ddf')(useAppStore.getState())).toEqual(['ddf-001', 'ddf-047', 'ddf-100']);
+    // Already there: unchanged.
+    restoreFavorite('ddf', 'ddf-047', 0);
+    expect(selectFavorites('ddf')(useAppStore.getState())).toEqual(['ddf-001', 'ddf-047', 'ddf-100']);
+  });
+
   it('returns a stable empty favourites array for unknown series', () => {
     const state = useAppStore.getState();
     expect(selectFavorites('ddf')(state)).toBe(selectFavorites('ddf')(state));
