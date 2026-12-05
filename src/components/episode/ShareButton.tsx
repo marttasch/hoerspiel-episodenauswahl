@@ -4,10 +4,20 @@ import { glassButton } from '@/lib/styles';
 import { cn } from '@/lib/utils';
 
 /**
- * Shares the current page URL via the system share sheet; where there is
+ * Shares `url` (default: the current page URL) via the system share sheet; where there is
  * none (most desktops), copies it and confirms with a tick for 2 s.
  */
-export function ShareButton({ title, className }: { title: string; className?: string }) {
+export function ShareButton({
+  title,
+  url,
+  disabled = false,
+  className,
+}: {
+  title: string;
+  url?: string;
+  disabled?: boolean;
+  className?: string;
+}) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
 
   useEffect(() => {
@@ -17,17 +27,17 @@ export function ShareButton({ title, className }: { title: string; className?: s
   }, [status]);
 
   const share = async () => {
-    const url = window.location.href;
+    const shareUrl = url ?? window.location.href;
     if (typeof navigator.share === 'function') {
       try {
-        await navigator.share({ title, url });
+        await navigator.share({ title, url: shareUrl });
       } catch {
         // Cancelled by the user – nothing to do.
       }
       return;
     }
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(shareUrl);
       setStatus('copied');
     } catch {
       setStatus('failed');
@@ -36,7 +46,13 @@ export function ShareButton({ title, className }: { title: string; className?: s
 
   return (
     <>
-      <button type="button" onClick={share} aria-label="Folge teilen" className={cn(glassButton, className)}>
+      <button
+        type="button"
+        onClick={share}
+        disabled={disabled}
+        aria-label="Folge teilen"
+        className={cn(glassButton, className)}
+      >
         {status === 'copied' ? <CheckIcon width={22} height={22} /> : <ShareIcon width={22} height={22} />}
       </button>
       <p role="status" className="sr-only">
