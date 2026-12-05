@@ -25,8 +25,8 @@ export function RandomPage() {
   return (
     <>
       <SymbolBackdrop symbol={series.symbol} />
-      {/* Fills the screen above the tab bar; the description scrolls inside. */}
-      <section className="relative flex h-[calc(100dvh-var(--page-top)-1.5rem-var(--tabbar-h))] flex-col">
+      {/* Fills <main> above the tab bar; the description scrolls inside. */}
+      <section className="relative flex min-h-0 flex-1 flex-col">
         <div className="flex h-12 shrink-0 items-center">
           <img
             src={resolved === 'dark' ? series.logo.onDark : series.logo.onLight}

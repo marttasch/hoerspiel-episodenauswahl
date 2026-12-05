@@ -9,7 +9,6 @@ interface Tab {
   /** Path below the series, or an absolute path for series-independent tabs. */
   to: (seriesId: string) => string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
-  needsSeries: boolean;
   /** Other locations that also mark this tab active. */
   alsoActive?: (pathname: string, state: unknown) => boolean;
 }
@@ -18,22 +17,20 @@ interface Tab {
 const episodePage = /^\/[^/]+\/(folge|special)\//;
 
 const tabs: Tab[] = [
-  { label: 'Suchlauf', to: (s) => `/${s}`, icon: RadioIcon, needsSeries: true },
+  { label: 'Suchlauf', to: (s) => `/${s}`, icon: RadioIcon },
   {
     label: 'Suchen',
     to: (s) => `/${s}/suchen`,
     icon: SearchIcon,
-    needsSeries: true,
     alsoActive: (pathname, state) => episodePage.test(pathname) && !cameFromFavorites(state),
   },
   {
     label: 'Favoriten',
     to: (s) => `/${s}/favoriten`,
     icon: HeartIcon,
-    needsSeries: true,
     alsoActive: (pathname, state) => episodePage.test(pathname) && cameFromFavorites(state),
   },
-  { label: 'Serien', to: () => '/serien', icon: GridIcon, needsSeries: false },
+  { label: 'Serien', to: () => '/serien', icon: GridIcon },
 ];
 
 const itemClass =
@@ -41,29 +38,20 @@ const itemClass =
 const activeClass = 'bg-accent-tint font-semibold text-text';
 const inactiveClass = 'font-medium text-muted hover:text-text';
 
-/** Bottom navigation. Series tabs are disabled until a series is chosen. */
-export function TabBar({ seriesId }: { seriesId: string | null }) {
+/**
+ * Bottom navigation, fixed at the bottom of the viewport-sized app column.
+ * Only shown once a series is chosen (see AppShell).
+ */
+export function TabBar({ seriesId }: { seriesId: string }) {
   const { pathname, state } = useLocation();
 
   return (
     <nav
       aria-label="Hauptnavigation"
-      className="sticky bottom-0 z-10 grid grid-cols-4 gap-1 border-t border-line bg-bg px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      className="relative z-10 grid shrink-0 grid-cols-4 gap-1 border-t border-line bg-bg px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
     >
-      {tabs.map(({ label, to, icon: TabIcon, needsSeries, alsoActive }) => {
-        if (needsSeries && !seriesId) {
-          return (
-            <span
-              key={label}
-              aria-disabled="true"
-              className={cn(itemClass, 'font-medium text-muted opacity-40')}
-            >
-              <TabIcon />
-              {label}
-            </span>
-          );
-        }
-        const href = to(seriesId ?? '');
+      {tabs.map(({ label, to, icon: TabIcon, alsoActive }) => {
+        const href = to(seriesId);
         const content = (
           <>
             <TabIcon />
