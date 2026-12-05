@@ -63,8 +63,10 @@ function EpisodeDetails({
     <>
       {/* Same background as Zufall: the series symbol, against the app column. */}
       <SymbolBackdrop symbol={series.symbol} />
-      <article className="relative flex flex-1 flex-col">
-        <div className="relative flex h-12 items-center gap-2">
+      {/* Viewport-sized like Zufall: the description scrolls inside, the nav row
+          sits on the tab bar (-mb-6 cancels <main>'s bottom padding). */}
+      <article className="relative -mb-6 flex h-[calc(100dvh-var(--page-top)-var(--tabbar-h))] flex-col">
+        <div className="relative flex h-12 shrink-0 items-center gap-2">
           <button type="button" onClick={back} aria-label="Zurück" className={glassButton}>
             <ChevronLeftIcon width={22} height={22} />
           </button>
@@ -74,7 +76,7 @@ function EpisodeDetails({
         </div>
 
         {/* Tilted cover + giant number, as on Zufall. */}
-        <div className={isRegular ? 'relative mt-4 h-[290px]' : 'relative mt-4 h-[260px]'}>
+        <div className={isRegular ? 'relative mt-4 h-[290px] shrink-0' : 'relative mt-4 h-[260px] shrink-0'}>
           <img
             key={episode.id}
             src={cover}
@@ -102,7 +104,7 @@ function EpisodeDetails({
           )}
         </div>
 
-        <div className="relative flex flex-col gap-1.5 px-1 pt-5">
+        <div className="relative flex shrink-0 flex-col gap-1.5 px-1 pt-5">
           <div className="label text-xs text-muted">{metaLine(episode)}</div>
           <h1 className="m-0 text-[32px] leading-[1.1] text-balance">
             <span className="sr-only">{episodeLabel(episode)}: </span>
@@ -110,16 +112,14 @@ function EpisodeDetails({
           </h1>
         </div>
 
-        <div className="relative px-1 pt-3">
-          <Description key={episode.id} text={episode.description} />
-        </div>
+        <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-4 shrink-0" />
 
-        <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-4 mb-6" />
+        <Description key={episode.id} text={episode.description} className="relative mt-4" />
 
-        {/* Pinned above the tab bar. */}
+        {/* Sticky in case a very short screen makes the page scroll. */}
         <nav
           aria-label="Weitere Folgen"
-          className="sticky bottom-(--tabbar-h) z-[5] -mx-5 mt-auto -mb-6 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
+          className="sticky bottom-(--tabbar-h) z-[5] -mx-5 mt-auto shrink-0 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
         >
           {previous ? (
             <Link

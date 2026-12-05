@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -103,24 +103,11 @@ describe('EpisodePage', () => {
     expect(await screen.findByText('Link kopiert')).toBeInTheDocument();
   });
 
-  it('collapses long descriptions behind "Mehr lesen"', async () => {
-    // jsdom has no layout: pretend the text is taller than its 8 lines.
-    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(500);
-    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(200);
-    vi.stubGlobal(
-      'ResizeObserver',
-      class {
-        constructor(private callback: () => void) {}
-        observe() {
-          this.callback();
-        }
-        disconnect() {}
-      },
-    );
+  it('shows the whole description in a scroll field, without a toggle', async () => {
+    const episode = loadSeriesFile('ddf').episodes.find((e) => e.id === 'ddf-047')!;
     renderAt('/ddf/folge/47');
-    const more = await screen.findByRole('button', { name: 'Mehr lesen' });
-    expect(more).toHaveAttribute('aria-expanded', 'false');
-    await act(async () => more.click());
-    expect(screen.getByRole('button', { name: 'Weniger anzeigen' })).toHaveAttribute('aria-expanded', 'true');
+    const region = await screen.findByRole('region', { name: 'Beschreibung' });
+    expect(region).toHaveTextContent(episode.description.trim());
+    expect(screen.queryByRole('button', { name: 'Mehr lesen' })).not.toBeInTheDocument();
   });
 });
