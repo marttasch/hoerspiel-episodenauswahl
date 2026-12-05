@@ -66,3 +66,32 @@ the publisher's CDN (`--no-download` disables downloading).
 
 Entries the website mislabels are fixed in `config.py`: title patterns for
 boxes and specials, and `OVERRIDES` per series and episode number.
+
+Specials that are not shown (format variants such as Dolby Atmos, readings,
+planetarium versions, Hörspiele zum Kinofilm) are listed in
+`EXCLUDE_TITLE_PATTERNS` / `EXCLUDE_DESCRIPTION_PATTERNS`. They stay in the
+raw data; only the build leaves them out.
+
+## Manual entries
+
+Episodes the websites don't list can be added by hand in
+`scraper/manual/<series>.json`: a list of entries in the raw format. A manual
+entry replaces a scraped regular episode with the same number.
+
+```json
+[
+  {
+    "episode_label": "Folge 82",
+    "episode_number": "82",
+    "episode_title": "Das Konfetti-Komplott",
+    "episode_date": "DD.MM.YYYY",
+    "episode_age": "",
+    "episode_image": "https://… (cover image URL)",
+    "episode_links": {},
+    "episode_Pagelink": "",
+    "episode_description": "…"
+  }
+]
+```
+
+Known gaps (2026-12-05): DDF Folge 82; Kids Folgen 54 and 84.
