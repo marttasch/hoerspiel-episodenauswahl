@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router';
 import { EpisodesState } from '@/components/EpisodesState';
 import { HeartIcon } from '@/components/icons';
@@ -6,6 +7,7 @@ import { PageHeading } from '@/components/PageHeading';
 import { episodePath } from '@/data/episodeRoutes';
 import { useRouteSeries } from '@/hooks';
 import { displayTitle, episodeLabel } from '@/lib/format';
+import { fromFavorites } from '@/lib/navState';
 import { selectFavorites, useAppStore } from '@/store/useAppStore';
 import type { Episode, SeriesConfig } from '@/types';
 
@@ -63,20 +65,23 @@ function FavoritesList({ series, episodes }: { series: SeriesConfig; episodes: E
 
   return (
     <>
-      {favorites.length > 0 ? (
-        <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3">
+        {favorites.length > 0 && (
           <p className="label m-0 text-[11px] text-muted">
             {favorites.length === 1 ? '1 Folge' : `${favorites.length} Folgen`}
           </p>
-          <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+        )}
+        {/* Always mounted, so even the last row fades out. */}
+        <ul className="m-0 flex list-none flex-col p-0">
+          {/* No animation on first render; removed rows fade out, restored ones fade in. */}
+          <AnimatePresence initial={false}>
             {favorites.map((episode) => (
               <FavoriteRow key={episode.id} series={series} episode={episode} onRemove={remove} />
             ))}
-          </ul>
-        </div>
-      ) : (
-        <EmptyState seriesId={series.id} />
-      )}
+          </AnimatePresence>
+        </ul>
+        {favorites.length === 0 && <EmptyState seriesId={series.id} />}
+      </div>
 
       {removed && (
         <div
@@ -107,39 +112,50 @@ function FavoriteRow({
   onRemove: (episode: Episode) => void;
 }) {
   const label = episodeLabel(episode);
+  const reducedMotion = useReducedMotion() ?? false;
   return (
-    <li className="flex items-center gap-2 rounded-md bg-surface p-2.5">
-      <Link
-        to={episodePath(series.id, episode)}
-        className="group flex min-w-0 flex-1 items-center gap-3.5 no-underline"
-      >
-        <img
-          src={`${series.assetBase}${episode.cover}`}
-          alt=""
-          width={64}
-          height={64}
-          loading="lazy"
-          decoding="async"
-          className="size-16 shrink-0 rounded-md bg-bg object-cover"
-        />
-        <span className="flex min-w-0 flex-col gap-1">
-          <span className="label text-[11px] tracking-[0.14em] text-muted">
-            {label} · {episode.date.slice(0, 4)}
+    // Height + spacing animate with the fade, so the rows below slide up/down.
+    <motion.li
+      // Clipped only while animating, so focus rings stay visible afterwards.
+      initial={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
+      animate={{ opacity: 1, height: 'auto', marginBottom: 10, transitionEnd: { overflow: 'visible' } }}
+      exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
+      transition={{ duration: reducedMotion ? 0 : 0.25, ease: 'easeOut' }}
+    >
+      <div className="flex items-center gap-2 rounded-md bg-surface p-2.5">
+        <Link
+          to={episodePath(series.id, episode)}
+          state={fromFavorites}
+          className="group flex min-w-0 flex-1 items-center gap-3.5 no-underline"
+        >
+          <img
+            src={`${series.assetBase}${episode.cover}`}
+            alt=""
+            width={64}
+            height={64}
+            loading="lazy"
+            decoding="async"
+            className="size-16 shrink-0 rounded-md bg-bg object-cover"
+          />
+          <span className="flex min-w-0 flex-col gap-1">
+            <span className="label text-[11px] tracking-[0.14em] text-muted">
+              {label} · {episode.date.slice(0, 4)}
+            </span>
+            <span className="line-clamp-2 text-[15px] leading-[1.3] font-semibold group-hover:text-accent">
+              {displayTitle(episode.title)}
+            </span>
           </span>
-          <span className="line-clamp-2 text-[15px] leading-[1.3] font-semibold group-hover:text-accent">
-            {displayTitle(episode.title)}
-          </span>
-        </span>
-      </Link>
-      <button
-        type="button"
-        onClick={() => onRemove(episode)}
-        aria-label={`${label} aus Favoriten entfernen`}
-        className="flex size-11 shrink-0 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent-tint active:scale-95"
-      >
-        <HeartIcon width={22} height={22} fill="currentColor" />
-      </button>
-    </li>
+        </Link>
+        <button
+          type="button"
+          onClick={() => onRemove(episode)}
+          aria-label={`${label} aus Favoriten entfernen`}
+          className="flex size-11 shrink-0 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent-tint active:scale-95"
+        >
+          <HeartIcon width={22} height={22} fill="currentColor" />
+        </button>
+      </div>
+    </motion.li>
   );
 }
 

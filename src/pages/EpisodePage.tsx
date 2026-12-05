@@ -9,6 +9,7 @@ import { SymbolBackdrop } from '@/components/SymbolBackdrop';
 import { episodePath, neighbourEpisodes, resolveEpisode } from '@/data/episodeRoutes';
 import { useRouteSeries } from '@/hooks';
 import { displayTitle, episodeLabel, formatDate } from '@/lib/format';
+import { cameFromFavorites } from '@/lib/navState';
 import { glassButton } from '@/lib/styles';
 import type { Episode, SeriesConfig } from '@/types';
 import { NotFoundPage } from './NotFoundPage';
@@ -52,10 +53,10 @@ function EpisodeDetails({
   const isRegular = episode.type === 'regular';
 
   // Opened inside the app: go back (keeps the search and scroll position).
-  // Opened from a shared link: there is nothing to go back to, so open Suchen.
+  // Without in-app history: open the list it came from (Favoriten), else Suchen.
   const back = () => {
     if (location.key !== 'default') void navigate(-1);
-    else void navigate(`/${series.id}/suchen`);
+    else void navigate(`/${series.id}/${cameFromFavorites(location.state) ? 'favoriten' : 'suchen'}`);
   };
 
   return (
@@ -119,6 +120,7 @@ function EpisodeDetails({
           {previous ? (
             <Link
               to={episodePath(series.id, previous)}
+              state={location.state}
               aria-label={`Vorherige: ${episodeLabel(previous)}`}
               className="label -ml-2 flex h-11 items-center gap-1 justify-self-start px-2 text-[11px] text-muted no-underline hover:text-text"
             >
@@ -143,6 +145,7 @@ function EpisodeDetails({
           {next ? (
             <Link
               to={episodePath(series.id, next)}
+              state={location.state}
               aria-label={`Nächste: ${episodeLabel(next)}`}
               className="label -mr-2 flex h-11 items-center gap-1 justify-self-end px-2 text-[11px] text-muted no-underline hover:text-text"
             >

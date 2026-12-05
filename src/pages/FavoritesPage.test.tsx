@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -73,12 +73,17 @@ describe('FavoritesPage', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Folge 47 aus Favoriten entfernen' }));
     expect(favorites()).toEqual(['ddf-001', 'ddf-100']);
-    expect(await rows()).toHaveLength(2);
+    // The row fades out before it leaves the list.
+    await waitFor(async () => expect(await rows()).toHaveLength(2));
     expect(screen.getByRole('status')).toHaveTextContent('Folge 47 entfernt');
 
     await userEvent.click(screen.getByRole('button', { name: 'Rückgängig' }));
     expect(favorites()).toEqual(['ddf-001', 'ddf-047', 'ddf-100']);
-    expect(await rows()).toHaveLength(3);
+    expect(await rows()).toEqual([
+      'Folge 100 · 2001Toteninsel',
+      'Folge 47 · 1989… und der giftige Gockel',
+      'Folge 1 · 1979… und der Super-Papagei',
+    ]);
     expect(screen.queryByRole('button', { name: 'Rückgängig' })).toBeNull();
   });
 
@@ -94,6 +99,22 @@ describe('FavoritesPage', () => {
     await act(async () => vi.advanceTimersByTime(5000));
     expect(screen.queryByRole('button', { name: 'Rückgängig' })).toBeNull();
     expect(favorites()).toEqual([]);
+  });
+
+  it('keeps the Favoriten tab active on episodes opened from here, also on prev/next', async () => {
+    useAppStore.getState().toggleFavorite('ddf', 'ddf-047');
+    renderAt('/ddf/favoriten');
+    await rows();
+    const activeTab = () =>
+      screen.getByRole('navigation', { name: 'Hauptnavigation' }).querySelector('[aria-current="page"]');
+
+    await userEvent.click(within(screen.getByRole('list')).getByRole('link'));
+    await screen.findByRole('heading', { level: 1, name: /^Folge 47:/ });
+    expect(activeTab()).toHaveTextContent('Favoriten');
+
+    await userEvent.click(screen.getByRole('link', { name: 'Nächste: Folge 48' }));
+    await screen.findByRole('heading', { level: 1, name: /^Folge 48:/ });
+    expect(activeTab()).toHaveTextContent('Favoriten');
   });
 
   it('keeps favourites per series', async () => {

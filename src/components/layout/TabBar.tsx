@@ -2,6 +2,7 @@ import type { ComponentType, SVGProps } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { cn } from '@/lib/utils';
 import { DialIcon, GridIcon, HeartIcon, SearchIcon } from '@/components/icons';
+import { cameFromFavorites } from '@/lib/navState';
 
 interface Tab {
   label: string;
@@ -9,9 +10,12 @@ interface Tab {
   to: (seriesId: string) => string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
   needsSeries: boolean;
-  /** Extra paths (below the series) that also mark this tab active. */
-  alsoActive?: RegExp;
+  /** Other locations that also mark this tab active. */
+  alsoActive?: (pathname: string, state: unknown) => boolean;
 }
+
+/** Episode pages belong to Suchen, unless they were opened from Favoriten. */
+const episodePage = /^\/[^/]+\/(folge|special)\//;
 
 const tabs: Tab[] = [
   { label: 'Zufall', to: (s) => `/${s}`, icon: DialIcon, needsSeries: true },
@@ -20,10 +24,15 @@ const tabs: Tab[] = [
     to: (s) => `/${s}/suchen`,
     icon: SearchIcon,
     needsSeries: true,
-    // Episode pages highlight "Suchen", as in the mockups.
-    alsoActive: /^\/[^/]+\/(folge|special)\//,
+    alsoActive: (pathname, state) => episodePage.test(pathname) && !cameFromFavorites(state),
   },
-  { label: 'Favoriten', to: (s) => `/${s}/favoriten`, icon: HeartIcon, needsSeries: true },
+  {
+    label: 'Favoriten',
+    to: (s) => `/${s}/favoriten`,
+    icon: HeartIcon,
+    needsSeries: true,
+    alsoActive: (pathname, state) => episodePage.test(pathname) && cameFromFavorites(state),
+  },
   { label: 'Serien', to: () => '/serien', icon: GridIcon, needsSeries: false },
 ];
 
@@ -34,7 +43,7 @@ const inactiveClass = 'font-medium text-muted hover:text-text';
 
 /** Bottom navigation. Series tabs are disabled until a series is chosen. */
 export function TabBar({ seriesId }: { seriesId: string | null }) {
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
 
   return (
     <nav
@@ -61,7 +70,7 @@ export function TabBar({ seriesId }: { seriesId: string | null }) {
             {label}
           </>
         );
-        if (alsoActive?.test(pathname)) {
+        if (alsoActive?.(pathname, state)) {
           return (
             <Link key={label} to={href} aria-current="page" className={cn(itemClass, activeClass)}>
               {content}
