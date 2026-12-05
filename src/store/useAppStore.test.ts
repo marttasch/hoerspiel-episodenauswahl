@@ -1,6 +1,13 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { resetStore } from '@/test/resetStore';
-import { selectFavorites, STORAGE_KEY, STORAGE_VERSION, useAppStore } from './useAppStore';
+import {
+  PICK_HISTORY_SIZE,
+  selectFavorites,
+  selectPickHistory,
+  STORAGE_KEY,
+  STORAGE_VERSION,
+  useAppStore,
+} from './useAppStore';
 
 const persisted = () => JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
 
@@ -51,7 +58,28 @@ describe('useAppStore', () => {
     expect(useAppStore.getState().picked).toEqual({ ddf: 'ddf-047', 'ddf-kids': 'ddf-kids-010' });
   });
 
-  it('persists only series, favourites and theme, with version 1', () => {
+  it('records picks in a per-series history without duplicates, capped', () => {
+    const { setPicked } = useAppStore.getState();
+    setPicked('ddf', 'ddf-001');
+    setPicked('ddf', 'ddf-002');
+    setPicked('ddf', 'ddf-001');
+    setPicked('ddf-kids', 'ddf-kids-005');
+    expect(selectPickHistory('ddf')(useAppStore.getState())).toEqual(['ddf-002', 'ddf-001']);
+    expect(selectPickHistory('ddf-kids')(useAppStore.getState())).toEqual(['ddf-kids-005']);
+
+    for (let n = 10; n < 30; n++) setPicked('ddf', `ddf-0${n}`);
+    const history = selectPickHistory('ddf')(useAppStore.getState());
+    expect(history).toHaveLength(PICK_HISTORY_SIZE);
+    expect(history.at(-1)).toBe('ddf-029');
+    expect(history[0]).toBe('ddf-020');
+
+    // Clearing the pick leaves the history alone.
+    setPicked('ddf', undefined);
+    expect(useAppStore.getState().picked.ddf).toBeUndefined();
+    expect(selectPickHistory('ddf')(useAppStore.getState())).toHaveLength(PICK_HISTORY_SIZE);
+  });
+
+  it('persists series, favourites, theme, picks and pick history with version 2', () => {
     const s = useAppStore.getState();
     s.setCurrentSeries('ddf');
     s.toggleFavorite('ddf', 'ddf-047');
@@ -59,11 +87,55 @@ describe('useAppStore', () => {
     s.setPicked('ddf', 'ddf-047');
     s.setEpisodesEntry('ddf', { status: 'ready', episodes: [] });
 
-    expect(STORAGE_VERSION).toBe(1);
+    expect(STORAGE_VERSION).toBe(2);
     expect(persisted()).toEqual({
-      version: 1,
-      state: { currentSeries: 'ddf', favorites: { ddf: ['ddf-047'] }, theme: 'dark' },
+      version: 2,
+      state: {
+        currentSeries: 'ddf',
+        favorites: { ddf: ['ddf-047'] },
+        theme: 'dark',
+        picked: { ddf: 'ddf-047' },
+        pickHistory: { ddf: ['ddf-047'] },
+      },
     });
+  });
+
+  it('migrates version 1: keeps series, favourites and theme, starts without picks', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        state: { currentSeries: 'ddf', favorites: { ddf: ['ddf-001'] }, theme: 'dark' },
+      }),
+    );
+    await useAppStore.persist.rehydrate();
+    const s = useAppStore.getState();
+    expect(s.currentSeries).toBe('ddf');
+    expect(s.favorites).toEqual({ ddf: ['ddf-001'] });
+    expect(s.theme).toBe('dark');
+    expect(s.picked).toEqual({});
+    expect(s.pickHistory).toEqual({});
+    expect(persisted().version).toBe(2);
+  });
+
+  it('restores picks and drops invalid pick values', async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 2,
+        state: {
+          currentSeries: 'ddf',
+          favorites: {},
+          theme: 'system',
+          picked: { ddf: 'ddf-047', 'ddf-kids': 5 },
+          pickHistory: { ddf: ['ddf-001', null, 'ddf-047'], 'ddf-kids': 'x' },
+        },
+      }),
+    );
+    await useAppStore.persist.rehydrate();
+    const s = useAppStore.getState();
+    expect(s.picked).toEqual({ ddf: 'ddf-047' });
+    expect(s.pickHistory).toEqual({ ddf: ['ddf-001', 'ddf-047'] });
   });
 
   it('does not use the legacy storage key', () => {
