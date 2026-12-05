@@ -68,7 +68,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - List as in the mockup (64 px cover, `FOLGE 147 · 2011`, title, filled heart to remove), last added first, ids missing from the data skipped
   - Removing shows "Folge 147 entfernt · RÜCKGÄNGIG" for 5 s; undo puts it back at its old position (`restoreFavorite`, no store version bump)
   - Empty state: hint + ZUM ZUFALL / FOLGEN DURCHSUCHEN
-  - Rows fade + collapse out on remove, fade + grow back in on undo (Motion, reduced motion: instant) (user)
+  - Rows: opacity fade, ease-in-out, never clipped. Remove: fade out (0.35 s), then the gap closes; undo: gap opens, then fade in (Motion, reduced motion: instant) (user)
   - Episodes opened from Favoriten keep the FAVORITEN tab active, also on prev/next (router state `from: 'favoriten'`) (user)
 - [ ] `feat/series-picker` – per-series accent colour
   - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)

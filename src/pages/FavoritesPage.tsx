@@ -113,14 +113,27 @@ function FavoriteRow({
 }) {
   const label = episodeLabel(episode);
   const reducedMotion = useReducedMotion() ?? false;
+  // Opacity fade, never clipped: on remove the card fades out first, then the
+  // gap closes; on undo the gap opens first, then the card fades in.
+  const t = (duration: number, delay = 0) =>
+    reducedMotion ? { duration: 0 } : { duration, delay, ease: 'easeInOut' as const };
   return (
-    // Height + spacing animate with the fade, so the rows below slide up/down.
     <motion.li
-      // Clipped only while animating, so focus rings stay visible afterwards.
-      initial={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
-      animate={{ opacity: 1, height: 'auto', marginBottom: 10, transitionEnd: { overflow: 'visible' } }}
-      exit={{ opacity: 0, height: 0, marginBottom: 0, overflow: 'hidden' }}
-      transition={{ duration: reducedMotion ? 0 : 0.25, ease: 'easeOut' }}
+      initial={{ opacity: 0, height: 0, marginBottom: 0 }}
+      animate={{
+        opacity: 1,
+        height: 'auto',
+        marginBottom: 10,
+        pointerEvents: 'auto',
+        transition: { opacity: t(0.35, 0.2), height: t(0.25), marginBottom: t(0.25) },
+      }}
+      exit={{
+        opacity: 0,
+        height: 0,
+        marginBottom: 0,
+        pointerEvents: 'none',
+        transition: { opacity: t(0.35), height: t(0.25, 0.3), marginBottom: t(0.25, 0.3) },
+      }}
     >
       <div className="flex items-center gap-2 rounded-md bg-surface p-2.5">
         <Link
