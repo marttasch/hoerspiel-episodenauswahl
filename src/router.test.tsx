@@ -37,7 +37,7 @@ describe('routes', () => {
   it('sends returning visitors from / to their series', async () => {
     useAppStore.getState().setCurrentSeries('ddf-kids');
     const router = renderAt('/');
-    expect(await screen.findByRole('heading', { name: 'Zufall' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Suchlauf starten' })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/ddf-kids');
   });
 

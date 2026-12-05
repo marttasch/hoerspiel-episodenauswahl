@@ -1,47 +1,226 @@
-import { Link } from 'react-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { animate, motionValue, useReducedMotion } from 'motion/react';
+import { DialIcon } from '@/components/icons';
 import { EpisodesState } from '@/components/EpisodesState';
-import { PageHeading } from '@/components/PageHeading';
-import { episodePath } from '@/data/episodeRoutes';
+import { Dial } from '@/components/random/Dial';
+import { dialPosition, numberAt, preloadImage, scanPath } from '@/components/random/scan';
+import { SymbolBackdrop } from '@/components/random/SymbolBackdrop';
+import { StreamingLinks } from '@/components/StreamingLinks';
 import { pickRandomEpisode, randomCandidates } from '@/data/random';
+import { useResolvedTheme, useRouteSeries } from '@/hooks';
+import { displayTitle, formatDate } from '@/lib/format';
 import { useAppStore } from '@/store/useAppStore';
 import type { Episode, SeriesConfig } from '@/types';
-import { useRouteSeries } from '@/hooks';
 
-/** Zufall – placeholder until phase 4 (dial animation). */
+/** Duration of the needle sweep in seconds. */
+export const SCAN_DURATION = 1.3;
+
+/** Ease-out curve for the last leg: the needle settles on the station. */
+const settle = [0.22, 1, 0.36, 1] as const;
+
+/** Zufall: random pick with the radio dial ("Suchlauf"). */
 export function RandomPage() {
   const series = useRouteSeries();
+  const resolved = useResolvedTheme();
+
   return (
-    <section className="flex flex-col gap-6">
-      <PageHeading eyebrow={series.name}>Zufall</PageHeading>
-      <EpisodesState seriesId={series.id}>
-        {(episodes) => <RandomPick series={series} episodes={episodes} />}
-      </EpisodesState>
-    </section>
+    <>
+      <SymbolBackdrop symbol={series.symbol} />
+      <section className="relative flex flex-col">
+        <div className="flex h-11 items-center">
+          <img
+            src={resolved === 'dark' ? series.logo.onDark : series.logo.onLight}
+            alt={series.name}
+            width={72}
+            className="h-auto w-[72px]"
+          />
+        </div>
+        <EpisodesState seriesId={series.id}>
+          {/* Keyed per series: switching series never carries a pick or scan over. */}
+          {(episodes) => <RandomPick key={series.id} series={series} episodes={episodes} />}
+        </EpisodesState>
+      </section>
+    </>
   );
 }
 
+function coverUrl(series: SeriesConfig, episode: Episode) {
+  return `${series.assetBase}${episode.cover}`;
+}
+
+function announce(episode: Episode) {
+  return `Folge ${episode.number}: ${displayTitle(episode.title)}`;
+}
+
 function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Episode[] }) {
-  const pickedId = useAppStore((s) => s.picked[series.id]);
+  const candidates = randomCandidates(episodes);
+  const max = Math.max(0, ...candidates.map((e) => e.number ?? 0));
+  const findCandidate = (id: string | undefined) => candidates.find((e) => e.id === id);
+
+  const storedId = useAppStore((s) => s.picked[series.id]);
   const setPicked = useAppStore((s) => s.setPicked);
-  const picked = episodes.find((e) => e.id === pickedId);
+  const reducedMotion = useReducedMotion() ?? false;
+
+  // What is on screen. During a scan the store already holds the new pick,
+  // but cover, title and number only switch when the needle lands.
+  const [shownId, setShownId] = useState(() => findCandidate(storedId)?.id);
+  // A missing or outdated stored pick starts a scan right away (see effect).
+  const [scanning, setScanning] = useState(() => shownId === undefined && candidates.length > 0);
+  const [announcement, setAnnouncement] = useState('');
+
+  const shown = findCandidate(shownId);
+  const position = shown?.number != null ? dialPosition(shown.number, max) : 0;
+
+  const needleRef = useRef<HTMLDivElement>(null);
+  const flickerRef = useRef<HTMLSpanElement>(null);
+  const mountedRef = useRef(false);
+  const autoStartedRef = useRef(false);
+
+  // A scan that outlives the page (tab change) just finishes on detached
+  // nodes; the pick is already stored, only the reveal is skipped.
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
+  /** Draw a new episode, store it, run the needle there, then reveal it. */
+  const runScan = useCallback(
+    async (from: number) => {
+      const state = useAppStore.getState();
+      const next = pickRandomEpisode(episodes, { recent: state.pickHistory[series.id] });
+      if (!next || next.number == null) {
+        setScanning(false);
+        return;
+      }
+      setPicked(series.id, next.id);
+      const to = dialPosition(next.number, max);
+      const cover = preloadImage(coverUrl(series, next));
+
+      // Refs are read per frame: the flicker number only mounts with the
+      // re-render that `scanning` triggers.
+      const update = (p: number) => {
+        if (needleRef.current) needleRef.current.style.transform = `translateX(${p * 100}%)`;
+        if (flickerRef.current) flickerRef.current.textContent = String(numberAt(p, max));
+      };
+
+      if (reducedMotion) {
+        // No sweep: jump straight to the new position.
+        update(to);
+      } else {
+        update(from);
+        const { keyframes, times } = scanPath(from, to);
+        await animate(motionValue(from), keyframes, {
+          duration: SCAN_DURATION,
+          times,
+          ease: keyframes.length > 2 ? ['easeInOut', settle] : [settle],
+          onUpdate: update,
+        });
+      }
+      await cover;
+      if (!mountedRef.current) return;
+      setShownId(next.id);
+      setScanning(false);
+      setAnnouncement(announce(next));
+    },
+    [episodes, max, reducedMotion, series, setPicked],
+  );
+
+  // First open of a series (or the stored pick is gone): pick automatically.
+  useEffect(() => {
+    if (autoStartedRef.current || shownId !== undefined || candidates.length === 0) return;
+    autoStartedRef.current = true;
+    void runScan(0);
+  }, [shownId, candidates.length, runScan]);
+
+  const startScan = () => {
+    if (scanning) return;
+    setScanning(true);
+    void runScan(position);
+  };
+
+  if (candidates.length === 0) {
+    return <p className="text-muted">Keine Folgen für den Zufall vorhanden.</p>;
+  }
+
+  const title = shown ? displayTitle(shown.title) : 'Suchlauf …';
 
   return (
-    <div className="flex flex-col gap-4">
-      <p className="m-0 text-soft">
-        {episodes.length} Einträge, davon {randomCandidates(episodes).length} Folgen im Zufallstopf.
+    <div className="flex flex-col">
+      <div className="relative mt-4 h-[290px]">
+        {shown ? (
+          <img
+            key={shown.id}
+            src={coverUrl(series, shown)}
+            alt={`Cover: ${title}`}
+            width={228}
+            height={228}
+            decoding="async"
+            className="absolute top-4 left-1 size-[228px] -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
+          />
+        ) : (
+          <div
+            aria-hidden="true"
+            className="absolute top-4 left-1 size-[228px] -rotate-3 rounded-md bg-surface shadow-(--cover-shadow)"
+          />
+        )}
+        <span
+          aria-hidden="true"
+          className="label absolute right-1 bottom-[112px] text-[11px] tracking-[0.2em] text-soft"
+        >
+          Folge
+        </span>
+        <span
+          aria-hidden="true"
+          data-testid="random-number"
+          className="absolute right-0 bottom-0 font-display text-[112px] leading-none font-bold tracking-[-0.04em] tabular-nums"
+        >
+          {scanning ? <span ref={flickerRef} /> : shown?.number}
+        </span>
+      </div>
+
+      <div className="px-1 pt-4">
+        <Dial max={max} position={position} needleRef={needleRef} />
+      </div>
+
+      <div className="flex flex-col gap-1.5 px-1 pt-4">
+        <div className="label text-xs text-muted">{shown ? formatDate(shown.date) : ' '}</div>
+        <h1
+          className={
+            shown
+              ? 'm-0 text-[32px] leading-[1.1] text-balance'
+              : 'm-0 text-[32px] leading-[1.1] text-balance text-muted'
+          }
+        >
+          {shown ? (
+            <>
+              <span className="sr-only">Folge {shown.number}: </span>
+              {title}
+            </>
+          ) : (
+            title
+          )}
+        </h1>
+      </div>
+
+      <div className="px-1 pt-5">
+        <button
+          type="button"
+          onClick={startScan}
+          disabled={scanning}
+          className="label flex h-13 w-full items-center justify-between rounded-md bg-accent px-[18px] text-sm font-bold text-on-accent transition-opacity disabled:cursor-wait disabled:opacity-70"
+        >
+          Suchlauf starten
+          <DialIcon />
+        </button>
+      </div>
+
+      {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4" />}
+
+      <p aria-live="polite" role="status" className="sr-only">
+        {announcement}
       </p>
-      <button
-        type="button"
-        onClick={() => setPicked(series.id, pickRandomEpisode(episodes)?.id)}
-        className="label flex h-13 items-center justify-between rounded-md bg-accent px-[18px] text-sm font-bold text-on-accent"
-      >
-        Zufällige Folge
-      </button>
-      {picked && (
-        <Link to={episodePath(series.id, picked)} className="text-lg text-text">
-          Folge {picked.number}: {picked.title}
-        </Link>
-      )}
     </div>
   );
 }
