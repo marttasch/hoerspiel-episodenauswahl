@@ -50,3 +50,21 @@ export function resolveEpisode(
   }
   return findEpisodeBySlug(episodes, seriesId, params.slug);
 }
+
+/**
+ * Regular episodes next to `episode` by number (gaps like a missing Folge 82
+ * are skipped). Specials and boxes have no neighbours.
+ */
+export function neighbourEpisodes(
+  episodes: readonly Episode[],
+  episode: Episode,
+): { previous?: Episode; next?: Episode } {
+  const n = episode.number;
+  if (episode.type !== 'regular' || n === null) return {};
+  const regular = episodes.filter((e) => e.type === 'regular' && e.number !== null);
+  const byNumber = (a: Episode, b: Episode) => (a.number ?? 0) - (b.number ?? 0);
+  return {
+    previous: regular.filter((e) => (e.number ?? 0) < n).sort(byNumber).at(-1),
+    next: regular.filter((e) => (e.number ?? 0) > n).sort(byNumber).at(0),
+  };
+}

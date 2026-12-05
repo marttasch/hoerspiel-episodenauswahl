@@ -45,7 +45,7 @@ describe('routes', () => {
     useAppStore.getState().setCurrentSeries('ddf-kids');
     renderAt('/ddf/folge/47');
     expect(
-      await screen.findByRole('heading', { name: 'und der giftige Gockel' }),
+      await screen.findByRole('heading', { name: /^Folge 47:\s*… und der giftige Gockel$/ }),
     ).toBeInTheDocument();
     expect(useAppStore.getState().currentSeries).toBe('ddf');
   });

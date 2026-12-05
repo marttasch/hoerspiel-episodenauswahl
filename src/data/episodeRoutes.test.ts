@@ -4,6 +4,7 @@ import {
   episodePath,
   episodeSlug,
   findEpisodeByNumber,
+  neighbourEpisodes,
   parseEpisodeNumber,
   resolveEpisode,
 } from './episodeRoutes';
@@ -79,5 +80,26 @@ describe('resolveEpisode', () => {
     const special = ddf.find((e) => e.id === 'ddf-special-das-dorf-der-teufel')!;
     expect(episodeSlug('ddf', special)).toBe('das-dorf-der-teufel');
     expect(episodePath('ddf', special)).toBe('/ddf/special/das-dorf-der-teufel');
+  });
+});
+
+describe('neighbourEpisodes', () => {
+  const real = ddf;
+  const byId = (id: string) => real.find((e) => e.id === id)!;
+
+  it('finds the regular episodes before and after', () => {
+    const { previous, next } = neighbourEpisodes(real, byId('ddf-047'));
+    expect(previous?.number).toBe(46);
+    expect(next?.number).toBe(48);
+  });
+
+  it('skips gaps and stops at the ends', () => {
+    expect(neighbourEpisodes(real, byId('ddf-081')).next?.number).toBe(83);
+    expect(neighbourEpisodes(real, byId('ddf-001')).previous).toBeUndefined();
+  });
+
+  it('gives specials no neighbours', () => {
+    const special = real.find((e) => e.type === 'special')!;
+    expect(neighbourEpisodes(real, special)).toEqual({});
   });
 });

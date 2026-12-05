@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { animate, motion, motionValue, useReducedMotion } from 'motion/react';
-import { DialIcon, HeartIcon } from '@/components/icons';
+import { animate, motionValue, useReducedMotion } from 'motion/react';
+import { DialIcon } from '@/components/icons';
+import { FavoriteButton } from '@/components/FavoriteButton';
 import { EpisodesState } from '@/components/EpisodesState';
 import { Dial } from '@/components/random/Dial';
 import { dialPosition, numberAt, preloadImage, scanPath } from '@/components/random/scan';
@@ -9,7 +10,6 @@ import { StreamingLinks } from '@/components/StreamingLinks';
 import { pickRandomEpisode, randomCandidates } from '@/data/random';
 import { useResolvedTheme, useRouteSeries } from '@/hooks';
 import { displayTitle, formatDate } from '@/lib/format';
-import { cn } from '@/lib/utils';
 import { useAppStore } from '@/store/useAppStore';
 import type { Episode, SeriesConfig } from '@/types';
 
@@ -55,13 +55,11 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
 
   const storedId = useAppStore((s) => s.picked[series.id]);
   const setPicked = useAppStore((s) => s.setPicked);
-  const toggleFavorite = useAppStore((s) => s.toggleFavorite);
   const reducedMotion = useReducedMotion() ?? false;
 
   // What is on screen. During a scan the store already holds the new pick,
   // but cover, title and number only switch when the needle lands.
   const [shownId, setShownId] = useState(() => findCandidate(storedId)?.id);
-  const isFavorite = useAppStore((s) => shownId !== undefined && (s.favorites[series.id] ?? []).includes(shownId));
   // A missing or outdated stored pick starts a scan right away (see effect).
   const [scanning, setScanning] = useState(() => shownId === undefined && candidates.length > 0);
   const [announcement, setAnnouncement] = useState('');
@@ -147,27 +145,12 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
   return (
     <div className="relative flex flex-col">
       {/* Sits in the header row above (h-12), opposite the series logo. */}
-      <button
-        type="button"
-        onClick={() => shown && toggleFavorite(series.id, shown.id)}
-        disabled={!shown || scanning}
-        aria-pressed={isFavorite}
-        aria-label={isFavorite ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
-        className={cn(
-          'absolute -top-12 right-0 flex size-12 items-center justify-center rounded-md border text-accent backdrop-blur-sm transition-colors active:scale-95 disabled:opacity-50',
-          isFavorite ? 'border-accent bg-accent-tint' : 'border-edge bg-glass',
-        )}
-      >
-        <motion.span
-          key={isFavorite ? 'on' : 'off'}
-          initial={isFavorite && !reducedMotion ? { scale: 0.5 } : false}
-          animate={{ scale: 1 }}
-          transition={{ type: 'spring', stiffness: 500, damping: 14 }}
-          className="flex"
-        >
-          <HeartIcon width={26} height={26} strokeWidth={2.25} fill={isFavorite ? 'currentColor' : 'none'} />
-        </motion.span>
-      </button>
+      <FavoriteButton
+        seriesId={series.id}
+        episodeId={shown?.id}
+        disabled={scanning}
+        className="absolute -top-12 right-0"
+      />
       <div className="relative mt-4 h-[290px]">
         {shown ? (
           <img
