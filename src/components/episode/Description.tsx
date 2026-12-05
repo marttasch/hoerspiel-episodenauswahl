@@ -24,7 +24,7 @@ export function Description({
       role="region"
       aria-label="Beschreibung"
       className={cn(
-        'min-h-24 flex-1 overflow-y-auto overscroll-contain px-1 pt-3 pb-6 focus-visible:-outline-offset-2',
+        'min-h-0 flex-1 overflow-y-auto overscroll-contain px-1 pt-3 pb-6 focus-visible:-outline-offset-2',
         'mask-[linear-gradient(to_bottom,transparent,black_12px,black_calc(100%-28px),transparent)]',
         className,
       )}
