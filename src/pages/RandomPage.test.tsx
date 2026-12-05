@@ -97,6 +97,14 @@ describe('RandomPage', () => {
     expect(pickedId()).toBe('ddf-047');
   });
 
+  it('shows the description of the shown episode', async () => {
+    const episode = loadSeriesFile('ddf').episodes.find((e) => e.id === 'ddf-047')!;
+    useAppStore.getState().setPicked('ddf', 'ddf-047');
+    renderAt('/ddf');
+    await findEpisodeHeading(47);
+    expect(document.getElementById('episode-description')).toHaveTextContent(episode.description.trim());
+  });
+
   it('toggles the shown episode as a favourite with the heart button', async () => {
     useAppStore.getState().setPicked('ddf', 'ddf-047');
     renderAt('/ddf');
