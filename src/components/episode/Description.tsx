@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ExternalLinkIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 const clamp = { 4: 'line-clamp-4', 8: 'line-clamp-8' } as const;
@@ -51,6 +52,7 @@ export function Description({
               className="label ml-1.5 text-[11px] whitespace-nowrap text-text underline decoration-edge underline-offset-4 hover:decoration-text"
             >
               Mehr Infos
+              <ExternalLinkIcon width={12} height={12} className="ml-1 inline-block align-[-1px]" />
               <span className="sr-only"> (offizielle Seite, neuer Tab)</span>
             </a>
           </>

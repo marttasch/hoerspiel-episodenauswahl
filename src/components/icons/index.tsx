@@ -93,6 +93,15 @@ export function ChevronRightIcon(props: IconProps) {
   );
 }
 
+/** Arrow out of a box, top right (external link). */
+export function ExternalLinkIcon(props: IconProps) {
+  return (
+    <Icon strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    </Icon>
+  );
+}
+
 /** Box with an arrow pointing up out of it. */
 export function ShareIcon(props: IconProps) {
   return (
