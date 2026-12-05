@@ -52,8 +52,9 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 ## Phase 4 – Screens (one branch each, built to the chosen mockup)
 - [x] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
   - Store version 2: `picked` and `pickHistory` (last 10 per series) persisted, v1 migrated
-  - Scan = needle sweep with Motion (~1.3 s), reduced motion jumps; auto-scan on first open or when the saved pick is gone
-  - Open questions for the user: see the `feat/random` report (header buttons from the mockup left out, 3-digit numbers overlap the cover, short platform labels)
+  - Scan = needle sweeps straight to the new episode and wobbles before stopping (Motion, ~1.3 s); reduced motion jumps; auto-scan on first open or when the saved pick is gone
+  - Heart (favourite) button top right; no series-switch button in the header
+  - Still open: 3-digit numbers overlap the cover; short platform labels (APPLE, YOUTUBE); big "???" in logo colours (red ? also for Kids)
 - [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
@@ -101,3 +102,4 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Series picker counts come from the loaded data, never fixed counts in the config.
 - 2026-12-05: Zufall: auto-pick on first open (scan animation runs once); pick is saved across reloads (store version 2); cover/title not tappable; a new scan avoids the last 10 picks of that series.
 - 2026-12-05: Zufall built (`feat/random`): store version 2 persists `picked` + `pickHistory`; streaming buttons show only platforms the episode links to.
+- 2026-12-05: Zufall header: heart button top right (user); scan goes directly to the target with a small wobble instead of the end-to-end sweep (user).
