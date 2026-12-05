@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLinkIcon } from '@/components/icons';
+import { ChevronRightIcon, ExternalLinkIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 const clamp = { 4: 'line-clamp-4', 8: 'line-clamp-8' } as const;
@@ -35,11 +35,16 @@ export function Description({
   if (text.trim() === '' && !moreLink) return null;
 
   return (
-    <div className={cn('flex flex-col items-start gap-1', className)}>
+    <div className={cn('flex flex-col gap-1', className)}>
       <p
         ref={ref}
         id="episode-description"
-        className={cn('m-0 text-[15px] leading-[1.6] text-soft', !expanded && clamp[lines])}
+        className={cn(
+          'm-0 text-[15px] leading-[1.6] text-soft',
+          !expanded && clamp[lines],
+          // Cut-off text fades out instead of ending in a hard line.
+          !expanded && overflows && 'mask-[linear-gradient(to_bottom,black_55%,transparent)]',
+        )}
       >
         {text}
         {moreLink && (
@@ -64,9 +69,18 @@ export function Description({
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
           aria-controls="episode-description"
-          className="label -ml-2 h-11 px-2 text-[11px] text-accent"
+          className="group label flex h-11 w-full items-center gap-3 text-[11px] text-soft transition-colors hover:text-text"
         >
-          {expanded ? 'Weniger anzeigen' : 'Mehr lesen'}
+          <span aria-hidden="true" className="h-px flex-1 bg-line" />
+          <span className="flex items-center gap-1.5">
+            {expanded ? 'Weniger anzeigen' : 'Mehr lesen'}
+            <ChevronRightIcon
+              width={14}
+              height={14}
+              className={cn('transition-transform duration-200', expanded ? '-rotate-90' : 'rotate-90')}
+            />
+          </span>
+          <span aria-hidden="true" className="h-px flex-1 bg-line" />
         </button>
       )}
     </div>
