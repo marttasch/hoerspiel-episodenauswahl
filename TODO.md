@@ -38,20 +38,23 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - Result: DDF 240 regular (1–241), 26 specials, 5 boxes; Kids 102 regular, 12 specials
 
 ## Phase 3 – New app scaffold (`feat/rebuild-scaffold`)
-- [ ] Replace `src/` with React + TS + Vite + Tailwind + shadcn/ui + Motion + Zustand
-- [ ] Series config: accent colour per mode (`accent: { dark, light }`)
-- [ ] Series config: signature symbol per series (e.g. "???" for DDF), used as the big background glyph
-- [ ] Routes: `/:series`, `/:series/folge/:id`, `/:series/suche`, `/:series/favoriten`
-- [ ] Series registry (config per series), store keyed per series
-- [ ] `404.html` fallback for deep links on GitHub Pages
-- [ ] Real favicon + PWA icons
-- [ ] ESLint configured, Vitest set up
+- [x] Replace `src/` with React + TS + Vite + Tailwind + shadcn/ui + Motion + Zustand (legacy `src/`, `public/data`, `public/assets` removed)
+- [x] Series config: accent colour per mode (`accent: { dark, light }`)
+- [x] Series config: signature symbol per series (e.g. "???" for DDF), used as the big background glyph
+- [x] Routes: `/`, `/serien`, `/:series`, `/:series/suchen`, `/:series/favoriten`, `/:series/folge/:number`, `/:series/special/:slug`
+- [x] Series registry (config per series), store keyed per series
+- [x] `404.html` fallback for deep links on GitHub Pages
+- [x] Real favicon + PWA icons
+- [x] ESLint configured, Vitest set up
+- [x] Theme (System / Hell / Dunkel), design tokens, fonts, grain, bottom tab bar in final look
+- Screens are placeholders (heading + episode count / plain lists) until phase 4
 
 ## Phase 4 – Screens (one branch each, built to the chosen mockup)
 - [ ] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
 - [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
+  - Open: episode count per series card ("237 FOLGEN") – load every series' episodes.json on the picker, or store a count? Decide in this branch.
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
@@ -89,3 +92,6 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: New data lives in `public/series/<id>/`; legacy `public/data` and `public/assets` stay until phase 3 replaces the app.
 - 2026-12-05: "Zombie-Alarm" stays a special as the website lists it; gaps DDF 82 and Kids 54/84 stay open until data is provided.
 - 2026-12-05: Phase 3: delete legacy files (old src, public/data, public/assets; recoverable via tag legacy-v1); first visit starts on the series picker; episode URLs `/ddf/folge/47`, specials/boxes `/ddf/special/<slug>`.
+- 2026-12-05: Phase 3: new localStorage key `hoerspiel-episodenauswahl` (version 1); episode data and random picks are in-memory only, keyed per series.
+- 2026-12-05: Deploy workflow on Node 22 (React Router 8, Vitest need it).
+- 2026-12-05: Phase 3 choices confirmed: tabs greyed out until a series is chosen; SUCHEN active on episode pages; `/ddf/folge/047` also opens Folge 47; shortName "Die drei ???" / "Kids".

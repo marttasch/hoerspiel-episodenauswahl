@@ -1,3 +1,2 @@
-export type { Episode } from './Episode';
-export type { SeriesConfig, StreamingPlatform } from './Series';
-export type { StreamingLink } from './StreamingLink';
+export type { Episode, EpisodeType, EpisodesFile, StreamingPlatform } from './Episode';
+export type { SeriesConfig } from './Series';

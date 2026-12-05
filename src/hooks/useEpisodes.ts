@@ -1,46 +1,21 @@
-import { useEffect } from 'react';
-import { useAppStore } from '../store/useAppStore';
-import { getSeries } from '../config/series';
-import type { Episode } from '../types';
+import { useCallback, useEffect } from 'react';
+import { loadEpisodes } from '@/data/loadEpisodes';
+import { useAppStore, type EpisodesEntry } from '@/store/useAppStore';
 
-export function useEpisodes() {
-  const currentSeries = useAppStore((state) => state.currentSeries);
-  const episodes = useAppStore((state) => state.episodes);
-  const setEpisodes = useAppStore((state) => state.setEpisodes);
-  const setLoading = useAppStore((state) => state.setLoading);
-  const setError = useAppStore((state) => state.setError);
+const loading: EpisodesEntry = { status: 'loading' };
+
+/**
+ * Episode data of a series from the in-memory cache; starts loading it if
+ * needed. Only ever returns data stored under `seriesId`.
+ */
+export function useEpisodes(seriesId: string): EpisodesEntry & { retry: () => void } {
+  const entry = useAppStore((s) => s.episodes[seriesId]);
+  const isCurrent = useAppStore((s) => s.currentSeries === seriesId);
 
   useEffect(() => {
-    async function loadEpisodes() {
-      if (!currentSeries) return;
+    if (isCurrent && entry === undefined) void loadEpisodes(seriesId);
+  }, [seriesId, isCurrent, entry]);
 
-      const seriesConfig = getSeries(currentSeries);
-      if (!seriesConfig) return;
-
-      setLoading(true);
-      setError(null);
-
-      try {
-        const response = await fetch(seriesConfig.dataFile);
-        if (!response.ok) {
-          throw new Error(`Failed to load episodes: ${response.statusText}`);
-        }
-        const data: Episode[] = await response.json();
-        setEpisodes(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Failed to load episodes');
-        setEpisodes([]);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadEpisodes();
-  }, [currentSeries, setEpisodes, setLoading, setError]);
-
-  return {
-    episodes,
-    isLoading: useAppStore((state) => state.isLoading),
-    error: useAppStore((state) => state.error),
-  };
+  const retry = useCallback(() => void loadEpisodes(seriesId), [seriesId]);
+  return { ...(entry ?? loading), retry };
 }

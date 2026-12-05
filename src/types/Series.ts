@@ -1,17 +1,21 @@
-export interface StreamingPlatform {
-  name: string;
-  icon: string;
-  urlTemplate?: string;
-}
+import type { StreamingPlatform } from './Episode';
 
 export interface SeriesConfig {
+  /** URL segment and data folder name, e.g. `ddf`. */
   id: string;
+  /** Full display name, e.g. "Die drei ???". */
   name: string;
   shortName: string;
-  logo: string;
-  themeColor: string;
-  dataFile: string;
-  imageFolder: string;
-  streamingPlatforms: StreamingPlatform[];
-  scraperSource?: string;
+  /** Signature glyph shown big in the background (phase 4). */
+  symbol: string;
+  /** Accent colour per resolved theme. White text is used on accent fills. */
+  accent: { dark: string; light: string };
+  /** Logo with light lettering (for dark backgrounds) and dark lettering (for light ones). */
+  logo: { onDark: string; onLight: string };
+  /** URL of `episodes.json`. */
+  dataUrl: string;
+  /** Base URL that `Episode.cover` is relative to (ends with `/`). */
+  assetBase: string;
+  /** Display labels of the streaming platforms, in display order. */
+  platforms: Partial<Record<StreamingPlatform, string>>;
 }

@@ -1,84 +1,114 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
-import type { Episode } from '../types';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { isSeriesId } from '@/config/series';
+import type { Episode } from '@/types';
 
-interface AppState {
+export type Theme = 'system' | 'light' | 'dark';
+
+/** In-memory episode data of one series. Never persisted. */
+export type EpisodesEntry =
+  | { status: 'loading' }
+  | { status: 'ready'; episodes: Episode[] }
+  | { status: 'error'; error: string };
+
+export const STORAGE_KEY = 'hoerspiel-episodenauswahl';
+export const STORAGE_VERSION = 1;
+
+interface PersistedState {
+  /** Last used series id, or null before the first choice. */
   currentSeries: string | null;
-  episodes: Episode[];
+  /** Favourite episode ids per series id. */
   favorites: Record<string, string[]>;
-  selectedEpisode: Episode | null;
-  isLoading: boolean;
-  error: string | null;
+  theme: Theme;
+}
 
+interface TransientState {
+  /** Episode data per series id (in-memory cache). */
+  episodes: Record<string, EpisodesEntry | undefined>;
+  /** Currently picked random episode id per series id. */
+  picked: Record<string, string | undefined>;
+}
+
+interface Actions {
   setCurrentSeries: (seriesId: string) => void;
-  clearSeries: () => void;
-  setEpisodes: (episodes: Episode[]) => void;
-  setSelectedEpisode: (episode: Episode | null) => void;
-  addFavorite: (seriesId: string, episodeNumber: string) => void;
-  removeFavorite: (seriesId: string, episodeNumber: string) => void;
-  isFavorite: (seriesId: string, episodeNumber: string) => boolean;
-  setLoading: (loading: boolean) => void;
-  setError: (error: string | null) => void;
+  toggleFavorite: (seriesId: string, episodeId: string) => void;
+  setTheme: (theme: Theme) => void;
+  setPicked: (seriesId: string, episodeId: string | undefined) => void;
+  setEpisodesEntry: (seriesId: string, entry: EpisodesEntry | undefined) => void;
+}
+
+export type AppState = PersistedState & TransientState & Actions;
+
+const initialPersisted: PersistedState = {
+  currentSeries: null,
+  favorites: {},
+  theme: 'system',
+};
+
+const themes: readonly Theme[] = ['system', 'light', 'dark'];
+
+/** Drop anything invalid from persisted state (unknown series, bad theme). */
+function sanitize(persisted: unknown): Partial<PersistedState> {
+  if (!persisted || typeof persisted !== 'object') return {};
+  const p = persisted as Partial<Record<keyof PersistedState, unknown>>;
+  const result: Partial<PersistedState> = {};
+  if (typeof p.currentSeries === 'string' && isSeriesId(p.currentSeries)) {
+    result.currentSeries = p.currentSeries;
+  }
+  if (typeof p.theme === 'string' && (themes as string[]).includes(p.theme)) {
+    result.theme = p.theme as Theme;
+  }
+  if (p.favorites && typeof p.favorites === 'object') {
+    const favorites: Record<string, string[]> = {};
+    for (const [seriesId, ids] of Object.entries(p.favorites)) {
+      if (Array.isArray(ids)) favorites[seriesId] = ids.filter((id) => typeof id === 'string');
+    }
+    result.favorites = favorites;
+  }
+  return result;
 }
 
 export const useAppStore = create<AppState>()(
   persist(
-    (set, get) => ({
-      currentSeries: null,
-      episodes: [],
-      favorites: {},
-      selectedEpisode: null,
-      isLoading: false,
-      error: null,
+    (set) => ({
+      ...initialPersisted,
+      episodes: {},
+      picked: {},
 
       setCurrentSeries: (seriesId) => set({ currentSeries: seriesId }),
 
-      clearSeries: () => set({ currentSeries: null, selectedEpisode: null }),
+      toggleFavorite: (seriesId, episodeId) =>
+        set((state) => {
+          const current = state.favorites[seriesId] ?? [];
+          const next = current.includes(episodeId)
+            ? current.filter((id) => id !== episodeId)
+            : [...current, episodeId];
+          return { favorites: { ...state.favorites, [seriesId]: next } };
+        }),
 
-      setEpisodes: (episodes) => set({ episodes }),
+      setTheme: (theme) => set({ theme }),
 
-      setSelectedEpisode: (episode) => set({ selectedEpisode: episode }),
+      setPicked: (seriesId, episodeId) =>
+        set((state) => ({ picked: { ...state.picked, [seriesId]: episodeId } })),
 
-      addFavorite: (seriesId, episodeNumber) => {
-        const favorites = get().favorites;
-        const seriesFavorites = favorites[seriesId] || [];
-        if (!seriesFavorites.includes(episodeNumber)) {
-          set({
-            favorites: {
-              ...favorites,
-              [seriesId]: [...seriesFavorites, episodeNumber],
-            },
-          });
-        }
-      },
-
-      removeFavorite: (seriesId, episodeNumber) => {
-        const favorites = get().favorites;
-        const seriesFavorites = favorites[seriesId] || [];
-        set({
-          favorites: {
-            ...favorites,
-            [seriesId]: seriesFavorites.filter((num) => num !== episodeNumber),
-          },
-        });
-      },
-
-      isFavorite: (seriesId, episodeNumber) => {
-        const favorites = get().favorites;
-        const seriesFavorites = favorites[seriesId] || [];
-        return seriesFavorites.includes(episodeNumber);
-      },
-
-      setLoading: (loading) => set({ isLoading: loading }),
-
-      setError: (error) => set({ error }),
+      setEpisodesEntry: (seriesId, entry) =>
+        set((state) => ({ episodes: { ...state.episodes, [seriesId]: entry } })),
     }),
     {
-      name: 'audiobook-picker-storage',
-      partialize: (state) => ({
+      name: STORAGE_KEY,
+      version: STORAGE_VERSION,
+      storage: createJSONStorage(() => localStorage),
+      partialize: (state): PersistedState => ({
         currentSeries: state.currentSeries,
         favorites: state.favorites,
+        theme: state.theme,
       }),
-    }
-  )
+      merge: (persisted, current) => ({ ...current, ...sanitize(persisted) }),
+    },
+  ),
 );
+
+/** Favourite ids of one series (stable empty array when none). */
+const noFavorites: string[] = [];
+export const selectFavorites = (seriesId: string) => (state: AppState) =>
+  state.favorites[seriesId] ?? noFavorites;
