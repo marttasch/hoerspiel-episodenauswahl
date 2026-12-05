@@ -22,7 +22,9 @@ export function EpisodeGrid({ series, episodes }: { series: SeriesConfig; episod
               decoding="async"
               className="aspect-square w-full rounded-md bg-surface object-cover transition-opacity group-hover:opacity-85"
             />
-            <span className="label text-[11px] tracking-[0.14em] text-muted">{episodeLabel(episode)}</span>
+            <span className="label text-[11px] tracking-[0.14em] text-muted">
+              {episodeLabel(episode)} · {episode.date.slice(0, 4)}
+            </span>
             <span className="line-clamp-3 text-[15px] leading-[1.3] font-medium group-hover:text-accent">
               {displayTitle(episode.title)}
             </span>

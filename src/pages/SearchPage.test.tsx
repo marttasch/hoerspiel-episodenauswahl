@@ -43,7 +43,7 @@ describe('SearchPage', () => {
     expect(names).toHaveLength(ddfData.episodes.length);
     expect(screen.getByText(`${ddfData.episodes.length} Folgen`)).toBeInTheDocument();
     // Folge 1 (1979) is the oldest, so it comes last.
-    expect(names.at(-1)).toBe('Folge 1… und der Super-Papagei');
+    expect(names.at(-1)).toBe('Folge 1 · 1979… und der Super-Papagei');
     const links = within(screen.getByRole('list')).getAllByRole('link');
     expect(links.at(-1)).toHaveAttribute('href', '/ddf/folge/1');
   });
@@ -52,24 +52,24 @@ describe('SearchPage', () => {
     const router = renderAt('/ddf/suchen');
     await cardNames();
     await userEvent.type(screen.getByRole('searchbox', { name: 'Folgen durchsuchen' }), '47');
-    expect(await cardNames()).toContain('Folge 47… und der giftige Gockel');
+    expect(await cardNames()).toContain('Folge 47 · 1989… und der giftige Gockel');
     expect(screen.getByText(/^\d+ Treffer$/)).toBeInTheDocument();
     expect(router.state.location.search).toBe('?q=47');
   });
 
   it('restores the search from the URL and filters by type', async () => {
     renderAt('/ddf/suchen?q=papagei&typ=folgen');
-    expect(await cardNames()).toEqual(['Folge 1… und der Super-Papagei']);
+    expect(await cardNames()).toEqual(['Folge 1 · 1979… und der Super-Papagei']);
     expect(screen.getByRole('searchbox')).toHaveValue('papagei');
     await userEvent.click(screen.getByRole('radio', { name: 'Specials' }));
-    expect(await cardNames()).toEqual(['SpecialSuper-Papagei 2004']);
+    expect(await cardNames()).toEqual(['Special · 2004Super-Papagei 2004']);
   });
 
   it('switches the sort order', async () => {
     const router = renderAt('/ddf/suchen?typ=folgen');
     await cardNames();
     await userEvent.click(screen.getByRole('button', { name: 'Sortierung: Neueste zuerst' }));
-    expect((await cardNames())[0]).toBe('Folge 1… und der Super-Papagei');
+    expect((await cardNames())[0]).toBe('Folge 1 · 1979… und der Super-Papagei');
     expect(router.state.location.search).toBe('?typ=folgen&sort=alt');
     expect(screen.getByRole('button', { name: 'Sortierung: Älteste zuerst' })).toBeInTheDocument();
   });

@@ -59,7 +59,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `feat/browse-search` – Suchen
   - Type filter ALLE · FOLGEN · SPECIALS (specials incl. boxes; hidden when a series has none), no era chips
   - Sort newest first (default) / oldest first via toggle; search matches title, number, year (accents/case ignored, every word must match)
-  - 2-column cover grid, heading + search field pinned while scrolling (user); state in the URL (`?q=&typ=&sort=`), scroll position restored when going back (`ScrollRestoration`)
+  - 2-column cover grid with "FOLGE 47 · 1989" labels (year added on request), heading + search field pinned while scrolling (user); state in the URL (`?q=&typ=&sort=`), scroll position restored when going back (`ScrollRestoration`)
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
   - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)
