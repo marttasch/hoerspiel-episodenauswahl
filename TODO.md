@@ -11,9 +11,13 @@ Rollback point: tag `legacy-v1` (the app before the rebuild).
 - [x] `npm install` locally (needed for build/lint of the legacy app)
 
 ## Phase 1 – Mockups (no branch)
-- [ ] 2–3 visual directions for: random pick, browse/search, episode detail, series picker
-- [ ] Publish as a private page; user picks a direction
-- [ ] Record the chosen direction under "Decisions"
+- [x] 3 visual directions (A Kinosaal, B Fallakte, C Kassettendeck)
+- [x] Publish as a private page; user picked A
+- [x] Record the chosen direction under "Decisions"
+- [x] Work out A: Zufall, Durchsuchen, Folge, Favoriten, Serien – dark, light, Kids variant
+- [ ] User approves the series accent colours (DDF #D7191F, Kids #0A6FC2) and the A screens
+
+Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 
 ## Phase 2 – Data pipeline (`feat/data-pipeline`)
 - [ ] Copy scraper from github.com/marttasch/dreiFragezeichen_episodePicker into `scraper/`
@@ -21,6 +25,7 @@ Rollback point: tag `legacy-v1` (the app before the rebuild).
 - [ ] New JSON schema per series: stable `id`, real `number`, `type` (Folge/Special/Box), ISO `date`, `age`, `links`, `cover`, `description`
 - [ ] Cover resize script → WebP ~600 px
 - [ ] Regenerate ddf + ddf-kids
+- [ ] Series logos in light + dark variants (current DDF logo has a black background, Kids logo is white-only)
 - [ ] Validation script (unique ids, covers exist, Folge 1 = "…und der Super-Papagei")
 
 ## Phase 3 – New app scaffold (`feat/rebuild-scaffold`)
@@ -63,3 +68,6 @@ Rollback point: tag `legacy-v1` (the app before the rebuild).
 - 2026-12-05: v1 features: random, browse + search, shareable episode links, favorites.
 - 2026-12-05: Favorites start fresh (no migration of old favorites).
 - 2026-12-05: New series decided later.
+- 2026-12-05: Design direction A "Kinosaal" (cover-focused, Space Grotesk headings + Inter body).
+- 2026-12-05: Dark + light mode: follows the system by default, manual switch (System / Hell / Dunkel) on the Serien tab.
+- 2026-12-05: Per-series look = accent colour + series logo; layout and fonts stay the same. Claude proposes colours, user approves.
