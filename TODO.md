@@ -24,13 +24,18 @@ Rollback point: tag `legacy-v1` (the app before the rebuild).
 Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 
 ## Phase 2 – Data pipeline (`feat/data-pipeline`)
-- [ ] Copy scraper from github.com/marttasch/dreiFragezeichen_episodePicker into `scraper/`
-- [ ] Generalize: one config per series (URLs, selectors)
-- [ ] New JSON schema per series: stable `id`, real `number`, `type` (Folge/Special/Box), ISO `date`, `age`, `links`, `cover`, `description`
-- [ ] Cover resize script → WebP ~600 px
-- [ ] Regenerate ddf + ddf-kids
-- [ ] Series logos in light + dark variants (current DDF logo has a black background, Kids logo is white-only)
-- [ ] Validation script (unique ids, covers exist, Folge 1 = "…und der Super-Papagei")
+- [x] Copy scraper from github.com/marttasch/dreiFragezeichen_episodePicker into `scraper/` (original kept in git history, commit 8e2db00)
+- [x] Generalize: one config per series (`scraper/config.py`)
+- [x] New JSON schema per series (`public/series/<id>/episodes.json`): stable `id`, real `number`, `type` (regular/special/box), ISO `date`, `age`, `links`, `cover`, `description`, `pageLink`
+- [x] Cover resize → WebP 600 px (72 MB → ~16 MB)
+- [x] Regenerate ddf + ddf-kids from the old repo's JSON (offline)
+- [x] Series logos in light + dark variants (`logo-on-dark.png`, `logo-on-light.png`)
+- [x] Validation script (`scraper/validate.py`)
+- [x] Full test scrape of both websites; scraper fixed (full titles via og:title, 404s no longer abort, episodes dropped from the website are kept)
+- [x] Specials: only real Hörspiel specials kept (format variants, readings, planetarium, cinema tie-ins excluded)
+- [x] Manual-entry mechanism (`scraper/manual/<series>.json`)
+- [x] Missing covers fetched; all entries have covers
+- Result: DDF 240 regular (1–241), 26 specials, 5 boxes; Kids 102 regular, 12 specials
 
 ## Phase 3 – New app scaffold (`feat/rebuild-scaffold`)
 - [ ] Replace `src/` with React + TS + Vite + Tailwind + shadcn/ui + Motion + Zustand
@@ -62,6 +67,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [ ] Heard tracking (mark episodes as heard, random skips them)
 - [ ] Random filters (favorites only, number range/era, exclude specials)
 - [ ] New series (TKKG, Asterix, …) – ask for data source per series
+- [ ] Fill gaps via manual entries once data is available: DDF Folge 82 ("Das Konfetti-Komplott", not on the publisher site), Kids Folge 54 ("Zombie-Alarm"? listed as special on the website – kept as special) and Kids Folge 84 (unknown)
 - [ ] Retire the old repo (dreiFragezeichen_episodePicker)
 
 ## Decisions
@@ -79,3 +85,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Per-series look = accent colour + series logo; layout and fonts stay the same. Claude proposes colours, user approves.
 - 2026-12-05: Each series has separate accent colours for dark and light mode. Active bottom tab gets a tinted background.
 - 2026-12-05: Signature look = ideas 2+3: random pick as a slim radio dial (Sendersuchlauf) + big series symbol, film grain, tilted cover, giant episode number. Buttons square and uppercase Space Grotesk to match.
+- 2026-12-05: Specials and Steelbook boxes are kept, marked as `special`/`box`; only `regular` episodes are drawn at random by default.
+- 2026-12-05: New data lives in `public/series/<id>/`; legacy `public/data` and `public/assets` stay until phase 3 replaces the app.
+- 2026-12-05: "Zombie-Alarm" stays a special as the website lists it; gaps DDF 82 and Kids 54/84 stay open until data is provided.
+- 2026-12-05: Phase 3: delete legacy files (old src, public/data, public/assets; recoverable via tag legacy-v1); first visit starts on the series picker; episode URLs `/ddf/folge/47`, specials/boxes `/ddf/special/<slug>`.
