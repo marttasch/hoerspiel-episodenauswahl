@@ -16,6 +16,9 @@ Rollback point: tag `legacy-v1` (the app before the rebuild).
 - [x] Record the chosen direction under "Decisions"
 - [x] Work out A: Zufall, Durchsuchen, Folge, Favoriten, Serien – dark, light, Kids variant
 - [x] Active bottom tab highlighted with a tinted background pill
+- [x] Signature ideas (Kassettenregal, Sendersuchlauf, Große Fragezeichen); user picked 2+3 combined
+- [ ] User approves the combined Zufall screen (slim dial, big series symbol, grain, square buttons)
+- [ ] Roll the combined look out to Durchsuchen, Folge, Favoriten, Serien (dark + light)
 - [ ] Tweak accent colours: DDF light-mode red not liked yet (currently #D7191F in both modes); Kids #0A6FC2
 
 Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
@@ -32,6 +35,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 ## Phase 3 – New app scaffold (`feat/rebuild-scaffold`)
 - [ ] Replace `src/` with React + TS + Vite + Tailwind + shadcn/ui + Motion + Zustand
 - [ ] Series config: accent colour per mode (`accent: { dark, light }`)
+- [ ] Series config: signature symbol per series (e.g. "???" for DDF), used as the big background glyph
 - [ ] Routes: `/:series`, `/:series/folge/:id`, `/:series/suche`, `/:series/favoriten`
 - [ ] Series registry (config per series), store keyed per series
 - [ ] `404.html` fallback for deep links on GitHub Pages
@@ -74,3 +78,4 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Dark + light mode: follows the system by default, manual switch (System / Hell / Dunkel) on the Serien tab.
 - 2026-12-05: Per-series look = accent colour + series logo; layout and fonts stay the same. Claude proposes colours, user approves.
 - 2026-12-05: Each series has separate accent colours for dark and light mode. Active bottom tab gets a tinted background.
+- 2026-12-05: Signature look = ideas 2+3: random pick as a slim radio dial (Sendersuchlauf) + big series symbol, film grain, tilted cover, giant episode number. Buttons square and uppercase Space Grotesk to match.
