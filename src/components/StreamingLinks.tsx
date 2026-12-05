@@ -40,7 +40,11 @@ export function StreamingLinks({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Auf ${label} anhören (öffnet in neuem Tab)`}
-            className="label flex h-11 flex-1 items-center justify-center px-1 text-center text-[11px] tracking-[0.12em] text-text no-underline transition-colors hover:bg-accent-tint"
+            className={cn(
+              'label flex h-11 flex-1 items-center justify-center px-1 text-center text-text no-underline transition-colors hover:bg-accent-tint',
+              // Long names like "Hörspielplayer" get tighter type to fit a third of the row.
+              shortLabel(label).length > 10 ? 'text-[10px] tracking-[0.06em]' : 'text-[11px] tracking-[0.12em]',
+            )}
           >
             {shortLabel(label)}
           </a>
