@@ -48,7 +48,7 @@ export function Description({
               href={moreLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="label text-[11px] whitespace-nowrap text-accent"
+              className="label ml-1.5 text-[11px] whitespace-nowrap text-text underline decoration-edge underline-offset-4 hover:decoration-text"
             >
               Mehr Infos
               <span className="sr-only"> (offizielle Seite, neuer Tab)</span>
