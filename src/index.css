@@ -118,6 +118,10 @@
   body {
     background-color: var(--bg);
     color: var(--text);
+    /* The app fills the viewport; only <main> scrolls (see AppShell). */
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
   }
 
   body {

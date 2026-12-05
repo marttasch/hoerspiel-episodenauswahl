@@ -63,9 +63,11 @@ function EpisodeDetails({
     <>
       {/* Same background as Zufall: the series symbol, against the app column. */}
       <SymbolBackdrop symbol={series.symbol} />
-      {/* Viewport-sized like Zufall: the description scrolls inside, the nav row
-          sits on the tab bar (-mb-6 cancels <main>'s bottom padding). */}
-      <article className="relative -mb-6 flex h-[calc(100dvh-var(--page-top)-var(--tabbar-h))] flex-col">
+      {/* Pinned to the top and filling <main>: the header sits right below the
+          status bar (cancels <main>'s top padding), the description gets the
+          remaining height and scrolls inside, the nav row sits on the tab bar
+          (cancels <main>'s bottom padding). */}
+      <article className="relative -mt-(--page-top) -mb-6 flex min-h-0 flex-1 flex-col pt-[max(0.5rem,env(safe-area-inset-top))]">
         <div className="relative flex h-12 shrink-0 items-center gap-2">
           <button type="button" onClick={back} aria-label="Zurück" className={glassButton}>
             <ChevronLeftIcon width={22} height={22} />
@@ -76,7 +78,7 @@ function EpisodeDetails({
         </div>
 
         {/* Tilted cover + giant number, as on Zufall. */}
-        <div className={isRegular ? 'relative mt-4 h-[290px] shrink-0' : 'relative mt-4 h-[260px] shrink-0'}>
+        <div className={isRegular ? 'relative h-[290px] shrink-0' : 'relative h-[260px] shrink-0'}>
           <img
             key={episode.id}
             src={cover}
@@ -116,10 +118,10 @@ function EpisodeDetails({
 
         <Description key={episode.id} text={episode.description} className="relative mt-4" />
 
-        {/* Sticky in case a very short screen makes the page scroll. */}
+        {/* Sticky in case a very short screen makes <main> scroll. */}
         <nav
           aria-label="Weitere Folgen"
-          className="sticky bottom-(--tabbar-h) z-[5] -mx-5 mt-auto shrink-0 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
+          className="sticky bottom-0 z-[5] -mx-5 mt-auto shrink-0 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
         >
           {previous ? (
             <Link

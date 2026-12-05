@@ -32,6 +32,16 @@ describe('routes', () => {
     expect(await screen.findByRole('heading', { name: 'Serien' })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/serien');
     expect(screen.getByRole('radiogroup', { name: 'Darstellung' })).toBeInTheDocument();
+    // No series chosen yet: no tab bar with tabs that can't be used.
+    expect(screen.queryByRole('navigation', { name: 'Hauptnavigation' })).not.toBeInTheDocument();
+  });
+
+  it('shows the tab bar on /serien once a series was chosen', async () => {
+    useAppStore.getState().setCurrentSeries('ddf');
+    renderAt('/serien');
+    await screen.findByRole('heading', { name: 'Serien' });
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' });
+    expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent('Serien');
   });
 
   it('sends returning visitors from / to their series', async () => {
