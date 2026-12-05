@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
 import { CloseIcon, SearchIcon, SortIcon } from '@/components/icons';
 import { EpisodesState } from '@/components/EpisodesState';
@@ -14,6 +14,7 @@ import {
   type TypeFilter,
 } from '@/data/search';
 import { useRouteSeries } from '@/hooks';
+import { cn } from '@/lib/utils';
 import type { Episode, SeriesConfig } from '@/types';
 
 const typeOptions: { value: TypeFilter; label: string }[] = [
@@ -31,27 +32,31 @@ const sortLabel: Record<SortOrder, string> = { neu: 'Neueste zuerst', alt: 'Ält
  */
 export function SearchPage() {
   const series = useRouteSeries();
-  return (
-    <section className="flex flex-col gap-5">
-      <PageHeading eyebrow={series.name}>Suchen</PageHeading>
-      <EpisodesState seriesId={series.id}>
-        {/* Keyed per series: a search never carries over to another series. */}
-        {(episodes) => <EpisodeSearch key={series.id} series={series} episodes={episodes} />}
-      </EpisodesState>
-    </section>
-  );
+  // Keyed per series: a search never carries over to another series.
+  return <SearchView key={series.id} series={series} />;
 }
 
-function EpisodeSearch({ series, episodes }: { series: SeriesConfig; episodes: Episode[] }) {
+/** `true` once the element at `ref` has scrolled out of view (sticky header is stuck). */
+function useScrolledPast() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setPast(!entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return [ref, past] as const;
+}
+
+function SearchView({ series }: { series: SeriesConfig }) {
   const [params, setParams] = useSearchParams();
   const type = parseTypeFilter(params.get('typ'));
   const sort = parseSortOrder(params.get('sort'));
   // The field keeps its own state so typing never waits for a navigation.
   const [query, setQuery] = useState(() => params.get('q') ?? '');
-
-  const hasSpecials = episodes.some((e) => e.type !== 'regular');
-  const results = searchEpisodes(episodes, { query, type, sort });
-  const filtering = queryTokens(query).length > 0 || type !== 'alle';
+  const [sentinelRef, stuck] = useScrolledPast();
 
   /** Write one value to the URL; defaults are left out. Replaces the entry, keeps the scroll. */
   const update = (key: string, value: string, fallback: string) => {
@@ -73,12 +78,15 @@ function EpisodeSearch({ series, episodes }: { series: SeriesConfig; episodes: E
 
   const reset = () => {
     setQuery('');
-    setParams((prev) => {
-      const next = new URLSearchParams(prev);
-      next.delete('q');
-      next.delete('typ');
-      return next;
-    }, { replace: true, preventScrollReset: true });
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('q');
+        next.delete('typ');
+        return next;
+      },
+      { replace: true, preventScrollReset: true },
+    );
   };
 
   // Enter closes the on-screen keyboard; results are already live.
@@ -88,42 +96,92 @@ function EpisodeSearch({ series, episodes }: { series: SeriesConfig; episodes: E
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <form role="search" onSubmit={submit} className="relative">
-        <SearchIcon
-          width={18}
-          height={18}
-          className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
-        />
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => changeQuery(e.target.value)}
-          placeholder="Titel, Nummer oder Jahr"
-          aria-label="Folgen durchsuchen"
-          enterKeyHint="search"
-          autoComplete="off"
-          spellCheck={false}
-          className="h-12 w-full appearance-none rounded-md border border-edge bg-surface pr-12 pl-11 text-[15px] text-text placeholder:text-muted focus-visible:outline-offset-0 [&::-webkit-search-cancel-button]:hidden"
-        />
-        {query !== '' && (
-          <button
-            type="button"
-            onClick={() => changeQuery('')}
-            aria-label="Suche leeren"
-            className="absolute top-0 right-0 flex size-12 items-center justify-center text-muted hover:text-text"
-          >
-            <CloseIcon width={18} height={18} />
-          </button>
+    <section className="flex flex-col">
+      {/* Leaves the viewport exactly when the header below starts to stick. */}
+      <div ref={sentinelRef} aria-hidden="true" />
+      {/* Pinned: heading + search field stay on top while the grid scrolls. */}
+      <div
+        className={cn(
+          'sticky top-0 z-10 -mx-5 -mt-4 flex flex-col gap-4 border-b bg-bg px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 transition-colors',
+          stuck ? 'border-line' : 'border-transparent',
         )}
-      </form>
+      >
+        <PageHeading eyebrow={series.name}>Suchen</PageHeading>
+        <form role="search" onSubmit={submit} className="relative">
+          <SearchIcon
+            width={18}
+            height={18}
+            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => changeQuery(e.target.value)}
+            placeholder="Titel, Nummer oder Jahr"
+            aria-label="Folgen durchsuchen"
+            enterKeyHint="search"
+            autoComplete="off"
+            spellCheck={false}
+            className="h-12 w-full appearance-none rounded-md border border-edge bg-surface pr-12 pl-11 text-[15px] text-text placeholder:text-muted focus-visible:outline-offset-0 [&::-webkit-search-cancel-button]:hidden"
+          />
+          {query !== '' && (
+            <button
+              type="button"
+              onClick={() => changeQuery('')}
+              aria-label="Suche leeren"
+              className="absolute top-0 right-0 flex size-12 items-center justify-center text-muted hover:text-text"
+            >
+              <CloseIcon width={18} height={18} />
+            </button>
+          )}
+        </form>
+      </div>
 
+      <EpisodesState seriesId={series.id}>
+        {(episodes) => (
+          <SearchResults
+            series={series}
+            episodes={episodes}
+            query={query}
+            type={type}
+            sort={sort}
+            onTypeChange={(value) => update('typ', value, 'alle')}
+            onSortToggle={() => update('sort', sort === 'neu' ? 'alt' : 'neu', 'neu')}
+            onReset={reset}
+          />
+        )}
+      </EpisodesState>
+    </section>
+  );
+}
+
+function SearchResults({
+  series,
+  episodes,
+  query,
+  type,
+  sort,
+  onTypeChange,
+  onSortToggle,
+  onReset,
+}: {
+  series: SeriesConfig;
+  episodes: Episode[];
+  query: string;
+  type: TypeFilter;
+  sort: SortOrder;
+  onTypeChange: (value: string) => void;
+  onSortToggle: () => void;
+  onReset: () => void;
+}) {
+  const hasSpecials = episodes.some((e) => e.type !== 'regular');
+  const results = searchEpisodes(episodes, { query, type, sort });
+  const filtering = queryTokens(query).length > 0 || type !== 'alle';
+
+  return (
+    <div className="flex flex-col gap-4 pt-1">
       {hasSpecials && (
-        <SegmentedControl
-          value={type}
-          onValueChange={(value) => update('typ', value, 'alle')}
-          aria-label="Art"
-        >
+        <SegmentedControl value={type} onValueChange={onTypeChange} aria-label="Art">
           {typeOptions.map((option) => (
             <SegmentedControlItem key={option.value} value={option.value}>
               {option.label}
@@ -138,7 +196,7 @@ function EpisodeSearch({ series, episodes }: { series: SeriesConfig; episodes: E
         </p>
         <button
           type="button"
-          onClick={() => update('sort', sort === 'neu' ? 'alt' : 'neu', 'neu')}
+          onClick={onSortToggle}
           aria-label={`Sortierung: ${sortLabel[sort]}`}
           className="label -mr-2 flex h-11 items-center gap-2 px-2 text-[11px] text-soft hover:text-text"
         >
@@ -154,7 +212,7 @@ function EpisodeSearch({ series, episodes }: { series: SeriesConfig; episodes: E
           <p className="m-0 text-muted">Keine Folgen gefunden.</p>
           <button
             type="button"
-            onClick={reset}
+            onClick={onReset}
             className="label h-11 rounded-md border border-edge px-4 text-[11px]"
           >
             Suche zurücksetzen
