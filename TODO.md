@@ -55,6 +55,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - Scan = one smooth move to the target, slight overshoot, fine-tune before stopping; 1.5–2.2 s by distance (Motion); reduced motion jumps; auto-scan on first open or when the saved pick is gone
   - Heart (favourite) button top right, 48 px, accent colour, pop on add; no series-switch button in the header
   - Confirmed: 3-digit numbers may overlap the cover; short platform labels (icons maybe later); big "???" in logo colours
+- [x] `feat/random-description` – Zufall shows the episode description below the streaming links (4 lines + "Mehr lesen", `Description` takes `lines`) (user)
 - [x] `fix/doubled-title-prefix` – Folge 235 title ("Die drei ??? - Die drei ??? und das Fantasmofon"); validate.py flags titles starting with the series name
 - [x] `feat/browse-search` – Suchen
   - Type filter ALLE · FOLGEN · SPECIALS (specials incl. boxes; hidden when a series has none), no era chips

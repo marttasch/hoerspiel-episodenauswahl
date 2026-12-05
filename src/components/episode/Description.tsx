@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
+const clamp = { 4: 'line-clamp-4', 8: 'line-clamp-8' } as const;
+
 /**
- * Episode description, cut to 8 lines with a "Mehr lesen" toggle. The toggle
+ * Episode description, cut to 8 (or 4) lines with a "Mehr lesen" toggle. The toggle
  * only appears when the text really is longer (measured, follows resizes).
  */
-export function Description({ text }: { text: string }) {
+export function Description({
+  text,
+  lines = 8,
+  className,
+}: {
+  text: string;
+  lines?: keyof typeof clamp;
+  className?: string;
+}) {
   const ref = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
@@ -21,11 +31,11 @@ export function Description({ text }: { text: string }) {
   if (text.trim() === '') return null;
 
   return (
-    <div className="flex flex-col items-start gap-1">
+    <div className={cn('flex flex-col items-start gap-1', className)}>
       <p
         ref={ref}
         id="episode-description"
-        className={cn('m-0 text-[15px] leading-[1.6] text-soft', !expanded && 'line-clamp-8')}
+        className={cn('m-0 text-[15px] leading-[1.6] text-soft', !expanded && clamp[lines])}
       >
         {text}
       </p>

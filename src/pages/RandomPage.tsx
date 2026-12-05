@@ -3,6 +3,7 @@ import { animate, motionValue, useReducedMotion } from 'motion/react';
 import { DialIcon } from '@/components/icons';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { EpisodesState } from '@/components/EpisodesState';
+import { Description } from '@/components/episode/Description';
 import { Dial } from '@/components/random/Dial';
 import { dialPosition, numberAt, preloadImage, scanPath } from '@/components/random/scan';
 import { SymbolBackdrop } from '@/components/SymbolBackdrop';
@@ -220,6 +221,10 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
       </div>
 
       {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4" />}
+
+      {shown && (
+        <Description key={shown.id} text={shown.description} lines={4} className="animate-reveal px-1 pt-5" />
+      )}
 
       <p aria-live="polite" role="status" className="sr-only">
         {announcement}
