@@ -60,7 +60,10 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
   - Type filter ALLE · FOLGEN · SPECIALS (specials incl. boxes; hidden when a series has none), no era chips
   - Sort newest first (default) / oldest first via toggle; search matches title, number, year (accents/case ignored, every word must match)
   - 2-column cover grid with "FOLGE 47 · 1989" labels (year added on request), heading + search field pinned while scrolling (user); state in the URL (`?q=&typ=&sort=`), scroll position restored when going back (`ScrollRestoration`)
-- [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
+- [x] `feat/episode-detail` – Folge
+  - Tilted cover + giant number and big series symbol backdrop, all like Zufall (user); label `FOLGE 47 · 24.11.1989 · AB 8` (age omitted when unknown)
+  - Header: back (history back inside the app, else Suchen), share (system share sheet, else copy link), heart (`FavoriteButton`, shared with Zufall)
+  - Description cut to 8 lines with "Mehr lesen" (only when longer); streaming links; ‹ prev · Offizielle Seite · next › by number (gaps skipped, none for specials)
 - [ ] `feat/series-picker` – per-series accent colour
   - Episode count per series card: load every series' episodes.json on the picker (no fixed counts)
 
@@ -107,4 +110,5 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Zufall: auto-pick on first open (scan animation runs once); pick is saved across reloads (store version 2); cover/title not tappable; a new scan avoids the last 10 picks of that series.
 - 2026-12-05: Zufall built (`feat/random`): store version 2 persists `picked` + `pickHistory`; streaming buttons show only platforms the episode links to.
 - 2026-12-05: Suchen: type filter only (Alle/Folgen/Specials), newest first + switchable, search on title/number/year (not description), 2-column grid, pinned heading + search field (user).
+- 2026-12-05: Folge: cover like Zufall (tilted + big number), collapsed description with "Mehr lesen", prev/next by number, age in the label line (user).
 - 2026-12-05: Zufall header: heart button top right (user); scan goes directly to the target with a small wobble instead of the end-to-end sweep (user).
