@@ -76,6 +76,13 @@ describe('routes', () => {
     expect(screen.getByRole('link', { name: 'Serien' })).toHaveAttribute('href', '/serien');
   });
 
+  it('marks Suchen on episode pages opened directly', async () => {
+    renderAt('/ddf/folge/47');
+    await screen.findByRole('heading', { level: 1, name: /^Folge 47:/ });
+    const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' });
+    expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent('Suchen');
+  });
+
   it('toggles a favourite from the episode page', async () => {
     renderAt('/ddf/folge/47');
     const button = await screen.findByRole('button', { name: 'Zu Favoriten hinzufügen' });

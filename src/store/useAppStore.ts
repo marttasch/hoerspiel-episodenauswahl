@@ -37,6 +37,8 @@ interface TransientState {
 interface Actions {
   setCurrentSeries: (seriesId: string) => void;
   toggleFavorite: (seriesId: string, episodeId: string) => void;
+  /** Put a removed favourite back at `index` (undo); no-op if it is already there. */
+  restoreFavorite: (seriesId: string, episodeId: string, index: number) => void;
   setTheme: (theme: Theme) => void;
   /** Set the current pick of a series; a defined id is also added to its history. */
   setPicked: (seriesId: string, episodeId: string | undefined) => void;
@@ -121,6 +123,15 @@ export const useAppStore = create<AppState>()(
           const next = current.includes(episodeId)
             ? current.filter((id) => id !== episodeId)
             : [...current, episodeId];
+          return { favorites: { ...state.favorites, [seriesId]: next } };
+        }),
+
+      restoreFavorite: (seriesId, episodeId, index) =>
+        set((state) => {
+          const current = state.favorites[seriesId] ?? [];
+          if (current.includes(episodeId)) return {};
+          const next = [...current];
+          next.splice(Math.max(0, Math.min(index, next.length)), 0, episodeId);
           return { favorites: { ...state.favorites, [seriesId]: next } };
         }),
 
