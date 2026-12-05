@@ -63,7 +63,7 @@ Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and depl
 
 **Serien** (`src/pages/SeriesPickerPage.tsx`, card in `src/components/series/`): poster card per series (`SeriesCard`: tilted cover collage from `collageEpisodes`, dark scrim, `logo.onDark`, name, counts via `seriesCountLabel`); every series' data is loaded with `useEpisodes(id, { keepIfNotCurrent: true })`. Active series = accent bar at the bottom + AKTIV tag. "Darstellung" sits at the page bottom (`mt-auto`) behind a hairline (`border-line`).
 
-**PWA**: `vite-plugin-pwa` (generateSW, autoUpdate, registered in `main.tsx`). Precache = app shell (JS/CSS, latin font subsets, icons, grain, `episodes.json`, logos). Covers (`public/series/*/covers`) must never be precached.
+**PWA**: `vite-plugin-pwa` (generateSW, autoUpdate, registered in `main.tsx`; `skipWaiting` + `clientsClaim` so a new worker takes over immediately). Precache = app shell (JS/CSS, latin font subsets, icons, grain, `episodes.json`, logos). Covers (`public/series/*/covers`) must never be precached.
 
 **Design reference**: phase 1 mockups (design canvas linked in `TODO.md`), direction A "Kinosaal" + signature look.
 

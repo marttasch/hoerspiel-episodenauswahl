@@ -91,6 +91,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [ ] Update README
 - [ ] Daily scraper GitHub Action (`.github/workflows/update-data.yml`, commits to main → deploys)
 - [x] **Ask before pushing** – the first push deploys the rebuild (pushed 2026-12-05, deploy ok; git auth via `gh auth setup-git`)
+- [x] Service worker: `skipWaiting` + `clientsClaim` + `cleanupOutdatedCaches`, so the new worker replaces the legacy app's worker right away (old app kept showing after the first deploy)
 - [x] `chore/deploy-actions` – deploy workflow actions on current majors (all Node 24): checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5
 
 ## Later

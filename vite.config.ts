@@ -74,6 +74,11 @@ export default defineConfig({
           ],
           globIgnores: ['404.html', 'series/*/covers/**'],
           navigateFallback: 'index.html',
+          // A new worker takes over at once, also from pages that never ask it
+          // to (e.g. the legacy app's worker); old precaches are removed.
+          skipWaiting: true,
+          clientsClaim: true,
+          cleanupOutdatedCaches: true,
         },
       }),
   ],
