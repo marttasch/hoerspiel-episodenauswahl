@@ -50,7 +50,10 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - Screens are placeholders (heading + episode count / plain lists) until phase 4
 
 ## Phase 4 – Screens (one branch each, built to the chosen mockup)
-- [ ] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
+- [x] `feat/random` – random pick with shuffle animation; pick survives tab changes; closing doesn't reroll
+  - Store version 2: `picked` and `pickHistory` (last 10 per series) persisted, v1 migrated
+  - Scan = needle sweep with Motion (~1.3 s), reduced motion jumps; auto-scan on first open or when the saved pick is gone
+  - Open questions for the user: see the `feat/random` report (header buttons from the mockup left out, 3-digit numbers overlap the cover, short platform labels)
 - [ ] `feat/browse-search` – grid/list, search by title, number, year (tab label "Suchen")
 - [ ] `feat/episode-detail` – shareable URL, streaming links from series config (incl. Deezer), favorites
 - [ ] `feat/series-picker` – per-series accent colour
@@ -97,3 +100,4 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - 2026-12-05: Phase 3 choices confirmed: tabs greyed out until a series is chosen; SUCHEN active on episode pages; `/ddf/folge/047` also opens Folge 47; shortName "Die drei ???" / "Kids".
 - 2026-12-05: Series picker counts come from the loaded data, never fixed counts in the config.
 - 2026-12-05: Zufall: auto-pick on first open (scan animation runs once); pick is saved across reloads (store version 2); cover/title not tappable; a new scan avoids the last 10 picks of that series.
+- 2026-12-05: Zufall built (`feat/random`): store version 2 persists `picked` + `pickHistory`; streaming buttons show only platforms the episode links to.
