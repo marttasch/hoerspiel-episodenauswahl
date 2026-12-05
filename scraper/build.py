@@ -26,7 +26,14 @@ from datetime import datetime
 import requests
 from PIL import Image
 
-from config import BOX_TITLE_PATTERNS, OVERRIDES, SERIES, SPECIAL_TITLE_PATTERNS
+from config import (
+    BOX_TITLE_PATTERNS,
+    EXCLUDE_DESCRIPTION_PATTERNS,
+    EXCLUDE_TITLE_PATTERNS,
+    OVERRIDES,
+    SERIES,
+    SPECIAL_TITLE_PATTERNS,
+)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -46,8 +53,8 @@ def slugify(text):
 def clean_title(title, prefixes):
     title = " ".join(title.split())
     for prefix in prefixes:
-        if title.startswith(prefix + " "):
-            return title[len(prefix) + 1:]
+        if title.startswith(prefix + " ") or title.startswith(prefix + ","):
+            return re.sub(r"^[-–:,]\s*", "", title[len(prefix) + 1:])
     return title
 
 
@@ -67,6 +74,28 @@ def detect_type(raw, series_id):
     if not number:
         return "special"
     return "regular"
+
+
+def is_excluded(raw):
+    title = raw["episode_title"].lower()
+    description = (raw.get("episode_description") or "")[:120].lower()
+    return any(re.search(p, title) for p in EXCLUDE_TITLE_PATTERNS) or any(
+        re.search(p, description) for p in EXCLUDE_DESCRIPTION_PATTERNS
+    )
+
+
+def load_raw(series_id):
+    """Scraped entries plus manual entries (scraper/manual/<series>.json)."""
+    with open(os.path.join(HERE, "raw", f"{series_id}.json"), encoding="utf-8") as f:
+        raw_list = json.load(f)
+    manual_path = os.path.join(HERE, "manual", f"{series_id}.json")
+    if os.path.exists(manual_path):
+        with open(manual_path, encoding="utf-8") as f:
+            manual = json.load(f)
+        numbers = {e["episode_number"] for e in manual if e.get("episode_number")}
+        # A manual entry replaces a scraped regular episode with the same number.
+        raw_list = [e for e in raw_list if e.get("episode_number", "").split("_")[0] not in numbers] + manual
+    return raw_list
 
 
 def iso_date(value):
@@ -124,16 +153,22 @@ def ensure_cover(series_id, image_url, filename, dest, download):
 
 def build(series_id, download):
     cfg = SERIES[series_id]
-    with open(os.path.join(HERE, "raw", f"{series_id}.json"), encoding="utf-8") as f:
-        raw_list = json.load(f)
+    raw_list = load_raw(series_id)
 
     out_dir = os.path.join(ROOT, "public", "series", series_id)
     cover_dir = os.path.join(out_dir, "covers")
     os.makedirs(cover_dir, exist_ok=True)
 
-    episodes, problems, used_ids = [], [], set()
+    episodes, problems, used_ids, seen, excluded = [], [], set(), set(), 0
     for raw in raw_list:
         ep_type = detect_type(raw, series_id)
+        if ep_type != "regular" and is_excluded(raw):
+            excluded += 1
+            continue
+        same = (raw["episode_title"], raw.get("episode_date"))
+        if same in seen:  # listed twice on the website (same title and date)
+            continue
+        seen.add(same)
         number_text = raw.get("episode_number", "").split("_")[0]
         title = clean_title(raw["episode_title"], cfg["title_prefixes"])
         if ep_type == "regular":
@@ -177,7 +212,7 @@ def build(series_id, download):
         f.write("\n")
 
     counts = {t: sum(1 for e in episodes if e["type"] == t) for t in TYPE_ORDER}
-    print(f"[{series_id}] {len(episodes)} entries {counts} -> {out_dir}")
+    print(f"[{series_id}] {len(episodes)} entries {counts}, {excluded} excluded -> {out_dir}")
     for p in problems:
         print(f"[{series_id}] {p}", file=sys.stderr)
     return not problems
