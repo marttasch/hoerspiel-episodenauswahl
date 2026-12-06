@@ -14,12 +14,20 @@ const accentStyles = [
 
 /**
  * The series symbol (e.g. "???") as giant background glyphs: outlined,
- * filled, outlined – coloured like the series logos (`colors="logo"`) or
- * with the accent colour. Positioned against the app column and clipped to it.
+ * filled, outlined – coloured like the series logos (`colors="logo"`), all
+ * outlined (`colors="outline"`, e.g. Fünf Freunde's "5") or with the accent
+ * colour. Positioned against the app column and clipped to it.
  */
-export function SymbolBackdrop({ symbol, colors }: { symbol: string; colors?: 'logo' }) {
-  // A single glyph (e.g. Fünf Freunde's "5") is filled, not just outlined.
-  const glyphStyles = colors === 'logo' ? logoStyles : symbol.length === 1 ? [accentStyles[1]] : accentStyles;
+export function SymbolBackdrop({ symbol, colors }: { symbol: string; colors?: 'logo' | 'outline' }) {
+  // By default a single glyph is filled, not just outlined.
+  const glyphStyles =
+    colors === 'logo'
+      ? logoStyles
+      : colors === 'outline'
+        ? [accentStyles[0]]
+        : symbol.length === 1
+          ? [accentStyles[1]]
+          : accentStyles;
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
       <div className="absolute top-[70px] -right-[70px] flex font-display text-[330px] leading-[0.8] font-bold tracking-[-0.06em]">
