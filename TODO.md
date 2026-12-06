@@ -95,6 +95,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `chore/deploy-actions` – deploy workflow actions on current majors (all Node 24): checkout v7, setup-node v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5
 - [x] Mobile feedback (`feat/rebuild-scaffold`, 2026-12-06): app fills the viewport (100dvh), only `<main>` scrolls, tab bar fixed; Folge pinned to the top (no extra top spacing, more room for the description); tab bar hidden until a series is chosen.
 - [x] Mobile feedback 2 (2026-12-06): Zufall pinned to the top, page never scrolls, only the description; Suchen header pinned from the start at the Favoriten heading height (grid no longer visible above/behind it). Not yet checked on a phone.
+- [x] `fix/android-feedback` (2026-12-06, Android PWA): Suchen header now really sticks at the very top (sticky offsets count from inside `<main>`'s padding → `top: -var(--page-top)`); streaming buttons always one row (5–6 links in Kids wrapped to two rows), "Hörspiel-player" may hyphenate; cover/number on Zufall + Folge scale with viewport height (`--cover`: 228px → min 168px), Kids description at 384×780 went from ~41px to ~121px.
 
 ## Later
 - [ ] Heard tracking (mark episodes as heard, random skips them)

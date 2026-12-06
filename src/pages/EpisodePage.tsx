@@ -78,7 +78,7 @@ function EpisodeDetails({
         </div>
 
         {/* Tilted cover + giant number, as on Zufall. */}
-        <div className={isRegular ? 'relative h-[290px] shrink-0' : 'relative h-[260px] shrink-0'}>
+        <div className={isRegular ? 'relative h-[calc(var(--cover)+62px)] shrink-0' : 'relative h-[calc(var(--cover)+32px)] shrink-0'}>
           <img
             key={episode.id}
             src={cover}
@@ -86,19 +86,19 @@ function EpisodeDetails({
             width={228}
             height={228}
             decoding="async"
-            className="absolute top-4 left-1 size-[228px] -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
+            className="absolute top-4 left-1 size-(--cover) -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
           />
           {isRegular && (
             <>
               <span
                 aria-hidden="true"
-                className="label absolute right-1 bottom-[112px] text-[11px] tracking-[0.2em] text-soft"
+                className="label absolute right-1 bottom-(--cover-number) text-[11px] tracking-[0.2em] text-soft"
               >
                 Folge
               </span>
               <span
                 aria-hidden="true"
-                className="absolute right-0 bottom-0 font-display text-[112px] leading-none font-bold tracking-[-0.04em] tabular-nums"
+                className="absolute right-0 bottom-0 font-display text-(length:--cover-number) leading-none font-bold tracking-[-0.04em] tabular-nums"
               >
                 {episode.number}
               </span>
