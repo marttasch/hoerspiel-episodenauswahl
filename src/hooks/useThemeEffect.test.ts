@@ -7,10 +7,12 @@ describe('onAccentFor', () => {
     expect(onAccentFor('#FED915')).toBe('#16171C'); // TKKG yellow
     expect(onAccentFor('#D7191F')).toBe('#FFFFFF'); // DDF red
     expect(onAccentFor('#0A2D73')).toBe('#FFFFFF'); // TKKG navy
+    expect(onAccentFor('#9D6FD6')).toBe('#16171C'); // Die drei !!! light purple (dark mode)
+    expect(onAccentFor('#582885')).toBe('#FFFFFF'); // Die drei !!! purple (light mode)
   });
 
   it('keeps white text for the existing series accents', () => {
-    for (const id of ['ddf', 'ddf-kids', 'hedda-hex', 'drei-ausrufezeichen']) {
+    for (const id of ['ddf', 'ddf-kids', 'hedda-hex']) {
       const series = seriesList.find((s) => s.id === id)!;
       expect(onAccentFor(series.accent.dark)).toBe('#FFFFFF');
       expect(onAccentFor(series.accent.light)).toBe('#FFFFFF');
