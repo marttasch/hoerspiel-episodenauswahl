@@ -42,7 +42,8 @@ describe('EpisodePage', () => {
     expect(screen.getByText(/Millionen werden sterben/)).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Cover: … und der giftige Gockel' })).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Anhören auf' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Offizielle Seite' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: /^Mehr Infos/ })).toHaveAttribute('target', '_blank');
+    expect(screen.queryByRole('link', { name: 'Offizielle Seite' })).not.toBeInTheDocument();
   });
 
   it('links to the previous and next episode, skipping gaps', async () => {
