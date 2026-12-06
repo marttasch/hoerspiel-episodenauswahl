@@ -96,6 +96,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `feat/hero-size` – `--cover: clamp(132px, 100dvh - 530px, 228px)`: cover grows back up to 228px as long as the description keeps ~150 CSS px (measured 412×640…915)
 - [x] `feat/favorites-bigger` – Favoriten cards: 128px cover, 19px Space Grotesk title, 3-line description, heart in the top-right corner
 - [x] `feat/app-icon-name` – new app icon "Suchlauf" (red retro radio, wide tuning scale + red needle, speaker + knob; picked from 5 concepts + 3 variants, user); app renamed "Hörspiel Suchlauf" (short name "Suchlauf"); localStorage key unchanged
+- [x] `fix/favorites-sticky-header` – Favoriten header pinned like Suchen (shared `StickyPageHeader`: sentinel + sticky header covering <main>'s top padding, hairline when stuck) (user)
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
