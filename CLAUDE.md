@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-React 19 + TypeScript + Vite PWA for randomly picking audio drama (Hörspiel) episodes, browsing them and keeping favourites. UI text is German only. Ships two series: "Die drei ???" (`ddf`) and "Die drei ??? Kids" (`ddf-kids`).
+"Hörspiel Suchlauf" (home-screen label "Suchlauf"; formerly Hörspiel-Episodenauswahl, the localStorage key keeps the old name): React 19 + TypeScript + Vite PWA for randomly picking audio drama (Hörspiel) episodes, browsing them and keeping favourites. UI text is German only. Ships two series: "Die drei ???" (`ddf`) and "Die drei ??? Kids" (`ddf-kids`).
 
 Stack: Tailwind CSS v4, shadcn/ui conventions (Radix via the `radix-ui` package), Motion (`motion/react`, for phase 4 animations), Zustand (persist), React Router (library mode, `createBrowserRouter`), vite-plugin-pwa, fonts self-hosted via `@fontsource` (Space Grotesk, Inter).
 
