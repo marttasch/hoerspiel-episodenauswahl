@@ -10,7 +10,7 @@ describe('onAccentFor', () => {
   });
 
   it('keeps white text for the existing series accents', () => {
-    for (const id of ['ddf', 'ddf-kids', 'hedda-hex']) {
+    for (const id of ['ddf', 'ddf-kids', 'hedda-hex', 'drei-ausrufezeichen']) {
       const series = seriesList.find((s) => s.id === id)!;
       expect(onAccentFor(series.accent.dark)).toBe('#FFFFFF');
       expect(onAccentFor(series.accent.light)).toBe('#FFFFFF');

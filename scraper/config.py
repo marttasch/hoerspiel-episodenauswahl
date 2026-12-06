@@ -49,6 +49,8 @@ SERIES = {
         "list_url": "https://www.play-europa.de/produktwelt/hoerspiele/produktliste/die-drei-6",
         "page_url": "https://www.play-europa.de/produktwelt/hoerspiele/die-drei-ausrufezeichen",
         "title_prefixes": ["Die drei !!!"],
+        # Adventskalender are numbered by year on the website ("Folge 2013").
+        "special_title_patterns": [r"adventskalender"],
         "catalog": {"deezer": [6047276], "apple": [329049924]},
     },
     "fuenf-freunde": {
@@ -96,6 +98,7 @@ EXCLUDE_TITLE_PATTERNS = [
     r"\bliest\b",  # readings, e.g. "Uve Teschner liest ..."
     r"planetarium",
     r"hörspiel zum kino-?film",
+    r"\(ep\)$",  # music EPs, e.g. Die drei !!! "California (EP)"
 ]
 EXCLUDE_DESCRIPTION_PATTERNS = [r"hörspiel zum (\w+ )*(drei \?\?\? )?kino-?film"]
 
@@ -104,6 +107,10 @@ EXCLUDE_DESCRIPTION_PATTERNS = [r"hörspiel zum (\w+ )*(drei \?\?\? )?kino-?film
 OVERRIDES = {
     "ddf": {
         # Listed as "Folge 500" on the website.
+        "500": {"type": "special"},
+    },
+    "drei-ausrufezeichen": {
+        # "Das Original Hörspiel zum Kinofilm", listed as Folge 500.
         "500": {"type": "special"},
     },
     "tkkg": {

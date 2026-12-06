@@ -106,7 +106,8 @@ Sources: own series site where usable (tkkg.de), else play-europa.de product lis
 - [x] `feat/series-group-headings` – Serien group headings more present (15px label, accent tick, hairline)
 - [x] `feat/play-europa-smartlinks` – play-europa detail pages work again: "Jetzt anhören" smart link resolved (Spotify, Amazon, YouTube Music …), detail page = "Mehr Infos"; smart link resolving shared in `common.py` (also TKKG), tracking/affiliate params stripped. Hedda Hex rebuilt (Spotify 28/31: Folge 5 links only the artist, 21 and 27 have no smart link)
 - [x] `feat/series-tkkg` – TKKG (Klassiker; official logo from tkkg.de in `scraper/logos/`; accent yellow `#FED915` dark / navy `#0A2D73` light, `--on-accent` automatic; symbol TKKG). Data: tkkg.de (100+) + play-europa Retro-Archiv (1–99) via new `extra_sources`; Adventskalender, Neuaufnahme, Live-Album = specials (`special_title_patterns`); 500 Kinofilm excluded. Gaps: 19, 20, 37
-- [ ] One branch per remaining series: Die drei !!!, Fünf Freunde, Wickie (data, covers, logos, config: accent, symbol, group)
+- [x] `feat/series-drei-ausrufezeichen` – Die drei !!! (Klassiker, 100 regular + 12 specials; logo cut from play-europa's header, `logos.py` threshold per source; accent purple `#9D6FD6` dark / `#582885` light; symbol !!!). Year-numbered Adventskalender = specials, Kinofilm (500) and "California (EP)" excluded; catalog finds dates of specials by title; 82, 84, 85, 87, 89 from the catalog (not on play-europa, no description)
+- [ ] One branch per remaining series: Fünf Freunde, Wickie (data, covers, logos, config: accent, symbol, group)
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)

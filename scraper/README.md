@@ -27,7 +27,11 @@ ids) from the public Deezer and iTunes APIs: missing dates and links of
 website entries, and numbers the website doesn't list as entries of their own
 (`episode_source: "catalog"`, no description). Website values always win; the
 earliest catalog date is used (later ones are re-releases). Albums matching
-`CATALOG_EXCLUDE_PATTERNS` (film tie-ins, boxes, …) are ignored.
+`CATALOG_EXCLUDE_PATTERNS` (film tie-ins, boxes, …) are ignored for number
+matching. Entries still without a date (specials, Adventskalender) get the
+earliest date of a catalog album whose title contains theirs. Catalog-only
+numbers more than 3 above the website's highest, and ones not released yet
+(pre-orders), are not added.
 
 Resolved smart links are cleaned of tracking and affiliate parameters
 (`clean_link` in `sources/common.py`, only `list=` is kept).

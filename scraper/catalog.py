@@ -90,14 +90,20 @@ def apple_albums(session, artist_id):
     ]
 
 
+def normalize(title):
+    """Lower-case letters and digits only, for title matching."""
+    return re.sub(r"[^a-z0-9äöüß]+", " ", title.lower()).strip()
+
+
 def build_catalog(session, cfg):
-    """number → {title, date, links, cover} from all configured artists."""
-    catalog = {}
+    """(number → {title, date, links, cover}, all albums) from all configured artists."""
+    catalog, albums = {}, []
     sources = [(deezer_albums, i) for i in cfg["catalog"].get("deezer", [])] + [
         (apple_albums, i) for i in cfg["catalog"].get("apple", [])
     ]
     for fetch_albums, artist_id in sources:
         for album in fetch_albums(session, artist_id):
+            albums.append(album)
             parsed = parse_album(album["title"], cfg["title_prefixes"])
             if not parsed:
                 continue
@@ -109,7 +115,17 @@ def build_catalog(session, cfg):
             # Prefer Apple's cover (600 px, same artwork as the CD); Deezer's as fallback.
             if album["cover"] and (entry["cover"] is None or album["service"] == "apple"):
                 entry["cover"] = album["cover"]
-    return catalog
+    return catalog, albums
+
+
+def date_by_title(title, albums):
+    """Earliest release date of the albums whose title contains this one
+    (specials and Adventskalender have no number to match by)."""
+    wanted = normalize(re.sub(r"\(.*?\)", "", title))
+    if len(wanted) < 8:
+        return None
+    dates = [a["date"] for a in albums if a["date"] and re.search(rf"\b{re.escape(wanted)}\b", normalize(a["title"]))]
+    return min(dates, default=None)
 
 
 def german_date(iso):
@@ -126,7 +142,7 @@ def enrich(series_id, raw_dir):
         raw = json.load(f)
     site = [e for e in raw if e.get("episode_source") != "catalog"]
 
-    catalog = build_catalog(requests.Session(), cfg)
+    catalog, albums = build_catalog(requests.Session(), cfg)
     print(f"[{series_id}] catalog: {len(catalog)} numbered albums")
 
     site_numbers, dated, linked = set(), 0, 0
@@ -143,6 +159,16 @@ def enrich(series_id, raw_dir):
         if merged != e.get("episode_links", {}):
             e["episode_links"] = dict(sorted(merged.items()))
             linked += 1
+
+    by_title = 0
+    for e in site:
+        if not e.get("episode_date"):
+            found = date_by_title(e["episode_title"], albums)
+            if found:
+                e["episode_date"] = german_date(found)
+                by_title += 1
+    if by_title:
+        print(f"[{series_id}] {by_title} dates found by title")
 
     listed = {int(e["episode_number"]) for e in site if (e.get("episode_number") or "").isdigit()}
     added = []

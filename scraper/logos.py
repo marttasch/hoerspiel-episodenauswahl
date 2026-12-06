@@ -20,13 +20,16 @@ SOURCES = {
     "ddf-kids": "public/assets/ddf-kids/logo.png",
     # Official logo from tkkg.de (/tkkg_relaunch/img/tkkg-logo.png).
     "tkkg": "scraper/logos/tkkg.png",
+    # Cut from play-europa.de's series header (pe-header-drei-ausrufezeichen.png).
+    # Its dark purple "!" would count as a half-transparent edge with FULL.
+    "drei-ausrufezeichen": ("scraper/logos/drei-ausrufezeichen.png", 80),
 }
 DARK_INK = (22, 23, 28)  # light-mode text colour of the app
 MAX_WIDTH = 800
 FULL = 200  # brightness from which a pixel counts as fully covered
 
 
-def variants(src):
+def variants(src, full=FULL):
     im = Image.open(src).convert("RGBA")
     if im.width > MAX_WIDTH:
         im = im.resize((MAX_WIDTH, round(im.height * MAX_WIDTH / im.width)), Image.LANCZOS)
@@ -42,10 +45,10 @@ def variants(src):
             m = max(r, g, b)
             if m == 0 or a == 0:
                 continue
-            if m >= FULL:
+            if m >= full:
                 coverage, rgb = 1.0, (r, g, b)
             else:
-                coverage = m / FULL
+                coverage = m / full
                 rgb = tuple(min(255, round(c / coverage)) for c in (r, g, b))
             alpha = round(coverage * a)
             dark_px[x, y] = (*rgb, alpha)
@@ -55,14 +58,15 @@ def variants(src):
 
 
 def main():
-    for series_id, rel in SOURCES.items():
+    for series_id, source in SOURCES.items():
+        rel, full = source if isinstance(source, tuple) else (source, FULL)
         src = os.path.join(ROOT, rel)
         if not os.path.exists(src):
             # The ddf/ddf-kids sources were in the legacy public/assets/ (removed);
             # their generated variants are committed.
             print(f"[{series_id}] source {rel} missing, skipped")
             continue
-        on_dark, on_light = variants(src)
+        on_dark, on_light = variants(src, full)
         out = os.path.join(ROOT, "public", "series", series_id)
         os.makedirs(out, exist_ok=True)
         on_dark.save(os.path.join(out, "logo-on-dark.png"), optimize=True)
