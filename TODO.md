@@ -84,7 +84,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 
 ## Phase 4b – UI round 2 (user feedback 2026-12-06, plan: stacked branches, merged together)
 - [x] `feat/compact-episode` – Zufall + Folge share `EpisodeHero` (cover, number, meta, title); `--cover` 132–188px, title 26px max 2 lines; Zufall tuner + scan button in one compact row (button: radio icon + 2-line "SUCHLAUF STARTEN"). Description at 412×780: 113 → 252px
-- [ ] `feat/streaming-icons` – streaming links as icon + label chips, one horizontally scrollable row
+- [x] `feat/streaming-icons` – streaming links as icon + label chips (h-9), one horizontally scrollable row, right edge fades while more are hidden; brand glyphs from Simple Icons (CC0, `src/components/icons/platforms.tsx`), Amazon Music (not in Simple Icons) = music note, Hörspielplayer = headphones
 - [ ] `feat/random-back` – ‹ button in the tuner row steps back through the stored picks
 - [ ] `feat/more-info-in-description` – "Mehr Infos" centred below the description on Zufall + Folge; Folge bottom row prev/next only
 - [ ] `feat/favorites-rows` – bigger covers + 2-line description in Favoriten rows
