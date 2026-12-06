@@ -1,4 +1,5 @@
 import type { SeriesConfig, SeriesGroup } from '@/types';
+import { asterix } from './asterix';
 import { ddf } from './ddf';
 import { ddfKids } from './ddfKids';
 import { fuenfFreunde } from './fuenfFreunde';
@@ -14,6 +15,7 @@ export const seriesList: readonly SeriesConfig[] = [
   tkkg,
   dreiAusrufezeichen,
   fuenfFreunde,
+  asterix,
   ddfKids,
   heddaHex,
   minionsGru,

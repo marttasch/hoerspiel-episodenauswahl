@@ -21,6 +21,7 @@ SPOT_CHECKS = {
     "ddf": {1: "Super-Papagei", 6: "sprechende Totenkopf", 47: "giftige Gockel", 235: "und das Fantasmofon"},
     "ddf-kids": {1: "Panik im Paradies", 2: "Radio Rocky Beach"},
     "wickie": {1: "Falle", 7: "Olympiade", 15: "goldene Schwert"},
+    "asterix": {1: "Gallier", 5: "goldene Sichel", 39: "Greif", 41: "Lusitanien"},
 }
 
 

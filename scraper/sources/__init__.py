@@ -9,10 +9,11 @@ Each module provides:
                                         (detail page, link resolution); may raise
 """
 
-from . import ddf_site, play_europa, tkkg_site
+from . import ddf_site, kassettenkiste, play_europa, tkkg_site
 
 SOURCES = {
     "ddf-site": ddf_site,
     "tkkg-site": tkkg_site,
     "play-europa": play_europa,
+    "kassettenkiste": kassettenkiste,
 }
