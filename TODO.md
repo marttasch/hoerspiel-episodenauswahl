@@ -109,6 +109,7 @@ Sources: own series site where usable (tkkg.de), else play-europa.de product lis
 - [x] `feat/series-drei-ausrufezeichen` – Die drei !!! (Klassiker, 100 regular + 12 specials; logo cut from play-europa's header, `logos.py` threshold per source; accent purple `#9D6FD6` dark / `#582885` light; symbol !!!). Year-numbered Adventskalender = specials, Kinofilm (500) and "California (EP)" excluded; catalog finds dates of specials by title; 82, 84, 85, 87, 89 from the catalog (not on play-europa, no description)
 - [x] `feat/series-fuenf-freunde` – Fünf Freunde (Klassiker, 173 regular + 1 special + 1 box; wordmark with "Fünf" in accent via `wordmarkHighlight`; accent lime `#9CCB2C` dark / green `#3D7A16` light; symbol 5, a single glyph is filled). Catalog searches Apple by title for numbers the capped artist lookup misses (Folge 8); "Hörspiel zum Film" excluded; smart link hrefs trimmed; build strips a leading "Inhalt" from descriptions. Gaps: Folge 10 without date; 49, 51, 81, 136, 151, 153 without description
 - [ ] One branch per remaining series: Wickie (data, covers, logos, config: accent, symbol, group)
+- Known data gaps of all series: `scraper/README.md` → "Known gaps"
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
