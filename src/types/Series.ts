@@ -15,8 +15,16 @@ export interface SeriesConfig {
   symbol: string;
   /** Accent colour per resolved theme. White text is used on accent fills. */
   accent: { dark: string; light: string };
-  /** Logo with light lettering (for dark backgrounds) and dark lettering (for light ones). */
-  logo: { onDark: string; onLight: string };
+  /**
+   * Logo with light lettering (for dark backgrounds) and dark lettering (for
+   * light ones). Without one, headers show a wordmark (`SeriesLogo`).
+   */
+  logo?: { onDark: string; onLight: string };
+  /**
+   * Colours of the background symbol: `logo` = white/red/blue like the
+   * "???" of the DDF logos; default = outlines with the accent colour filled.
+   */
+  symbolColors?: 'logo';
   /** URL of `episodes.json`. */
   dataUrl: string;
   /** Base URL that `Episode.cover` is relative to (ends with `/`). */

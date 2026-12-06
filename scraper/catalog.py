@@ -31,6 +31,11 @@ from config import CATALOG_EXCLUDE_PATTERNS, SERIES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HEADERS = {"User-Agent": "hoerspiel-episodenauswahl-scraper"}
+# Catalog-only numbers further above the website's highest are not added: the
+# services file other series' albums under an artist now and then
+# (Hedda Hex "Folge 44: Der rostrote Ritter"). A few ahead are fine: new
+# episodes may appear in the catalog before the website lists them.
+MAX_AHEAD = 3
 NUMBERED = re.compile(r"^(?:Folge\s*)?(\d{1,3})\s*[/:\-–.]\s*(.+)$")
 # Apple's lookup returns at most 200 albums per artist.
 APPLE_LIMIT = 200
@@ -141,7 +146,9 @@ def enrich(series_id, raw_dir):
 
     listed = {int(e["episode_number"]) for e in site if (e.get("episode_number") or "").isdigit()}
     added = []
-    for number in sorted(set(catalog) - listed):
+    limit = max(listed, default=0) + MAX_AHEAD
+    too_far = sorted(n for n in set(catalog) - listed if n > limit)
+    for number in sorted(n for n in set(catalog) - listed if n <= limit):
         found = catalog[number]
         added.append({
             "episode_source": "catalog",
@@ -167,6 +174,8 @@ def enrich(series_id, raw_dir):
     undated = sum(1 for e in result if not e.get("episode_date"))
     not_in_catalog = sorted(listed - set(catalog))
     print(f"[{series_id}] website entries: {dated} dates and {linked} link sets filled; {len(added)} episodes added from the catalog; {undated} without date")
+    if too_far:
+        print(f"[{series_id}] catalog numbers far above the website's (not added): {too_far}")
     if not_in_catalog:
         print(f"[{series_id}] website numbers not in the catalog: {not_in_catalog}")
 

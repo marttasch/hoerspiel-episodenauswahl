@@ -34,8 +34,20 @@ def parse_teaser(teaser, cfg):
         "episode_links": {},
         # Detail pages are broken; "Mehr Infos" opens the series page instead.
         "episode_Pagelink": cfg.get("page_url", ""),
-        "episode_description": text(body.find("p")),
+        "episode_description": " ".join(filter(None, (paragraph_text(p) for p in body.find_all("p")))),
     }
+
+
+def paragraph_text(p):
+    """Double episodes start each story's paragraph with its title underlined
+    ("<u>Das Recycling-Theater</u><br>Als die …"): keep it as "Titel: …"."""
+    heading = p.find("u")
+    if heading and text(heading) and text(p).startswith(text(heading)):
+        title = text(heading)
+        heading.extract()
+        rest = text(p)
+        return f"{title}: {rest}" if rest else title
+    return text(p)
 
 
 def parse_list(soup, cfg):

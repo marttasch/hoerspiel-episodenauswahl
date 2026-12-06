@@ -8,6 +8,7 @@ export const ddf: SeriesConfig = {
   name: 'Die drei ???',
   shortName: 'Die drei ???',
   group: 'klassiker',
+  symbolColors: 'logo',
   symbol: '???',
   accent: { dark: '#D7191F', light: '#D7191F' },
   logo: { onDark: `${base}logo-on-dark.png`, onLight: `${base}logo-on-light.png` },
