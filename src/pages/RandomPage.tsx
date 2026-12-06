@@ -162,72 +162,76 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         disabled={scanning}
         className="absolute -top-12 right-0"
       />
-      <div className="relative h-[calc(var(--cover)+62px)] shrink-0">
-        {shown ? (
-          <img
-            key={shown.id}
-            src={coverUrl(series, shown)}
-            alt={`Cover: ${title}`}
-            width={228}
-            height={228}
-            decoding="async"
-            className="absolute top-4 left-1 size-(--cover) -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
-          />
-        ) : (
-          <div
+      {/* Episode: takes what the bottom panel leaves; on short screens it is
+          clipped (the description shrinks first), never the panel. */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        <div className="relative h-[calc(var(--cover)+62px)] shrink-0">
+          {shown ? (
+            <img
+              key={shown.id}
+              src={coverUrl(series, shown)}
+              alt={`Cover: ${title}`}
+              width={228}
+              height={228}
+              decoding="async"
+              className="absolute top-4 left-1 size-(--cover) -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="absolute top-4 left-1 size-(--cover) -rotate-3 rounded-md bg-surface shadow-(--cover-shadow)"
+            />
+          )}
+          <span
             aria-hidden="true"
-            className="absolute top-4 left-1 size-(--cover) -rotate-3 rounded-md bg-surface shadow-(--cover-shadow)"
+            className="label absolute right-1 bottom-(--cover-number) text-[11px] tracking-[0.2em] text-soft"
+          >
+            Folge
+          </span>
+          <span
+            aria-hidden="true"
+            data-testid="random-number"
+            className="absolute right-0 bottom-0 font-display text-(length:--cover-number) leading-none font-bold tracking-[-0.04em] tabular-nums"
+          >
+            {scanning ? <span ref={flickerRef} /> : shown?.number}
+          </span>
+        </div>
+
+        <div className="flex shrink-0 flex-col gap-1.5 px-1 pt-4">
+          <div className="label text-xs text-muted">{shown ? formatDate(shown.date) : ' '}</div>
+          <h1
+            className={
+              shown
+                ? 'm-0 text-[32px] leading-[1.1] text-balance'
+                : 'm-0 text-[32px] leading-[1.1] text-balance text-muted'
+            }
+          >
+            {shown ? (
+              <>
+                <span className="sr-only">Folge {shown.number}: </span>
+                {title}
+              </>
+            ) : (
+              title
+            )}
+          </h1>
+        </div>
+
+        {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4 shrink-0" />}
+
+        {shown && (
+          <Description
+            key={shown.id}
+            text={shown.description}
+            moreLink={shown.pageLink || undefined}
+            className="mt-4"
           />
         )}
-        <span
-          aria-hidden="true"
-          className="label absolute right-1 bottom-(--cover-number) text-[11px] tracking-[0.2em] text-soft"
-        >
-          Folge
-        </span>
-        <span
-          aria-hidden="true"
-          data-testid="random-number"
-          className="absolute right-0 bottom-0 font-display text-(length:--cover-number) leading-none font-bold tracking-[-0.04em] tabular-nums"
-        >
-          {scanning ? <span ref={flickerRef} /> : shown?.number}
-        </span>
       </div>
-
-      <div className="flex shrink-0 flex-col gap-1.5 px-1 pt-4">
-        <div className="label text-xs text-muted">{shown ? formatDate(shown.date) : ' '}</div>
-        <h1
-          className={
-            shown
-              ? 'm-0 text-[32px] leading-[1.1] text-balance'
-              : 'm-0 text-[32px] leading-[1.1] text-balance text-muted'
-          }
-        >
-          {shown ? (
-            <>
-              <span className="sr-only">Folge {shown.number}: </span>
-              {title}
-            </>
-          ) : (
-            title
-          )}
-        </h1>
-      </div>
-
-      {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4 shrink-0" />}
-
-      {shown && (
-        <Description
-          key={shown.id}
-          text={shown.description}
-          moreLink={shown.pageLink || undefined}
-          className="mt-4"
-        />
-      )}
 
       {/* Tuner + scan button pinned to the bottom of the screen, below the
-          episode (laid out like Folge); the description fills the space between. */}
-      <div className="mt-auto flex shrink-0 flex-col gap-4 px-1 pt-3 pb-4">
+          episode (laid out like Folge); always fully visible above the tab bar. */}
+      <div className="flex shrink-0 flex-col gap-4 px-1 pt-3 pb-4">
         <Dial max={max} position={position} needleRef={needleRef} />
         <button
           type="button"
