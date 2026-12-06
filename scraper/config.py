@@ -1,7 +1,12 @@
 """Per-series configuration for the scraper and the build step.
 
-To add a series: add an entry here (and, if its website differs, a matching
-scraper). The `id` must match the app's series id (src/config/series).
+To add a series: add an entry here (and, if its website differs, a source
+module in sources/). The `id` must match the app's series id (src/config/series).
+
+Keys: `source` (website layout, default "ddf-site"), `list_url`, `root_url`,
+`page_url` (play-europa: series page, used as "Mehr Infos"), `title_prefixes`,
+`catalog` (Deezer/Apple artist ids for catalog.py: fills missing dates, links
+and episodes).
 """
 
 SERIES = {
@@ -18,7 +23,52 @@ SERIES = {
         "list_url": "https://www.dreifragezeichen-kids.de/produktwelt/hoerspiele",
         "title_prefixes": ["Die drei ??? Kids", "Die drei ???"],
     },
+    "tkkg": {
+        "name": "TKKG",
+        "source": "tkkg-site",
+        "root_url": "https://www.tkkg.de",
+        "list_url": "https://www.tkkg.de/produkte/hoerspiele",
+        "title_prefixes": ["TKKG"],
+        # tkkg.de only lists Folge 100+; 1–99 are the "TKKG Retro-Archiv" artist.
+        "catalog": {"deezer": [373844, 54161672], "apple": [191548811, 1442197513]},
+    },
+    "drei-ausrufezeichen": {
+        "name": "Die drei !!!",
+        "source": "play-europa",
+        "list_url": "https://www.play-europa.de/produktwelt/hoerspiele/produktliste/die-drei-6",
+        "page_url": "https://www.play-europa.de/produktwelt/hoerspiele/die-drei-ausrufezeichen",
+        "title_prefixes": ["Die drei !!!"],
+        "catalog": {"deezer": [6047276], "apple": [329049924]},
+    },
+    "fuenf-freunde": {
+        "name": "Fünf Freunde",
+        "source": "play-europa",
+        "list_url": "https://www.play-europa.de/produktwelt/hoerspiele/produktliste/fuenf-freunde",
+        "page_url": "https://www.play-europa.de/produktwelt/hoerspiele/fuenf-freunde",
+        "title_prefixes": ["Fünf Freunde"],
+        "catalog": {"deezer": [316920], "apple": [216347875]},
+    },
+    "hedda-hex": {
+        "name": "Hedda Hex",
+        "source": "play-europa",
+        "list_url": "https://www.play-europa.de/produktwelt/hoerspiele/produktliste/hedda-hex",
+        "page_url": "https://www.play-europa.de/produktwelt/hoerspiele/hedda-hex",
+        "title_prefixes": ["Hedda Hex"],
+        "catalog": {"deezer": [109225042], "apple": [1534558064]},
+    },
+    "wickie": {
+        "name": "Wickie",
+        "source": "play-europa",
+        "list_url": "https://www.play-europa.de/produktwelt/hoerspiele/produktliste/wickie",
+        "page_url": "https://www.play-europa.de/produktwelt/hoerspiele/wickie-",
+        "title_prefixes": ["Wickie"],
+        "catalog": {"deezer": [78315], "apple": [26247225]},
+    },
 }
+
+# Catalog albums (Deezer/Apple) that are not episodes, although they carry a
+# number ("1 - Das Original-Hörspiel zum Kinofilm"). Case-insensitive.
+CATALOG_EXCLUDE_PATTERNS = [r"kinofilm", r"soundtrack", r"titelsong", r"adventskalender", r"\bbox\b", r"hörbuch"]
 
 # Entries the website lists as a "Folge" but which are not regular episodes.
 # Matched against the scraped title (case-insensitive regular expressions).

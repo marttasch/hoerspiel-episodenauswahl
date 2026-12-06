@@ -3,9 +3,27 @@
 Scrapes episode lists from the publishers' websites and builds the app's data.
 
 ```
-scraper/raw/<series>.json  →  build.py  →  public/series/<series>/episodes.json
-   (scrape.py writes)                     public/series/<series>/covers/<id>.webp
+scrape.py → scraper/raw/<series>.json → catalog.py (fills gaps) → build.py → public/series/<series>/episodes.json
+                                                                           public/series/<series>/covers/<id>.webp
 ```
+
+## Sources
+
+Each series has a `source` in `config.py`, one module per website layout in
+`sources/`:
+
+| Source | Sites | What it gets |
+|---|---|---|
+| `ddf-site` | dreifragezeichen.de, dreifragezeichen-kids.de | everything (list cards + detail page) |
+| `tkkg-site` | tkkg.de | list modals (title, number, description, links/smart link) + detail page (date); smart links (`*.lnk.to`) resolved into per-platform links. Lists only Folge 100+ |
+| `play-europa` | play-europa.de product lists | number, title, description, cover. Detail pages there are broken: no date, age or links |
+
+`catalog.py` then completes series with a `catalog` entry (Deezer/Apple artist
+ids) from the public Deezer and iTunes APIs: missing dates and links of
+website entries, and numbers the website doesn't list as entries of their own
+(`episode_source: "catalog"`, no description). Website values always win; the
+earliest catalog date is used (later ones are re-releases). Albums matching
+`CATALOG_EXCLUDE_PATTERNS` (film tie-ins, boxes, …) are ignored.
 
 ## Setup
 
@@ -18,6 +36,7 @@ pip install -r scraper/requirements.txt
 ```bash
 python scraper/scrape.py --series all     # fetch new episodes (incremental)
 python scraper/scrape.py --series ddf --full --out /tmp/raw   # full re-scrape elsewhere
+python scraper/catalog.py --series all    # fill dates/links/missing episodes from Deezer + Apple
 python scraper/build.py --series all      # raw → episodes.json + WebP covers
 python scraper/validate.py                # consistency checks (exit 1 on errors)
 python scraper/logos.py                   # light/dark logo variants (one-off)
@@ -59,9 +78,9 @@ the publisher's CDN (`--no-download` disables downloading).
 
 ## Adding a series
 
-1. Add it to `SERIES` in `config.py`.
-2. If its website is built differently, adapt `parse_card` in `scrape.py`.
-3. Run scrape, build and validate; add spot checks to `validate.py`.
+1. Add it to `SERIES` in `config.py` (`source`, URLs, `title_prefixes`, optionally `catalog`).
+2. If its website is built differently, add a module to `sources/` (interface in `sources/__init__.py`).
+3. Run scrape, catalog, build and validate; add spot checks to `validate.py`.
 
 ## Corrections
 

@@ -101,7 +101,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 ## Phase 4c – More series (plan agreed 2026-12-06)
 Sources: own series site where usable (tkkg.de), else play-europa.de product lists (number, title, description, cover; detail pages there are broken) enriched via Deezer + Apple APIs (date, links). TKKG short links (lnk.to) resolved into per-platform links.
 - [x] `feat/series-groups` – `SeriesConfig.group` (`klassiker` | `kids`), Serien shows a section per group (Klassiker: DDF, TKKG, Die drei !!!, Fünf Freunde; Kids: DDF Kids, Hedda Hex, Wickie); `Episode.date` may be `null` (sorted newest, no year shown, validate warns)
-- [ ] `feat/scraper-sources` – scraper split into sources (`ddf-site`, `tkkg-site`, `play-europa`) + Deezer/Apple enrichment
+- [x] `feat/scraper-sources` – scraper split into sources (`sources/ddf_site.py` unchanged DDF code, `tkkg_site.py`, `play_europa.py`), `catalog.py` fills dates/links/missing numbers from Deezer + Apple (artist ids in config; TKKG 1–99 = "TKKG Retro-Archiv" artist); configs for tkkg, drei-ausrufezeichen, fuenf-freunde, hedda-hex, wickie (classic). DDF incremental scrape output byte-identical
 - [ ] One branch per series: TKKG, Die drei !!!, Fünf Freunde, Hedda Hex, Wickie (data, covers, logos, config: accent, symbol, group)
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
