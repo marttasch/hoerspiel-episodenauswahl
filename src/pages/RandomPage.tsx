@@ -194,10 +194,6 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         </span>
       </div>
 
-      <div className="shrink-0 px-1 pt-4">
-        <Dial max={max} position={position} needleRef={needleRef} />
-      </div>
-
       <div className="flex shrink-0 flex-col gap-1.5 px-1 pt-4">
         <div className="label text-xs text-muted">{shown ? formatDate(shown.date) : ' '}</div>
         <h1
@@ -218,18 +214,6 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         </h1>
       </div>
 
-      <div className="shrink-0 px-1 pt-5">
-        <button
-          type="button"
-          onClick={startScan}
-          disabled={scanning}
-          className="label flex h-13 w-full items-center justify-between rounded-md bg-accent px-[18px] text-sm font-bold text-on-accent transition-opacity disabled:cursor-wait disabled:opacity-70"
-        >
-          Suchlauf starten
-          <RadioIcon width={28} height={28} />
-        </button>
-      </div>
-
       {shown && <StreamingLinks series={series} episode={shown} className="mx-1 mt-4 shrink-0" />}
 
       {shown && (
@@ -240,6 +224,21 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
           className="mt-4"
         />
       )}
+
+      {/* Tuner + scan button pinned to the bottom of the screen, below the
+          episode (laid out like Folge); the description fills the space between. */}
+      <div className="mt-auto flex shrink-0 flex-col gap-4 px-1 pt-3 pb-4">
+        <Dial max={max} position={position} needleRef={needleRef} />
+        <button
+          type="button"
+          onClick={startScan}
+          disabled={scanning}
+          className="label flex h-13 w-full items-center justify-between rounded-md bg-accent px-[18px] text-sm font-bold text-on-accent transition-opacity disabled:cursor-wait disabled:opacity-70"
+        >
+          Suchlauf starten
+          <RadioIcon width={28} height={28} />
+        </button>
+      </div>
 
       <p aria-live="polite" role="status" className="sr-only">
         {announcement}
