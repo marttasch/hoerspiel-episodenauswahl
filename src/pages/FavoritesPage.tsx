@@ -135,7 +135,7 @@ function FavoriteRow({
         transition: { opacity: t(0.35), height: t(0.25, 0.3), marginBottom: t(0.25, 0.3) },
       }}
     >
-      <div className="flex items-center gap-2 rounded-md bg-surface p-2.5">
+      <div className="flex items-center gap-1 rounded-md bg-surface p-2.5 pr-1">
         <Link
           to={episodePath(series.id, episode)}
           state={fromFavorites}
@@ -144,19 +144,24 @@ function FavoriteRow({
           <img
             src={`${series.assetBase}${episode.cover}`}
             alt=""
-            width={64}
-            height={64}
+            width={96}
+            height={96}
             loading="lazy"
             decoding="async"
-            className="size-16 shrink-0 rounded-md bg-bg object-cover"
+            className="size-24 shrink-0 self-start rounded-md bg-bg object-cover"
           />
-          <span className="flex min-w-0 flex-col gap-1">
+          <span className="flex min-w-0 flex-col gap-1 py-0.5">
             <span className="label text-[11px] tracking-[0.14em] text-muted">
               {label} · {episode.date.slice(0, 4)}
             </span>
             <span className="line-clamp-2 text-[15px] leading-[1.3] font-semibold group-hover:text-accent">
               {displayTitle(episode.title)}
             </span>
+            {episode.description.trim() !== '' && (
+              <span aria-hidden="true" className="line-clamp-2 text-[13px] leading-[1.4] text-muted">
+                {episode.description}
+              </span>
+            )}
           </span>
         </Link>
         <button
