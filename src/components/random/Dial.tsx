@@ -40,7 +40,9 @@ export function Dial({
         <div
           ref={needleRef}
           data-testid="dial-needle"
-          className="absolute inset-0 will-change-transform"
+          // Shifted right by up to the dial's width: must never catch taps meant
+          // for the scan button next to the dial.
+          className="pointer-events-none absolute inset-0 will-change-transform"
           style={{ transform: `translateX(${position * 100}%)` }}
         >
           <span className="absolute bottom-0 left-0 -ml-px h-[22px] w-0.5 bg-accent shadow-[0_0_10px_1px_color-mix(in_srgb,var(--accent)_60%,transparent)]" />
