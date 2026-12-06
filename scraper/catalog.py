@@ -1,0 +1,185 @@
+"""Complete scraped raw data with the Deezer and Apple Music catalogs.
+
+For series with a `catalog` entry in config.py (artist ids per service):
+  - episodes from the website get a missing release date and Deezer/Apple
+    links (website values always win),
+  - numbers the website doesn't list are added as entries of their own
+    (`episode_source: "catalog"`: title, date, cover, links, no description).
+
+Both are public APIs without keys. Albums are matched by number
+("Folge 12: …", "143/und die …"); ones matching CATALOG_EXCLUDE_PATTERNS
+(film tie-ins, boxes, …) are ignored. With several candidates for a date the
+earliest wins (re-releases come later). Catalog entries are rebuilt on every
+run, so it is safe to run again after scrape.py.
+
+Usage:
+    python scraper/catalog.py --series tkkg
+    python scraper/catalog.py --series all
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from datetime import date
+
+import requests
+
+from config import CATALOG_EXCLUDE_PATTERNS, SERIES
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HEADERS = {"User-Agent": "hoerspiel-episodenauswahl-scraper"}
+NUMBERED = re.compile(r"^(?:Folge\s*)?(\d{1,3})\s*[/:\-–.]\s*(.+)$")
+# Apple's lookup returns at most 200 albums per artist.
+APPLE_LIMIT = 200
+
+
+def strip_prefixes(title, prefixes):
+    for prefix in prefixes:
+        if title.startswith(prefix):
+            title = re.sub(r"^[\s\-–:,]+", "", title[len(prefix):])
+    return title
+
+
+def parse_album(title, prefixes):
+    """(number, episode title) of a catalog album, or None."""
+    title = strip_prefixes(" ".join(title.split()), prefixes)
+    if any(re.search(p, title, re.I) for p in CATALOG_EXCLUDE_PATTERNS):
+        return None
+    match = NUMBERED.match(title)
+    if not match:
+        return None
+    return int(match.group(1)), match.group(2).strip()
+
+
+def deezer_albums(session, artist_id):
+    url, albums = f"https://api.deezer.com/artist/{artist_id}/albums?limit=100", []
+    while url:
+        data = session.get(url, headers=HEADERS, timeout=30).json()
+        albums += data.get("data", [])
+        url = data.get("next")
+        time.sleep(0.2)
+    return [
+        {"title": a["title"], "date": a.get("release_date"), "link": a["link"], "cover": a.get("cover_xl"), "service": "deezer"}
+        for a in albums
+    ]
+
+
+def apple_albums(session, artist_id):
+    params = {"id": artist_id, "entity": "album", "country": "de", "limit": APPLE_LIMIT}
+    results = session.get("https://itunes.apple.com/lookup", params=params, headers=HEADERS, timeout=30).json()["results"]
+    albums = [r for r in results if r.get("wrapperType") == "collection"]
+    if len(albums) >= APPLE_LIMIT:
+        print(f"  apple artist {artist_id}: {len(albums)} albums, list may be cut off", file=sys.stderr)
+    return [
+        {
+            "title": r["collectionName"],
+            "date": (r.get("releaseDate") or "")[:10] or None,
+            "link": r["collectionViewUrl"].split("?")[0],
+            "cover": (r.get("artworkUrl100") or "").replace("100x100bb", "600x600bb") or None,
+            "service": "apple",
+        }
+        for r in albums
+    ]
+
+
+def build_catalog(session, cfg):
+    """number → {title, date, links, cover} from all configured artists."""
+    catalog = {}
+    sources = [(deezer_albums, i) for i in cfg["catalog"].get("deezer", [])] + [
+        (apple_albums, i) for i in cfg["catalog"].get("apple", [])
+    ]
+    for fetch_albums, artist_id in sources:
+        for album in fetch_albums(session, artist_id):
+            parsed = parse_album(album["title"], cfg["title_prefixes"])
+            if not parsed:
+                continue
+            number, title = parsed
+            entry = catalog.setdefault(number, {"title": title, "date": None, "links": {}, "cover": None})
+            entry["links"].setdefault(album["service"], album["link"])
+            if album["date"] and (entry["date"] is None or album["date"] < entry["date"]):
+                entry["date"] = album["date"]
+            # Prefer Apple's cover (600 px, same artwork as the CD); Deezer's as fallback.
+            if album["cover"] and (entry["cover"] is None or album["service"] == "apple"):
+                entry["cover"] = album["cover"]
+    return catalog
+
+
+def german_date(iso):
+    return date.fromisoformat(iso).strftime("%d.%m.%Y") if iso else ""
+
+
+def enrich(series_id, raw_dir):
+    cfg = SERIES[series_id]
+    if "catalog" not in cfg:
+        print(f"[{series_id}] no catalog configured, skipped")
+        return
+    path = os.path.join(raw_dir, f"{series_id}.json")
+    with open(path, encoding="utf-8") as f:
+        raw = json.load(f)
+    site = [e for e in raw if e.get("episode_source") != "catalog"]
+
+    catalog = build_catalog(requests.Session(), cfg)
+    print(f"[{series_id}] catalog: {len(catalog)} numbered albums")
+
+    site_numbers, dated, linked = set(), 0, 0
+    for e in site:
+        number = int(e["episode_number"]) if (e.get("episode_number") or "").isdigit() else None
+        if number is None or number not in catalog:
+            continue
+        site_numbers.add(number)
+        found = catalog[number]
+        if not e.get("episode_date") and found["date"]:
+            e["episode_date"] = german_date(found["date"])
+            dated += 1
+        merged = {**found["links"], **e.get("episode_links", {})}
+        if merged != e.get("episode_links", {}):
+            e["episode_links"] = dict(sorted(merged.items()))
+            linked += 1
+
+    listed = {int(e["episode_number"]) for e in site if (e.get("episode_number") or "").isdigit()}
+    added = []
+    for number in sorted(set(catalog) - listed):
+        found = catalog[number]
+        added.append({
+            "episode_source": "catalog",
+            "episode_key": f"catalog|{number}",
+            "episode_label": f"Folge {number}",
+            "episode_number": str(number),
+            "episode_title": found["title"],
+            "episode_age": "",
+            "episode_date": german_date(found["date"]),
+            "episode_image": found["cover"] or "",
+            # Catalog cover URLs all end in the same file name.
+            "episode_image_name": f"catalog-{number}.jpg",
+            "episode_links": dict(sorted(found["links"].items())),
+            "episode_Pagelink": cfg.get("page_url", ""),
+            "episode_description": "",
+        })
+
+    result = site + added
+    result.sort(key=lambda e: (int(e["episode_number"]) if (e.get("episode_number") or "").isdigit() else 10**6, (e.get("episode_date") or "")[-4:]))
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=4, ensure_ascii=False)
+        f.write("\n")
+    undated = sum(1 for e in result if not e.get("episode_date"))
+    not_in_catalog = sorted(listed - set(catalog))
+    print(f"[{series_id}] website entries: {dated} dates and {linked} link sets filled; {len(added)} episodes added from the catalog; {undated} without date")
+    if not_in_catalog:
+        print(f"[{series_id}] website numbers not in the catalog: {not_in_catalog}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--series", default="all")
+    parser.add_argument("--raw", default=os.path.join(HERE, "raw"), help="folder with the raw JSON files")
+    args = parser.parse_args()
+    ids = list(SERIES) if args.series == "all" else [args.series]
+    for series_id in ids:
+        enrich(series_id, args.raw)
+
+
+if __name__ == "__main__":
+    main()

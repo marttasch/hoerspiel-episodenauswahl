@@ -26,6 +26,9 @@ SPOT_CHECKS = {
 def validate(series_id):
     errors, warnings = [], []
     base = os.path.join(ROOT, "public", "series", series_id)
+    if not os.path.isfile(os.path.join(base, "episodes.json")):
+        print(f"[{series_id}] no episodes.json yet, skipped")
+        return True
     with open(os.path.join(base, "episodes.json"), encoding="utf-8") as f:
         data = json.load(f)
     if data.get("series") != series_id:

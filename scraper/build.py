@@ -160,6 +160,9 @@ def ensure_cover(series_id, image_url, filename, dest, download):
 
 def build(series_id, download):
     cfg = SERIES[series_id]
+    if not os.path.isfile(os.path.join(HERE, "raw", f"{series_id}.json")):
+        print(f"[{series_id}] no raw data yet (run scrape.py first), skipped")
+        return True
     raw_list = load_raw(series_id)
 
     out_dir = os.path.join(ROOT, "public", "series", series_id)
@@ -190,7 +193,8 @@ def build(series_id, download):
         used_ids.add(ep_id)
 
         image_url = raw["episode_image"] if raw["episode_image"].startswith("http") else "https:" + raw["episode_image"]
-        filename = image_url.split("/")[-1]
+        # Catalog covers (Deezer/Apple) all end in the same file name; they bring their own.
+        filename = raw.get("episode_image_name") or image_url.split("/")[-1].split("?")[0]
         cover_rel = f"covers/{ep_id}.webp"
         cover_abs = os.path.join(out_dir, cover_rel)
         if not os.path.isfile(cover_abs):

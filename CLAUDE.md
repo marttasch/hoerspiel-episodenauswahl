@@ -75,4 +75,4 @@ Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds and depl
 
 ## Data pipeline
 
-Episode data and covers are produced by the Python scraper in `scraper/` (scrape → build → validate). See `scraper/README.md` for commands, the episode format, corrections and manual entries.
+Episode data and covers are produced by the Python scraper in `scraper/` (scrape → catalog → build → validate; one source module per website layout in `scraper/sources/`, `catalog.py` completes from Deezer + Apple). See `scraper/README.md` for commands, the episode format, corrections and manual entries.
