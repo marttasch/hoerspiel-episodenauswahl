@@ -92,6 +92,29 @@ describe('useAppStore', () => {
     expect(selectPickHistory('ddf')(useAppStore.getState())).toHaveLength(PICK_HISTORY_SIZE);
   });
 
+  it('steps back to the previous pick per series, no-op without one', () => {
+    const { setPicked, stepBackPick } = useAppStore.getState();
+    setPicked('ddf', 'ddf-001');
+    setPicked('ddf', 'ddf-002');
+    setPicked('ddf', 'ddf-003');
+    setPicked('ddf-kids', 'ddf-kids-005');
+
+    stepBackPick('ddf');
+    expect(useAppStore.getState().picked.ddf).toBe('ddf-002');
+    expect(selectPickHistory('ddf')(useAppStore.getState())).toEqual(['ddf-001', 'ddf-002']);
+    stepBackPick('ddf');
+    expect(useAppStore.getState().picked.ddf).toBe('ddf-001');
+
+    // Nothing older left: stays put.
+    stepBackPick('ddf');
+    expect(useAppStore.getState().picked.ddf).toBe('ddf-001');
+    expect(selectPickHistory('ddf')(useAppStore.getState())).toEqual(['ddf-001']);
+
+    // Other series untouched; a single pick has nothing to go back to.
+    stepBackPick('ddf-kids');
+    expect(useAppStore.getState().picked['ddf-kids']).toBe('ddf-kids-005');
+  });
+
   it('persists series, favourites, theme, picks and pick history with version 2', () => {
     const s = useAppStore.getState();
     s.setCurrentSeries('ddf');

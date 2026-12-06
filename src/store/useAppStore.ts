@@ -42,6 +42,11 @@ interface Actions {
   setTheme: (theme: Theme) => void;
   /** Set the current pick of a series; a defined id is also added to its history. */
   setPicked: (seriesId: string, episodeId: string | undefined) => void;
+  /**
+   * Go back to the previous pick of a series: drops the newest history entry
+   * and makes the one before it current. No-op with fewer than two entries.
+   */
+  stepBackPick: (seriesId: string) => void;
   setEpisodesEntry: (seriesId: string, entry: EpisodesEntry | undefined) => void;
 }
 
@@ -148,6 +153,17 @@ export const useAppStore = create<AppState>()(
                   [seriesId]: pushHistory(state.pickHistory[seriesId] ?? [], episodeId),
                 },
         })),
+
+      stepBackPick: (seriesId) =>
+        set((state) => {
+          const history = state.pickHistory[seriesId] ?? [];
+          if (history.length < 2) return {};
+          const rest = history.slice(0, -1);
+          return {
+            picked: { ...state.picked, [seriesId]: rest.at(-1) },
+            pickHistory: { ...state.pickHistory, [seriesId]: rest },
+          };
+        }),
 
       setEpisodesEntry: (seriesId, entry) =>
         set((state) => ({ episodes: { ...state.episodes, [seriesId]: entry } })),
