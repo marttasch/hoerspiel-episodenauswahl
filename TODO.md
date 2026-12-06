@@ -4,6 +4,19 @@ Status tracking across sessions. Each phase is done on its own branch off `main`
 
 Rollback point: tag `legacy-v1` (the app before the rebuild).
 
+## ▶ Next session (handover 2026-12-06)
+
+State: `main` = live site with 6 series (DDF, TKKG, Die drei !!!, Fünf Freunde, DDF Kids, Hedda Hex), pushed and deployed. Branch `chore/todo-more-series` (TODO updates only) is not merged yet: ask, then merge `--no-ff`.
+
+Open, in suggested order:
+1. **Minions & Gru** (Phase 4c): 7 film Hörspiele, manual entries + Deezer/Apple catalog, descriptions = short film summaries. Details below. Propose accent/symbol/logo with screenshots.
+2. **Wickie** (Phase 4c): classic series only; play-europa mixes classic and new (numbers 1–15 twice), catalog has 15.
+3. Optional checks: the filled "5" backdrop of Fünf Freunde (user may want an outline); rebuild DDF once to strip its one leading "Inhalt:" (`build.py --series ddf`).
+4. Data gaps of all series: `scraper/README.md` → "Known gaps".
+5. Ideas noted earlier: Phase 5 (PWA & polish), "Later".
+
+Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests in a row → use `--delay 1.0`; full scrapes go to a scratch folder (`--out`), then `catalog.py --raw`, copy into `scraper/raw/`, `build.py`, `validate.py`. Screenshots: headless Chromium (playwright-core) against the LAN dev server (`npx vite --host 0.0.0.0 --port 3001`).
+
 ## Phase 0 – Setup (`chore/project-setup`)
 - [x] Tag current main as `legacy-v1`
 - [x] Add TODO.md (this file)
