@@ -1,12 +1,16 @@
 """play-europa.de product lists (/produktwelt/hoerspiele/produktliste/<slug>?page=N):
-teasers with "Fünf Freunde - 173", title, description and cover. The detail
-pages there are broken (redirect loop), so there is no date, age or streaming
-link; catalog.py fills date and links from Deezer/Apple.
+teasers with "Fünf Freunde - 173", title, description, cover and a link to
+the detail page. The detail page has a "Jetzt anhören" smart link
+(EUROPA.lnk.to/…), resolved into per-platform links; it has no release date,
+catalog.py fills that from Deezer/Apple.
 """
 
 import re
+from urllib.parse import urljoin
 
-from .common import fetch, page_count, safe, text
+from .common import fetch, page_count, resolve_smartlink, safe, text
+
+SITE = "https://www.play-europa.de"
 
 
 def pages(session, cfg, delay):
@@ -23,6 +27,7 @@ def parse_teaser(teaser, cfg):
     number = re.search(r"-\s*(\d+)\s*$", label)
     img = teaser.select_one(".news-teaser-hero img")
     image = img.get("src", "") if img else ""
+    detail = body.select_one("a.btn-next[href]")
     return {
         "episode_key": f"{label}|{title}",
         "episode_label": f"Folge {number.group(1)}" if number else "Special",
@@ -32,8 +37,8 @@ def parse_teaser(teaser, cfg):
         "episode_date": "",
         "episode_image": image if image.startswith("http") or not image else "https:" + image,
         "episode_links": {},
-        # Detail pages are broken; "Mehr Infos" opens the series page instead.
-        "episode_Pagelink": cfg.get("page_url", ""),
+        # Series page as fallback when there is no detail page.
+        "episode_Pagelink": urljoin(SITE, detail["href"]) if detail else cfg.get("page_url", ""),
         "episode_description": " ".join(filter(None, (paragraph_text(p) for p in body.find_all("p")))),
     }
 
@@ -55,4 +60,10 @@ def parse_list(soup, cfg):
 
 
 def fill_detail(session, entry, cfg, delay):
-    """Nothing to add: everything the site has is in the list."""
+    """Streaming links from the detail page's smart link."""
+    if not entry["episode_Pagelink"] or entry["episode_Pagelink"] == cfg.get("page_url"):
+        return
+    page = fetch(session, entry["episode_Pagelink"], delay)
+    smartlink = next((a["href"] for a in page.find_all("a", href=True) if ".lnk.to/" in a["href"].lower()), "")
+    if smartlink:
+        entry["episode_links"] = dict(sorted({**resolve_smartlink(session, smartlink, delay), **entry["episode_links"]}.items()))
