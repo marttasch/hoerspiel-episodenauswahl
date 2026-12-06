@@ -1,9 +1,15 @@
-import type { SeriesConfig } from '@/types';
+import type { SeriesConfig, SeriesGroup } from '@/types';
 import { ddf } from './ddf';
 import { ddfKids } from './ddfKids';
 
 /** All series in display order. Add new series here. */
 export const seriesList: readonly SeriesConfig[] = [ddf, ddfKids];
+
+/** Sections of the Serien screen, in display order. */
+export const seriesGroups: readonly { id: SeriesGroup; label: string }[] = [
+  { id: 'klassiker', label: 'Klassiker' },
+  { id: 'kids', label: 'Kids' },
+];
 
 /** Series configs keyed by id. */
 export const seriesRegistry: Readonly<Record<string, SeriesConfig>> = Object.fromEntries(

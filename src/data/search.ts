@@ -41,7 +41,7 @@ export function queryTokens(query: string): string[] {
 function tokenMatches(episode: Episode, normalizedTitle: string, token: string): boolean {
   if (/^\d+$/.test(token)) {
     if (episode.number !== null && Number(token) === episode.number) return true;
-    if (token.length === 4 && episode.date.startsWith(token)) return true;
+    if (token.length === 4 && episode.date?.startsWith(token)) return true;
   }
   return normalizedTitle.includes(token);
 }
@@ -59,10 +59,13 @@ export function matchesType(episode: Episode, type: TypeFilter): boolean {
   return true;
 }
 
+/** Sort key of the date: unknown dates count as newest (usually not yet on any platform). */
+const dateKey = (episode: Episode) => episode.date ?? '9999';
+
 /** Oldest first: by date, then number, then title. */
 function compareOldestFirst(a: Episode, b: Episode): number {
   return (
-    a.date.localeCompare(b.date) ||
+    dateKey(a).localeCompare(dateKey(b)) ||
     (a.number ?? Infinity) - (b.number ?? Infinity) ||
     a.title.localeCompare(b.title, 'de')
   );

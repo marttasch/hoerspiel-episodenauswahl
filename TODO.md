@@ -98,6 +98,12 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `feat/app-icon-name` – new app icon "Suchlauf" (red retro radio, wide tuning scale + red needle, speaker + knob; picked from 5 concepts + 3 variants, user); app renamed "Hörspiel Suchlauf" (short name "Suchlauf"); localStorage key unchanged
 - [x] `fix/favorites-sticky-header` – Favoriten header pinned like Suchen (shared `StickyPageHeader`: sentinel + sticky header covering <main>'s top padding, hairline when stuck) (user)
 
+## Phase 4c – More series (plan agreed 2026-12-06)
+Sources: own series site where usable (tkkg.de), else play-europa.de product lists (number, title, description, cover; detail pages there are broken) enriched via Deezer + Apple APIs (date, links). TKKG short links (lnk.to) resolved into per-platform links.
+- [x] `feat/series-groups` – `SeriesConfig.group` (`klassiker` | `kids`), Serien shows a section per group (Klassiker: DDF, TKKG, Die drei !!!, Fünf Freunde; Kids: DDF Kids, Hedda Hex, Wickie); `Episode.date` may be `null` (sorted newest, no year shown, validate warns)
+- [ ] `feat/scraper-sources` – scraper split into sources (`ddf-site`, `tkkg-site`, `play-europa`) + Deezer/Apple enrichment
+- [ ] One branch per series: TKKG, Die drei !!!, Fünf Freunde, Hedda Hex, Wickie (data, covers, logos, config: accent, symbol, group)
+
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
 - [ ] Accessibility pass (focus, headings, no nested buttons)

@@ -8,7 +8,7 @@ import { SeriesLogo } from '@/components/SeriesLogo';
 import { StickyPageHeader } from '@/components/StickyPageHeader';
 import { episodePath } from '@/data/episodeRoutes';
 import { useRouteSeries } from '@/hooks';
-import { displayTitle, episodeLabel } from '@/lib/format';
+import { displayTitle, episodeLabel, labelWithYear } from '@/lib/format';
 import { fromFavorites } from '@/lib/navState';
 import { selectFavorites, useAppStore } from '@/store/useAppStore';
 import type { Episode, SeriesConfig } from '@/types';
@@ -160,7 +160,7 @@ function FavoriteRow({
           />
           <span className="flex min-w-0 flex-col gap-1.5 pt-1">
             <span className="label pr-10 text-[11px] tracking-[0.14em] text-muted">
-              {label} · {episode.date.slice(0, 4)}
+              {labelWithYear(episode)}
             </span>
             <span className="line-clamp-2 font-display text-[19px] leading-[1.2] font-bold group-hover:text-accent">
               {displayTitle(episode.title)}

@@ -265,7 +265,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
           cover={shown && { key: shown.id, src: coverUrl(series, shown), alt: `Cover: ${title}` }}
           number={scanning ? <span ref={flickerRef} /> : (shown?.number ?? '')}
           numberTestId="random-number"
-          meta={shown ? formatDate(shown.date) : '\u00a0'}
+          meta={(shown && formatDate(shown.date)) || '\u00a0'}
           pending={!shown}
           title={
             shown ? (

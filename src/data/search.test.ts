@@ -86,12 +86,18 @@ describe('searchEpisodes', () => {
     ]);
   });
 
+  it('sorts episodes without a date as newest and skips them in the year search', () => {
+    const undated = makeEpisode({ id: 'ddf-241', number: 241, title: 'Neu', date: null });
+    expect(ids(searchEpisodes([gockel, undated, loewe], { sort: 'neu' }))).toEqual(['ddf-241', 'ddf-047', 'ddf-015']);
+    expect(ids(searchEpisodes([gockel, undated], { query: '1990' }))).toEqual(['ddf-047']);
+  });
+
   it('finds episodes in the real data', () => {
     const real = loadSeriesFile('ddf').episodes;
     expect(ids(searchEpisodes(real, { query: 'Folge 47' }))).toContain('ddf-047');
     expect(searchEpisodes(real, { query: 'super-papagei', type: 'folgen' }).map((e) => e.number)).toEqual([1]);
     const newest = searchEpisodes(real, { type: 'folgen' });
-    expect(newest[0].date >= newest[newest.length - 1].date).toBe(true);
+    expect(newest[0].date! >= newest[newest.length - 1].date!).toBe(true);
   });
 });
 
