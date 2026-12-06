@@ -70,12 +70,29 @@ SERIES = {
         "catalog": {"deezer": [109225042], "apple": [1534558064]},
     },
     "wickie": {
-        "name": "Wickie",
+        "name": "Wickie und die starken Männer",
         "source": "play-europa",
         "list_url": "https://www.play-europa.de/produktwelt/hoerspiele/produktliste/wickie",
+        # The trailing dash is correct (the URL without it is a 404).
         "page_url": "https://www.play-europa.de/produktwelt/hoerspiele/wickie-",
-        "title_prefixes": ["Wickie"],
-        "catalog": {"deezer": [78315], "apple": [26247225]},
+        "title_prefixes": ["Wickie und die starken Männer", "Wickie"],
+        # Only the classic 1974–79 Hörspiele: play-europa (and Deezer/Apple)
+        # also list the CGI remake with the same numbers 1–12, its titles end
+        # in "(CGI)". "Seemannslieder" is a music album. These patterns drop
+        # regular episodes too (unlike the global excludes).
+        "exclude_title_patterns": [r"\(\s*cgi\s*\)$", r"seemannslieder"],
+        "catalog": {
+            "deezer": [78315],
+            "apple": [26247225],
+            # Deezer only has uniform 2015 re-release dates and Apple placeholder
+            # junk (1974-01-01, 2012-01-01): dates come from the original
+            # fontana LPs instead (scraper/manual/wickie.json, per volume).
+            "dates": False,
+            # Same filter for the catalogs, plus the junk releases a rapper
+            # filed under the same "Wickie" artist page ("Start from the Day
+            # One", "New Way", ...): they are unnumbered, this is belt and braces.
+            "exclude_patterns": [r"\(\s*cgi\s*\)$", r"seemannslieder", r"start from the day", r"\bnew way\b"],
+        },
     },
     "minions-gru": {
         "name": "Minions & Gru",
