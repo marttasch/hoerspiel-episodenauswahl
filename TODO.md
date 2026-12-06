@@ -103,6 +103,7 @@ Sources: own series site where usable (tkkg.de), else play-europa.de product lis
 - [x] `feat/series-groups` – `SeriesConfig.group` (`klassiker` | `kids`), Serien shows a section per group (Klassiker: DDF, TKKG, Die drei !!!, Fünf Freunde; Kids: DDF Kids, Hedda Hex, Wickie); `Episode.date` may be `null` (sorted newest, no year shown, validate warns)
 - [x] `feat/scraper-sources` – scraper split into sources (`sources/ddf_site.py` unchanged DDF code, `tkkg_site.py`, `play_europa.py`), `catalog.py` fills dates/links/missing numbers from Deezer + Apple (artist ids in config; TKKG 1–99 = "TKKG Retro-Archiv" artist); configs for tkkg, drei-ausrufezeichen, fuenf-freunde, hedda-hex, wickie (classic). DDF incremental scrape output byte-identical
 - [x] `feat/series-hedda-hex` – Hedda Hex (Kids, 31 episodes, accent magenta `#C02C86`/`#B0237A`, symbol HEX); optional `logo` (wordmark fallback in `SeriesLogo`), `symbolColors` (DDF logo colours vs. accent backdrop); catalog skips numbers more than `MAX_AHEAD` (3) above the site's highest (Deezer files a foreign "Folge 44" under Hedda Hex); play-europa keeps double-episode titles ("Titel: …")
+- [x] `feat/series-group-headings` – Serien group headings more present (15px label, accent tick, hairline)
 - [ ] One branch per remaining series: TKKG, Die drei !!!, Fünf Freunde, Hedda Hex, Wickie (data, covers, logos, config: accent, symbol, group)
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
