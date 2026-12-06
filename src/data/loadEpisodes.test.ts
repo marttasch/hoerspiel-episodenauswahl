@@ -113,6 +113,6 @@ describe('loadEpisodes', () => {
   });
 
   it('rejects unknown series', async () => {
-    await expect(loadEpisodes('tkkg', vi.fn())).rejects.toThrow('Unbekannte Serie');
+    await expect(loadEpisodes('benjamin-bluemchen', vi.fn())).rejects.toThrow('Unbekannte Serie');
   });
 });

@@ -29,7 +29,18 @@ SERIES = {
         "root_url": "https://www.tkkg.de",
         "list_url": "https://www.tkkg.de/produkte/hoerspiele",
         "title_prefixes": ["TKKG"],
-        # tkkg.de only lists Folge 100+; 1–99 are the "TKKG Retro-Archiv" artist.
+        # tkkg.de numbers these like episodes (sharing a number with the real
+        # Folge): Adventskalender, the re-recording of Folge 1, the live album.
+        "special_title_patterns": [r"adventskalender", r"\(neuaufnahme\)", r"live-album", r"^die weihnachtsgeiseln$"],
+        # tkkg.de only lists Folge 100+; 1–99 are the "TKKG Retro-Archiv" (on
+        # play-europa.de, and its own artist on Deezer/Apple).
+        "extra_sources": [
+            {
+                "source": "play-europa",
+                "list_url": "https://www.play-europa.de/produktwelt/hoerspiele/produktliste/tkkg-retro-archiv",
+                "page_url": "https://www.tkkg.de/produkte/retro-archiv",
+            }
+        ],
         "catalog": {"deezer": [373844, 54161672], "apple": [191548811, 1442197513]},
     },
     "drei-ausrufezeichen": {
@@ -93,6 +104,11 @@ EXCLUDE_DESCRIPTION_PATTERNS = [r"hörspiel zum (\w+ )*(drei \?\?\? )?kino-?film
 OVERRIDES = {
     "ddf": {
         # Listed as "Folge 500" on the website.
+        "500": {"type": "special"},
+    },
+    "tkkg": {
+        # "Jede Legende hat ihren Anfang (Hörspiel zum Kinofilm)", listed as
+        # Folge 500: as a special it is left out by EXCLUDE_TITLE_PATTERNS.
         "500": {"type": "special"},
     },
 }

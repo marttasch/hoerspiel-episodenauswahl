@@ -63,7 +63,12 @@ def fill_detail(session, entry, cfg, delay):
     """Streaming links from the detail page's smart link."""
     if not entry["episode_Pagelink"] or entry["episode_Pagelink"] == cfg.get("page_url"):
         return
-    page = fetch(session, entry["episode_Pagelink"], delay)
+    try:
+        page = fetch(session, entry["episode_Pagelink"], delay)
+    except Exception:
+        # Some teasers link to a deleted page: "Mehr Infos" opens the series page.
+        entry["episode_Pagelink"] = cfg.get("page_url", "")
+        raise
     smartlink = next((a["href"] for a in page.find_all("a", href=True) if ".lnk.to/" in a["href"].lower()), "")
     if smartlink:
         entry["episode_links"] = dict(sorted({**resolve_smartlink(session, smartlink, delay), **entry["episode_links"]}.items()))

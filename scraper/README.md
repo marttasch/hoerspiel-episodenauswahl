@@ -18,6 +18,10 @@ Each series has a `source` in `config.py`, one module per website layout in
 | `tkkg-site` | tkkg.de | list modals (title, number, description, links/smart link) + detail page (date); smart links (`*.lnk.to`) resolved into per-platform links. Lists only Folge 100+ |
 | `play-europa` | play-europa.de product lists | list: number, title, description, cover; detail page: "Jetzt anhören" smart link (`EUROPA.lnk.to`) resolved into per-platform links, page used as "Mehr Infos". No date or age there |
 
+A series can have `extra_sources` (more lists, each a dict merged over the
+series config): TKKG takes Folge 100+ from tkkg.de and the Retro-Archiv
+(Folge 1–99) from play-europa.de.
+
 `catalog.py` then completes series with a `catalog` entry (Deezer/Apple artist
 ids) from the public Deezer and iTunes APIs: missing dates and links of
 website entries, and numbers the website doesn't list as entries of their own
@@ -42,7 +46,7 @@ python scraper/scrape.py --series ddf --full --out /tmp/raw   # full re-scrape e
 python scraper/catalog.py --series all    # fill dates/links/missing episodes from Deezer + Apple
 python scraper/build.py --series all      # raw → episodes.json + WebP covers
 python scraper/validate.py                # consistency checks (exit 1 on errors)
-python scraper/logos.py                   # light/dark logo variants (one-off)
+python scraper/logos.py                   # light/dark logo variants (sources: scraper/logos/, one-off)
 ```
 
 `build.py` only creates covers that don't exist yet. Originals come from
@@ -88,7 +92,9 @@ the publisher's CDN (`--no-download` disables downloading).
 ## Corrections
 
 Entries the website mislabels are fixed in `config.py`: title patterns for
-boxes and specials, and `OVERRIDES` per series and episode number.
+boxes and specials (global, plus `special_title_patterns` per series, e.g.
+TKKG's Adventskalender numbered like episodes), and `OVERRIDES` per series and
+episode number.
 
 Specials that are not shown (format variants such as Dolby Atmos, readings,
 planetarium versions, Hörspiele zum Kinofilm) are listed in
@@ -117,4 +123,4 @@ entry replaces a scraped regular episode with the same number.
 ]
 ```
 
-Known gaps (2026-12-05): DDF Folge 82; Kids Folgen 54 and 84.
+Known gaps (2026-12-06): DDF Folge 82; Kids Folgen 54 and 84; TKKG Folgen 19, 20 and 37 (not released again in the Retro-Archiv).

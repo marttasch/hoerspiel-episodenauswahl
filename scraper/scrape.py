@@ -1,6 +1,8 @@
 """Scrape episode lists from the publishers' websites into scraper/raw/<series>.json.
 
-The website layout per series is `source` in config.py (modules in sources/).
+The website layout per series is `source` in config.py (modules in sources/);
+`extra_sources` adds more lists (e.g. TKKG 1–99 from play-europa.de), each a
+dict merged over the series config.
 The raw format is the one of web-scraping/webscrape_ddf.py from
 dreiFragezeichen_episodePicker (episode_number, episode_title, episode_date
 dd.mm.yyyy, ...), plus `episode_label` (e.g. "Folge 82" or "Special") and
@@ -31,30 +33,21 @@ def key_of(entry):
     return entry.get("episode_key") or entry.get("episode_Pagelink") or f"{entry.get('episode_label')}|{entry['episode_title']}"
 
 
-def scrape(series_id, out_dir, full, delay):
-    cfg = SERIES[series_id]
+def scrape_source(series_id, cfg, known, full, delay, skipped, warnings):
+    """New entries from one source; stops early at known episodes unless full."""
     source = SOURCES[cfg.get("source", "ddf-site")]
-    out_path = os.path.join(out_dir, f"{series_id}.json")
-    existing = []
-    if os.path.exists(out_path) and os.path.getsize(out_path) > 0:
-        with open(out_path, encoding="utf-8") as f:
-            existing = json.load(f)
-    site_entries = [e for e in existing if e.get("episode_source") != "catalog"]
-    # With --full everything is fetched again; known entries are only used to keep
-    # episodes that the website no longer lists.
-    known = set() if full else {key_of(e) for e in site_entries}
-    print(f"[{series_id}] {len(site_entries)} known episodes ({cfg.get('source', 'ddf-site')})")
-
     session = requests.Session()
-    new, skipped, warnings, known_hits = [], [], [], 0
+    new, known_hits = [], 0
     for page, count, soup in source.pages(session, cfg, delay):
-        print(f"[{series_id}] page {page}/{count}")
+        print(f"[{series_id}] {cfg.get('source', 'ddf-site')} page {page}/{count}")
         for entry in source.parse_list(soup, cfg):
             if isinstance(entry, Exception):  # keep going; report what failed
                 skipped.append(f"page {page}: {entry}")
                 continue
             if key_of(entry) in known:
                 known_hits += 1
+                continue
+            if any(key_of(entry) == key_of(e) for e in new):  # listed twice on the site
                 continue
             entry["on_page"] = page
             try:
@@ -67,6 +60,25 @@ def scrape(series_id, out_dir, full, delay):
         if not full and known_hits >= 3:
             print(f"[{series_id}] reached known episodes, stopping")
             break
+    return new
+
+
+def scrape(series_id, out_dir, full, delay):
+    cfg = SERIES[series_id]
+    out_path = os.path.join(out_dir, f"{series_id}.json")
+    existing = []
+    if os.path.exists(out_path) and os.path.getsize(out_path) > 0:
+        with open(out_path, encoding="utf-8") as f:
+            existing = json.load(f)
+    site_entries = [e for e in existing if e.get("episode_source") != "catalog"]
+    # With --full everything is fetched again; known entries are only used to keep
+    # episodes that the website no longer lists.
+    known = set() if full else {key_of(e) for e in site_entries}
+    print(f"[{series_id}] {len(site_entries)} known episodes ({cfg.get('source', 'ddf-site')})")
+
+    new, skipped, warnings = [], [], []
+    for source_cfg in [cfg] + [{**cfg, **extra} for extra in cfg.get("extra_sources", [])]:
+        new += scrape_source(series_id, source_cfg, known, full, delay, skipped, warnings)
 
     catalog = [e for e in existing if e.get("episode_source") == "catalog"]
     if full:

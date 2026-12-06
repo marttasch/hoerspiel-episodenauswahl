@@ -73,7 +73,8 @@ def detect_type(raw, series_id):
     title = raw["episode_title"].lower()
     if any(re.search(p, title) for p in BOX_TITLE_PATTERNS):
         return "box"
-    if any(re.search(p, title) for p in SPECIAL_TITLE_PATTERNS):
+    patterns = SPECIAL_TITLE_PATTERNS + SERIES[series_id].get("special_title_patterns", [])
+    if any(re.search(p, title) for p in patterns):
         return "special"
     label = raw.get("episode_label")
     if label is not None and not label.startswith("Folge"):
