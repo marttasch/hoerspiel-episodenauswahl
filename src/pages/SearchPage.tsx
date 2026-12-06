@@ -103,10 +103,11 @@ function SearchView({ series }: { series: SeriesConfig }) {
       <div ref={sentinelRef} aria-hidden="true" className="h-px" />
       {/* Pinned from the start: covers <main>'s top padding too, so nothing
           scrolls visibly above or behind it; the heading sits at the same
-          height as on Favoriten (--page-top). */}
+          height as on Favoriten (--page-top). Sticky offsets count from inside
+          <main>'s padding, hence the negative top. */}
       <div
         className={cn(
-          'sticky top-0 z-10 -mx-5 -mt-px flex flex-col gap-4 border-b bg-bg px-5 pt-(--page-top) pb-4 transition-colors',
+          'sticky -top-(--page-top) z-10 -mx-5 -mt-px flex flex-col gap-4 border-b bg-bg px-5 pt-(--page-top) pb-4 transition-colors',
           stuck ? 'border-line' : 'border-transparent',
         )}
       >

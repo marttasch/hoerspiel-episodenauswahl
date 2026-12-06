@@ -162,7 +162,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         disabled={scanning}
         className="absolute -top-12 right-0"
       />
-      <div className="relative h-[290px] shrink-0">
+      <div className="relative h-[calc(var(--cover)+62px)] shrink-0">
         {shown ? (
           <img
             key={shown.id}
@@ -171,24 +171,24 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
             width={228}
             height={228}
             decoding="async"
-            className="absolute top-4 left-1 size-[228px] -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
+            className="absolute top-4 left-1 size-(--cover) -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
           />
         ) : (
           <div
             aria-hidden="true"
-            className="absolute top-4 left-1 size-[228px] -rotate-3 rounded-md bg-surface shadow-(--cover-shadow)"
+            className="absolute top-4 left-1 size-(--cover) -rotate-3 rounded-md bg-surface shadow-(--cover-shadow)"
           />
         )}
         <span
           aria-hidden="true"
-          className="label absolute right-1 bottom-[112px] text-[11px] tracking-[0.2em] text-soft"
+          className="label absolute right-1 bottom-(--cover-number) text-[11px] tracking-[0.2em] text-soft"
         >
           Folge
         </span>
         <span
           aria-hidden="true"
           data-testid="random-number"
-          className="absolute right-0 bottom-0 font-display text-[112px] leading-none font-bold tracking-[-0.04em] tabular-nums"
+          className="absolute right-0 bottom-0 font-display text-(length:--cover-number) leading-none font-bold tracking-[-0.04em] tabular-nums"
         >
           {scanning ? <span ref={flickerRef} /> : shown?.number}
         </span>
