@@ -47,18 +47,19 @@ export function EpisodeHero({
         <AnimatePresence initial={false}>
           {cover && <CoverImage key={cover.key} src={cover.src} alt={cover.alt} reducedMotion={reducedMotion} />}
         </AnimatePresence>
+        {/* The number stays above the covers (they use z-index 0/1 for the cross-fade). */}
         {hasNumber && (
           <>
             <span
               aria-hidden="true"
-              className="label absolute right-1 bottom-(--cover-number) text-[11px] tracking-[0.2em] text-soft"
+              className="label absolute right-1 bottom-(--cover-number) z-[2] text-[11px] tracking-[0.2em] text-soft"
             >
               Folge
             </span>
             <span
               aria-hidden="true"
               data-testid={numberTestId}
-              className="absolute right-0 bottom-0 font-display text-(length:--cover-number) leading-none font-bold tracking-[-0.04em] tabular-nums"
+              className="absolute right-0 bottom-0 z-[2] font-display text-(length:--cover-number) leading-none font-bold tracking-[-0.04em] tabular-nums"
             >
               {number}
             </span>

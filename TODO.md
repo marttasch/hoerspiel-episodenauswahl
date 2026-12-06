@@ -90,6 +90,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `feat/favorites-rows` – 96px covers + 2-line description (aria-hidden, not part of the link name) in Favoriten rows
 - [x] `feat/list-headers` – `--page-top` = just below the status bar on every page; `PageHeading` has a 48px top row (level with the Zufall/Folge logo row) holding the series logo (`SeriesLogo`) on Suchen/Favoriten or the text eyebrow on Serien/404; heading 34px
 - [x] `feat/cover-crossfade` – new cover fades in on top of the old one once loaded (0.45 s, Motion `AnimatePresence`), old one dropped afterwards; no more flicker on Suchlauf and prev/next
+- [x] `fix/cover-number-z` – giant number + FOLGE label above the covers again (`z-[2]`; covers use z 0/1 for the cross-fade) (user)
 - [x] `feat/hero-size` – `--cover: clamp(132px, 100dvh - 530px, 228px)`: cover grows back up to 228px as long as the description keeps ~150 CSS px (measured 412×640…915)
 - [x] `feat/favorites-bigger` – Favoriten cards: 128px cover, 19px Space Grotesk title, 3-line description, heart in the top-right corner
 
