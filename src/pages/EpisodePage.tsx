@@ -63,7 +63,7 @@ function EpisodeDetails({
   return (
     <>
       {/* Same background as Zufall: the series symbol, against the app column. */}
-      <SymbolBackdrop symbol={series.symbol} />
+      <SymbolBackdrop symbol={series.symbol} colors={series.symbolColors} />
       {/* Filling <main>: the header sits right below the status bar, the
           description gets the remaining height and scrolls inside, the nav row
           sits on the tab bar (cancels <main>'s bottom padding). */}

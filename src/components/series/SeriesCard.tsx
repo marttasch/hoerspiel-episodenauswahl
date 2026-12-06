@@ -54,7 +54,8 @@ export function SeriesCard({
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
         <div className="flex min-w-0 flex-col gap-2">
-          <img src={series.logo.onDark} alt="" className="h-9 w-auto self-start" />
+          {/* Without a logo file the name below is enough. */}
+          {series.logo && <img src={series.logo.onDark} alt="" className="h-9 w-auto self-start" />}
           <div className="flex flex-col gap-1">
             <h2 className="m-0 truncate text-[24px] leading-none tracking-[-0.01em] text-white">
               {series.name}

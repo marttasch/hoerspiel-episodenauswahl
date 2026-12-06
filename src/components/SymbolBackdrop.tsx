@@ -1,15 +1,24 @@
-const glyphStyles = [
+/** White/red/blue like the question marks of the DDF logos. */
+const logoStyles = [
   { color: 'transparent', WebkitTextStroke: '2px var(--glyph-1)' },
   { color: 'var(--glyph-2)' },
   { color: 'transparent', WebkitTextStroke: '2px var(--glyph-3)' },
 ] as const;
 
+/** Any other series: outlines, the middle glyph filled with the accent colour. */
+const accentStyles = [
+  { color: 'transparent', WebkitTextStroke: '2px var(--glyph-1)' },
+  { color: 'color-mix(in srgb, var(--accent) 80%, transparent)' },
+  { color: 'transparent', WebkitTextStroke: '2px var(--glyph-1)' },
+] as const;
+
 /**
  * The series symbol (e.g. "???") as giant background glyphs: outlined,
- * filled, outlined – coloured like the question marks of the series logos.
- * Positioned against the app column and clipped to it.
+ * filled, outlined – coloured like the series logos (`colors="logo"`) or
+ * with the accent colour. Positioned against the app column and clipped to it.
  */
-export function SymbolBackdrop({ symbol }: { symbol: string }) {
+export function SymbolBackdrop({ symbol, colors }: { symbol: string; colors?: 'logo' }) {
+  const glyphStyles = colors === 'logo' ? logoStyles : accentStyles;
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
       <div className="absolute top-[70px] -right-[70px] flex font-display text-[330px] leading-[0.8] font-bold tracking-[-0.06em]">

@@ -32,7 +32,7 @@ export function RandomPage() {
 
   return (
     <>
-      <SymbolBackdrop symbol={series.symbol} />
+      <SymbolBackdrop symbol={series.symbol} colors={series.symbolColors} />
       {/* Fills <main> exactly (cancels its bottom padding): the header sits right
           below the status bar, the page never scrolls, only the description does. */}
       <section className="relative -mb-6 flex min-h-0 flex-1 flex-col overflow-hidden">
