@@ -148,7 +148,10 @@ def enrich(series_id, raw_dir):
     added = []
     limit = max(listed, default=0) + MAX_AHEAD
     too_far = sorted(n for n in set(catalog) - listed if n > limit)
-    for number in sorted(n for n in set(catalog) - listed if n <= limit):
+    # Pre-orders: not released yet, so not added (they come back once out).
+    today = date.today().isoformat()
+    upcoming = sorted(n for n in set(catalog) - listed if n <= limit and (catalog[n]["date"] or "") > today)
+    for number in sorted(n for n in set(catalog) - listed if n <= limit and n not in upcoming):
         found = catalog[number]
         added.append({
             "episode_source": "catalog",
@@ -174,6 +177,8 @@ def enrich(series_id, raw_dir):
     undated = sum(1 for e in result if not e.get("episode_date"))
     not_in_catalog = sorted(listed - set(catalog))
     print(f"[{series_id}] website entries: {dated} dates and {linked} link sets filled; {len(added)} episodes added from the catalog; {undated} without date")
+    if upcoming:
+        print(f"[{series_id}] not released yet (not added): {upcoming}")
     if too_far:
         print(f"[{series_id}] catalog numbers far above the website's (not added): {too_far}")
     if not_in_catalog:

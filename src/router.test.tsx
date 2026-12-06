@@ -66,7 +66,7 @@ describe('routes', () => {
   });
 
   it('shows "nicht gefunden" for unknown series and episodes', async () => {
-    renderAt('/tkkg');
+    renderAt('/benjamin-bluemchen');
     expect(await screen.findByRole('heading', { name: 'Nicht gefunden' })).toBeInTheDocument();
     expect(useAppStore.getState().currentSeries).toBeNull();
   });

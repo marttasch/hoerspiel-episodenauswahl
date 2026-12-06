@@ -195,7 +195,7 @@ describe('useAppStore', () => {
     resetStore();
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ version: 1, state: { currentSeries: 'tkkg', favorites: null, theme: 'neon' } }),
+      JSON.stringify({ version: 1, state: { currentSeries: 'benjamin-bluemchen', favorites: null, theme: 'neon' } }),
     );
     await useAppStore.persist.rehydrate();
     s = useAppStore.getState();

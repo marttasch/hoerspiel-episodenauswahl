@@ -18,6 +18,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCES = {
     "ddf": "public/assets/ddf/logo.png",
     "ddf-kids": "public/assets/ddf-kids/logo.png",
+    # Official logo from tkkg.de (/tkkg_relaunch/img/tkkg-logo.png).
+    "tkkg": "scraper/logos/tkkg.png",
 }
 DARK_INK = (22, 23, 28)  # light-mode text colour of the app
 MAX_WIDTH = 800
@@ -54,7 +56,13 @@ def variants(src):
 
 def main():
     for series_id, rel in SOURCES.items():
-        on_dark, on_light = variants(os.path.join(ROOT, rel))
+        src = os.path.join(ROOT, rel)
+        if not os.path.exists(src):
+            # The ddf/ddf-kids sources were in the legacy public/assets/ (removed);
+            # their generated variants are committed.
+            print(f"[{series_id}] source {rel} missing, skipped")
+            continue
+        on_dark, on_light = variants(src)
         out = os.path.join(ROOT, "public", "series", series_id)
         os.makedirs(out, exist_ok=True)
         on_dark.save(os.path.join(out, "logo-on-dark.png"), optimize=True)
