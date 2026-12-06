@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router';
 import { CloseIcon, SearchIcon, SortIcon } from '@/components/icons';
 import { EpisodesState } from '@/components/EpisodesState';
 import { PageHeading } from '@/components/PageHeading';
+import { StickyPageHeader } from '@/components/StickyPageHeader';
 import { SeriesLogo } from '@/components/SeriesLogo';
 import { EpisodeGrid } from '@/components/search/EpisodeGrid';
 import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
@@ -15,7 +16,6 @@ import {
   type TypeFilter,
 } from '@/data/search';
 import { useRouteSeries } from '@/hooks';
-import { cn } from '@/lib/utils';
 import type { Episode, SeriesConfig } from '@/types';
 
 const typeOptions: { value: TypeFilter; label: string }[] = [
@@ -37,27 +37,12 @@ export function SearchPage() {
   return <SearchView key={series.id} series={series} />;
 }
 
-/** `true` once the element at `ref` has scrolled out of view (sticky header is stuck). */
-function useScrolledPast() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [past, setPast] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(([entry]) => setPast(!entry.isIntersecting));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return [ref, past] as const;
-}
-
 function SearchView({ series }: { series: SeriesConfig }) {
   const [params, setParams] = useSearchParams();
   const type = parseTypeFilter(params.get('typ'));
   const sort = parseSortOrder(params.get('sort'));
   // The field keeps its own state so typing never waits for a navigation.
   const [query, setQuery] = useState(() => params.get('q') ?? '');
-  const [sentinelRef, stuck] = useScrolledPast();
 
   /** Write one value to the URL; defaults are left out. Replaces the entry, keeps the scroll. */
   const update = (key: string, value: string, fallback: string) => {
@@ -99,19 +84,7 @@ function SearchView({ series }: { series: SeriesConfig }) {
   return (
     // Starts at the very top of <main> (cancels its top padding).
     <section className="-mt-(--page-top) flex flex-col">
-      {/* 1px at the very top: scrolled out as soon as the grid moves under the
-          header, which then shows its hairline. */}
-      <div ref={sentinelRef} aria-hidden="true" className="h-px" />
-      {/* Pinned from the start: covers <main>'s top padding too, so nothing
-          scrolls visibly above or behind it; the heading sits at the same
-          height as on Favoriten (--page-top). Sticky offsets count from inside
-          <main>'s padding, hence the negative top. */}
-      <div
-        className={cn(
-          'sticky -top-(--page-top) z-10 -mx-5 -mt-px flex flex-col gap-4 border-b bg-bg px-5 pt-(--page-top) pb-4 transition-colors',
-          stuck ? 'border-line' : 'border-transparent',
-        )}
-      >
+      <StickyPageHeader>
         <PageHeading eyebrow={<SeriesLogo series={series} />}>Suchen</PageHeading>
         <form role="search" onSubmit={submit} className="relative">
           <SearchIcon
@@ -141,7 +114,7 @@ function SearchView({ series }: { series: SeriesConfig }) {
             </button>
           )}
         </form>
-      </div>
+      </StickyPageHeader>
 
       <EpisodesState seriesId={series.id}>
         {(episodes) => (

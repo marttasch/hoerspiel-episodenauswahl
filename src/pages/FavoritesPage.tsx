@@ -5,6 +5,7 @@ import { EpisodesState } from '@/components/EpisodesState';
 import { HeartIcon } from '@/components/icons';
 import { PageHeading } from '@/components/PageHeading';
 import { SeriesLogo } from '@/components/SeriesLogo';
+import { StickyPageHeader } from '@/components/StickyPageHeader';
 import { episodePath } from '@/data/episodeRoutes';
 import { useRouteSeries } from '@/hooks';
 import { displayTitle, episodeLabel } from '@/lib/format';
@@ -19,12 +20,17 @@ const UNDO_MS = 5000;
 export function FavoritesPage() {
   const series = useRouteSeries();
   return (
-    <section className="flex flex-col gap-5">
-      <PageHeading eyebrow={<SeriesLogo series={series} />}>Favoriten</PageHeading>
-      <EpisodesState seriesId={series.id}>
-        {/* Keyed per series: a pending undo never carries over. */}
-        {(episodes) => <FavoritesList key={series.id} series={series} episodes={episodes} />}
-      </EpisodesState>
+    // Starts at the very top of <main> (cancels its top padding); header pinned like Suchen.
+    <section className="-mt-(--page-top) flex flex-col">
+      <StickyPageHeader>
+        <PageHeading eyebrow={<SeriesLogo series={series} />}>Favoriten</PageHeading>
+      </StickyPageHeader>
+      <div className="flex flex-col pt-1">
+        <EpisodesState seriesId={series.id}>
+          {/* Keyed per series: a pending undo never carries over. */}
+          {(episodes) => <FavoritesList key={series.id} series={series} episodes={episodes} />}
+        </EpisodesState>
+      </div>
     </section>
   );
 }
