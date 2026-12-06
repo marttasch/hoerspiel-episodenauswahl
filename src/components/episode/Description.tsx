@@ -12,7 +12,7 @@ export function Description({
   className,
 }: {
   text: string;
-  /** External page appended to the text as "Mehr Infos". */
+  /** External page, linked as "Mehr Infos" centred below the text. */
   moreLink?: string;
   className?: string;
 }) {
@@ -29,24 +29,25 @@ export function Description({
         className,
       )}
     >
-      <p id="episode-description" className="m-0 animate-reveal text-[15px] leading-[1.6] text-soft">
-        {text}
-        {moreLink && (
-          <>
-            {text.trim() !== '' && ' '}
-            <a
-              href={moreLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="label ml-1.5 text-[11px] whitespace-nowrap text-text underline decoration-edge underline-offset-4 hover:decoration-text"
-            >
-              Mehr Infos
-              <ExternalLinkIcon width={12} height={12} className="ml-1 inline-block align-[-1px]" />
-              <span className="sr-only"> (offizielle Seite, neuer Tab)</span>
-            </a>
-          </>
-        )}
-      </p>
+      {text.trim() !== '' && (
+        <p id="episode-description" className="m-0 animate-reveal text-[15px] leading-[1.6] text-soft">
+          {text}
+        </p>
+      )}
+      {moreLink && (
+        <div className={cn('flex justify-center', text.trim() !== '' && 'mt-3')}>
+          <a
+            href={moreLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label inline-flex h-9 items-center gap-1.5 px-2 text-[11px] whitespace-nowrap text-text underline decoration-edge underline-offset-4 hover:decoration-text"
+          >
+            Mehr Infos
+            <ExternalLinkIcon width={12} height={12} />
+            <span className="sr-only"> (offizielle Seite, neuer Tab)</span>
+          </a>
+        </div>
+      )}
     </div>
   );
 }

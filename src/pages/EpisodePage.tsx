@@ -92,12 +92,17 @@ function EpisodeDetails({
 
         <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-3 shrink-0" />
 
-        <Description key={episode.id} text={episode.description} className="relative mt-2" />
+        <Description
+          key={episode.id}
+          text={episode.description}
+          moreLink={episode.pageLink || undefined}
+          className="relative mt-2"
+        />
 
         {/* Sticky in case a very short screen makes <main> scroll. */}
         <nav
           aria-label="Weitere Folgen"
-          className="sticky bottom-0 z-[5] -mx-5 mt-auto shrink-0 grid grid-cols-[1fr_auto_1fr] items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
+          className="sticky bottom-0 z-[5] -mx-5 mt-auto shrink-0 grid grid-cols-2 items-center border-t border-line bg-glass px-6 py-1 backdrop-blur-md"
         >
           {previous ? (
             <Link
@@ -109,18 +114,6 @@ function EpisodeDetails({
               <ChevronLeftIcon width={16} height={16} />
               {episodeLabel(previous)}
             </Link>
-          ) : (
-            <span />
-          )}
-          {episode.pageLink ? (
-            <a
-              href={episode.pageLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="label flex h-11 items-center px-2 text-[11px] text-muted underline underline-offset-4 hover:text-text"
-            >
-              Offizielle Seite
-            </a>
           ) : (
             <span />
           )}
