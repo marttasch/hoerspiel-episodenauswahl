@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dialPosition, numberAt, OVERSHOOT, scanPath } from './scan';
+import { dialPosition, nearestByNumber, numberAt, OVERSHOOT, scanPath } from './scan';
 
 describe('dial maths', () => {
   it('maps episode numbers onto 0…1 and back', () => {
@@ -8,6 +8,15 @@ describe('dial maths', () => {
     expect(dialPosition(121, 241)).toBe(0.5);
     expect(dialPosition(5, 1)).toBe(0);
     for (const n of [1, 47, 200, 241]) expect(numberAt(dialPosition(n, 241), 241)).toBe(n);
+  });
+
+  it('finds the nearest numbered episode, the lower one on ties', () => {
+    const eps = [{ number: 1 }, { number: 3 }, { number: 6 }, { number: null }];
+    expect(nearestByNumber(eps, 3)?.number).toBe(3);
+    expect(nearestByNumber(eps, 2)?.number).toBe(1);
+    expect(nearestByNumber(eps, 5)?.number).toBe(6);
+    expect(nearestByNumber(eps, 99)?.number).toBe(6);
+    expect(nearestByNumber([{ number: null }], 1)).toBeUndefined();
   });
 
   it('starts at the current position and ends exactly on the target', () => {
