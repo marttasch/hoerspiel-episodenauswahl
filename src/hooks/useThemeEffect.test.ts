@@ -7,6 +7,8 @@ describe('onAccentFor', () => {
     expect(onAccentFor('#FED915')).toBe('#16171C'); // TKKG yellow
     expect(onAccentFor('#D7191F')).toBe('#FFFFFF'); // DDF red
     expect(onAccentFor('#0A2D73')).toBe('#FFFFFF'); // TKKG navy
+    expect(onAccentFor('#9D6FD6')).toBe('#16171C'); // Die drei !!! light purple (dark mode)
+    expect(onAccentFor('#582885')).toBe('#FFFFFF'); // Die drei !!! purple (light mode)
   });
 
   it('keeps white text for the existing series accents', () => {
