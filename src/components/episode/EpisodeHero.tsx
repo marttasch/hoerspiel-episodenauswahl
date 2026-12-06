@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { cn } from '@/lib/utils';
 
 /**
@@ -27,6 +28,7 @@ export function EpisodeHero({
   pending?: boolean;
 }) {
   const hasNumber = number !== undefined;
+  const reducedMotion = useReducedMotion() ?? false;
   return (
     <>
       <div
@@ -35,22 +37,16 @@ export function EpisodeHero({
           hasNumber ? 'h-[calc(var(--cover)+44px)]' : 'h-[calc(var(--cover)+28px)]',
         )}
       >
-        {cover ? (
-          <img
-            key={cover.key}
-            src={cover.src}
-            alt={cover.alt}
-            width={228}
-            height={228}
-            decoding="async"
-            className="absolute top-3 left-1 size-(--cover) -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
-          />
-        ) : (
-          <div
-            aria-hidden="true"
-            className="absolute top-3 left-1 size-(--cover) -rotate-3 rounded-md bg-surface shadow-(--cover-shadow)"
-          />
-        )}
+        {/* Placeholder until the first cover arrives. */}
+        <div
+          aria-hidden="true"
+          className="absolute top-3 left-1 size-(--cover) -rotate-3 rounded-md bg-surface shadow-(--cover-shadow)"
+        />
+        {/* Cross-fade: the new cover fades in on top while the old one stays
+            fully visible underneath, then the old one is dropped. */}
+        <AnimatePresence initial={false}>
+          {cover && <CoverImage key={cover.key} src={cover.src} alt={cover.alt} reducedMotion={reducedMotion} />}
+        </AnimatePresence>
         {hasNumber && (
           <>
             <span
@@ -77,5 +73,34 @@ export function EpisodeHero({
         </h1>
       </div>
     </>
+  );
+}
+
+const FADE = 0.45;
+
+/**
+ * One cover in the cross-fade: fades in on top once it has loaded; when
+ * replaced it drops below the new one at once and disappears after the fade.
+ */
+function CoverImage({ src, alt, reducedMotion }: { src: string; alt: string; reducedMotion: boolean }) {
+  const [loaded, setLoaded] = useState(false);
+  const fade = reducedMotion ? 0 : FADE;
+  return (
+    <motion.img
+      src={src}
+      alt={alt}
+      width={228}
+      height={228}
+      decoding="async"
+      onLoad={() => setLoaded(true)}
+      initial={{ opacity: 0, zIndex: 1 }}
+      animate={{ opacity: loaded ? 1 : 0, zIndex: 1, transition: { duration: fade, ease: 'easeOut' } }}
+      exit={{
+        opacity: 0,
+        zIndex: 0,
+        transition: { opacity: { duration: 0, delay: fade }, zIndex: { duration: 0 } },
+      }}
+      className="absolute top-3 left-1 size-(--cover) -rotate-3 rounded-md object-cover shadow-(--cover-shadow)"
+    />
   );
 }

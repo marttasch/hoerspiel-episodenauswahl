@@ -89,6 +89,9 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `feat/more-info-in-description` – "Mehr Infos" centred below the description (inside the scroll field) on Zufall + Folge; Folge bottom row prev/next only
 - [x] `feat/favorites-rows` – 96px covers + 2-line description (aria-hidden, not part of the link name) in Favoriten rows
 - [x] `feat/list-headers` – `--page-top` = just below the status bar on every page; `PageHeading` has a 48px top row (level with the Zufall/Folge logo row) holding the series logo (`SeriesLogo`) on Suchen/Favoriten or the text eyebrow on Serien/404; heading 34px
+- [x] `feat/cover-crossfade` – new cover fades in on top of the old one once loaded (0.45 s, Motion `AnimatePresence`), old one dropped afterwards; no more flicker on Suchlauf and prev/next
+- [ ] `feat/hero-size` – cover grows back (up to 228px) as long as the description keeps ≥ ~150 CSS px
+- [ ] `feat/favorites-bigger` – Favoriten cards: bigger cover, title and more description
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
