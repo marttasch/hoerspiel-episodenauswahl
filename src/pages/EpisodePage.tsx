@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { Description } from '@/components/episode/Description';
+import { EpisodeHero } from '@/components/episode/EpisodeHero';
 import { ShareButton } from '@/components/episode/ShareButton';
 import { EpisodesState } from '@/components/EpisodesState';
 import { FavoriteButton } from '@/components/FavoriteButton';
@@ -77,46 +78,21 @@ function EpisodeDetails({
           <FavoriteButton seriesId={series.id} episodeId={episode.id} />
         </div>
 
-        {/* Tilted cover + giant number, as on Zufall. */}
-        <div className={isRegular ? 'relative h-[calc(var(--cover)+62px)] shrink-0' : 'relative h-[calc(var(--cover)+32px)] shrink-0'}>
-          <img
-            key={episode.id}
-            src={cover}
-            alt={`Cover: ${title}`}
-            width={228}
-            height={228}
-            decoding="async"
-            className="absolute top-4 left-1 size-(--cover) -rotate-3 animate-reveal rounded-md bg-surface object-cover shadow-(--cover-shadow)"
-          />
-          {isRegular && (
+        <EpisodeHero
+          cover={{ key: episode.id, src: cover, alt: `Cover: ${title}` }}
+          number={isRegular ? episode.number : undefined}
+          meta={metaLine(episode)}
+          title={
             <>
-              <span
-                aria-hidden="true"
-                className="label absolute right-1 bottom-(--cover-number) text-[11px] tracking-[0.2em] text-soft"
-              >
-                Folge
-              </span>
-              <span
-                aria-hidden="true"
-                className="absolute right-0 bottom-0 font-display text-(length:--cover-number) leading-none font-bold tracking-[-0.04em] tabular-nums"
-              >
-                {episode.number}
-              </span>
+              <span className="sr-only">{episodeLabel(episode)}: </span>
+              {title}
             </>
-          )}
-        </div>
+          }
+        />
 
-        <div className="relative flex shrink-0 flex-col gap-1.5 px-1 pt-5">
-          <div className="label text-xs text-muted">{metaLine(episode)}</div>
-          <h1 className="m-0 text-[32px] leading-[1.1] text-balance">
-            <span className="sr-only">{episodeLabel(episode)}: </span>
-            {title}
-          </h1>
-        </div>
+        <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-3 shrink-0" />
 
-        <StreamingLinks series={series} episode={episode} className="relative mx-1 mt-4 shrink-0" />
-
-        <Description key={episode.id} text={episode.description} className="relative mt-4" />
+        <Description key={episode.id} text={episode.description} className="relative mt-2" />
 
         {/* Sticky in case a very short screen makes <main> scroll. */}
         <nav
