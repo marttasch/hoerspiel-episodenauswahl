@@ -77,6 +77,16 @@ SERIES = {
         "title_prefixes": ["Wickie"],
         "catalog": {"deezer": [78315], "apple": [26247225]},
     },
+    "minions-gru": {
+        "name": "Minions & Gru",
+        # Not an Europa series and no website lists these as episodes: all 7
+        # Original-Hörspiele zum Kinofilm live in scraper/manual/minions-gru.json
+        # (numbered by release). Dates, links and covers come from the Deezer and
+        # Apple APIs and the label pages (Karussell, Edel Kids); catalog.py cannot
+        # enrich them (unnumbered album titles, "Kinofilm" is excluded globally
+        # for number matching), so no `catalog` entry.
+        "title_prefixes": [],
+    },
 }
 
 # Catalog albums (Deezer/Apple) that are not episodes, although they carry a
