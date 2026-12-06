@@ -136,30 +136,31 @@ function FavoriteRow({
         transition: { opacity: t(0.35), height: t(0.25, 0.3), marginBottom: t(0.25, 0.3) },
       }}
     >
-      <div className="flex items-center gap-1 rounded-md bg-surface p-2.5 pr-1">
+      {/* Heart sits in the top-right corner, so title and description get the full width. */}
+      <div className="relative rounded-md bg-surface p-2.5">
         <Link
           to={episodePath(series.id, episode)}
           state={fromFavorites}
-          className="group flex min-w-0 flex-1 items-center gap-3.5 no-underline"
+          className="group flex min-w-0 items-start gap-3.5 no-underline"
         >
           <img
             src={`${series.assetBase}${episode.cover}`}
             alt=""
-            width={96}
-            height={96}
+            width={128}
+            height={128}
             loading="lazy"
             decoding="async"
-            className="size-24 shrink-0 self-start rounded-md bg-bg object-cover"
+            className="size-32 shrink-0 rounded-md bg-bg object-cover"
           />
-          <span className="flex min-w-0 flex-col gap-1 py-0.5">
-            <span className="label text-[11px] tracking-[0.14em] text-muted">
+          <span className="flex min-w-0 flex-col gap-1.5 pt-1">
+            <span className="label pr-10 text-[11px] tracking-[0.14em] text-muted">
               {label} · {episode.date.slice(0, 4)}
             </span>
-            <span className="line-clamp-2 text-[15px] leading-[1.3] font-semibold group-hover:text-accent">
+            <span className="line-clamp-2 font-display text-[19px] leading-[1.2] font-bold group-hover:text-accent">
               {displayTitle(episode.title)}
             </span>
             {episode.description.trim() !== '' && (
-              <span aria-hidden="true" className="line-clamp-2 text-[13px] leading-[1.4] text-muted">
+              <span aria-hidden="true" className="line-clamp-3 text-[13px] leading-[1.45] text-muted">
                 {episode.description}
               </span>
             )}
@@ -169,7 +170,7 @@ function FavoriteRow({
           type="button"
           onClick={() => onRemove(episode)}
           aria-label={`${label} aus Favoriten entfernen`}
-          className="flex size-11 shrink-0 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent-tint active:scale-95"
+          className="absolute top-1 right-1 flex size-11 items-center justify-center rounded-md text-accent transition-colors hover:bg-accent-tint active:scale-95"
         >
           <HeartIcon width={22} height={22} fill="currentColor" />
         </button>
