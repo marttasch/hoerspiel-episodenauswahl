@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import { animate, motionValue, useReducedMotion } from 'motion/react';
 import { ChevronLeftIcon, RadioIcon } from '@/components/icons';
 import { FavoriteButton } from '@/components/FavoriteButton';
@@ -7,7 +14,7 @@ import { Description } from '@/components/episode/Description';
 import { EpisodeHero } from '@/components/episode/EpisodeHero';
 import { ShareButton } from '@/components/episode/ShareButton';
 import { Dial } from '@/components/random/Dial';
-import { dialPosition, numberAt, preloadImage, scanPath } from '@/components/random/scan';
+import { dialPosition, nearestByNumber, numberAt, preloadImage, scanPath } from '@/components/random/scan';
 import { SeriesLogo } from '@/components/SeriesLogo';
 import { SymbolBackdrop } from '@/components/SymbolBackdrop';
 import { StreamingLinks } from '@/components/StreamingLinks';
@@ -82,36 +89,48 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
     };
   }, []);
 
+  /** Move the needle (and the flickering number) to dial position `p`, per frame. */
+  const moveNeedle = useCallback(
+    (p: number) => {
+      // Refs are read per call: the flicker number only mounts with the
+      // re-render that `scanning` triggers.
+      if (needleRef.current) needleRef.current.style.transform = `translateX(${p * 100}%)`;
+      if (flickerRef.current) flickerRef.current.textContent = String(numberAt(p, max));
+    },
+    [max],
+  );
+
   /**
-   * Draw a new episode (or, with `back`, return to the previous pick), store
-   * it, run the needle there, then reveal it.
+   * Store the next episode, run the needle there, then reveal it. `how`:
+   * `random` draws one (radio-style sweep), `back` returns to the previous
+   * pick (sweep), an episode tunes straight to it (short snap, dial drag/keys).
    */
   const runScan = useCallback(
-    async (from: number, back = false) => {
+    async (from: number, how: 'random' | 'back' | Episode = 'random') => {
       const state = useAppStore.getState();
       const history = state.pickHistory[series.id];
-      const next = back
-        ? randomCandidates(episodes).find((e) => e.id === history?.at(-2))
-        : pickRandomEpisode(episodes, { recent: history });
+      const next =
+        how === 'random'
+          ? pickRandomEpisode(episodes, { recent: history })
+          : how === 'back'
+            ? randomCandidates(episodes).find((e) => e.id === history?.at(-2))
+            : how;
       if (!next || next.number == null) {
         setScanning(false);
         return;
       }
-      if (back) state.stepBackPick(series.id);
+      if (how === 'back') state.stepBackPick(series.id);
       else setPicked(series.id, next.id);
       const to = dialPosition(next.number, max);
       const cover = preloadImage(coverUrl(series, next));
-
-      // Refs are read per frame: the flicker number only mounts with the
-      // re-render that `scanning` triggers.
-      const update = (p: number) => {
-        if (needleRef.current) needleRef.current.style.transform = `translateX(${p * 100}%)`;
-        if (flickerRef.current) flickerRef.current.textContent = String(numberAt(p, max));
-      };
+      const update = moveNeedle;
 
       if (reducedMotion) {
         // No sweep: jump straight to the new position.
         update(to);
+      } else if (typeof how === 'object') {
+        // Tuned by hand: just settle on the nearest episode.
+        await animate(motionValue(from), to, { duration: 0.25, ease: 'easeOut', onUpdate: update });
       } else {
         update(from);
         const { keyframes, times, ease, duration } = scanPath(from, to);
@@ -128,7 +147,7 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
       setScanning(false);
       setAnnouncement(announce(next));
     },
-    [episodes, max, reducedMotion, series, setPicked],
+    [episodes, max, moveNeedle, reducedMotion, series, setPicked],
   );
 
   // First open of a series (or the stored pick is gone): pick automatically.
@@ -151,7 +170,71 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
   const goBack = () => {
     if (!canGoBack) return;
     setScanning(true);
-    void runScan(position, true);
+    void runScan(position, 'back');
+  };
+
+  // Tuning by hand: drag or tap the dial; on release it settles on the
+  // nearest episode. Arrow keys step to the neighbouring episode.
+  const dialRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<number | null>(null);
+  const dialPoint = (clientX: number) => {
+    const rect = dialRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0) return position;
+    return Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
+  };
+  const tuneTo = (from: number, number: number) => {
+    const next = nearestByNumber(candidates, number);
+    if (!next) {
+      setScanning(false);
+      return;
+    }
+    setScanning(true);
+    void runScan(from, next);
+  };
+  const onDialPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (scanning) return;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    const p = dialPoint(event.clientX);
+    dragRef.current = p;
+    setScanning(true);
+    moveNeedle(p);
+  };
+  const onDialPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragRef.current === null) return;
+    const p = dialPoint(event.clientX);
+    dragRef.current = p;
+    moveNeedle(p);
+  };
+  const onDialPointerUp = () => {
+    const p = dragRef.current;
+    if (p === null) return;
+    dragRef.current = null;
+    tuneTo(p, numberAt(p, max));
+  };
+  const onDialKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (scanning || shown?.number == null) return;
+    const current = shown.number;
+    const numbers = candidates.flatMap((e) => (e.number == null ? [] : [e.number]));
+    const step = (dir: 1 | -1, size = 1) => {
+      const sorted = numbers.filter((n) => (dir > 0 ? n > current : n < current)).sort((a, b) => dir * (a - b));
+      return sorted[Math.min(size, sorted.length) - 1];
+    };
+    const keys: Record<string, () => number | undefined> = {
+      ArrowRight: () => step(1),
+      ArrowUp: () => step(1),
+      ArrowLeft: () => step(-1),
+      ArrowDown: () => step(-1),
+      PageUp: () => step(1, 10),
+      PageDown: () => step(-1, 10),
+      Home: () => Math.min(...numbers),
+      End: () => Math.max(...numbers),
+    };
+    const key = keys[event.key];
+    if (!key) return;
+    event.preventDefault();
+    const target = key();
+    if (target === undefined || target === current) return;
+    tuneTo(position, target);
   };
 
   if (candidates.length === 0) {
@@ -221,7 +304,24 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
         >
           <ChevronLeftIcon width={20} height={20} />
         </button>
-        <div className="min-w-0 flex-1">
+        {/* Drag or tap to tune by hand; a slider for keyboard and screen readers. */}
+        <div
+          ref={dialRef}
+          role="slider"
+          tabIndex={0}
+          aria-label="Folge einstellen"
+          aria-valuemin={1}
+          aria-valuemax={max}
+          aria-valuenow={shown?.number ?? undefined}
+          aria-valuetext={shown ? announce(shown) : undefined}
+          aria-disabled={scanning || undefined}
+          onPointerDown={onDialPointerDown}
+          onPointerMove={onDialPointerMove}
+          onPointerUp={onDialPointerUp}
+          onPointerCancel={onDialPointerUp}
+          onKeyDown={onDialKeyDown}
+          className="-my-2 min-w-0 flex-1 cursor-grab touch-none rounded-md py-2 select-none focus-visible:outline-offset-4 active:cursor-grabbing"
+        >
           <Dial max={max} position={position} needleRef={needleRef} />
         </div>
         <button

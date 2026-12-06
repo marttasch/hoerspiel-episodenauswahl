@@ -9,6 +9,24 @@ export function numberAt(p: number, max: number): number {
   return Math.round(1 + p * (Math.max(max, 1) - 1));
 }
 
+/**
+ * Episode closest to `number` among those with a number (ties: the lower
+ * one). Used when the dial is dragged onto a gap in the numbering.
+ */
+export function nearestByNumber<T extends { number: number | null }>(
+  episodes: readonly T[],
+  number: number,
+): T | undefined {
+  let best: T | undefined;
+  for (const e of episodes) {
+    if (e.number == null) continue;
+    const d = Math.abs(e.number - number);
+    const bestD = best ? Math.abs(best.number! - number) : Infinity;
+    if (d < bestD || (d === bestD && e.number < best!.number!)) best = e;
+  }
+  return best;
+}
+
 type Ease = 'linear' | 'easeIn' | 'easeOut' | 'easeInOut';
 
 export interface ScanPath {

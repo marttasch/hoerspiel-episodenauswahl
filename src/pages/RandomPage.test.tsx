@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { animate } from 'motion/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
@@ -187,6 +187,39 @@ describe('RandomPage', () => {
     expect(animateMock).toHaveBeenCalledTimes(1);
     // Nothing older left.
     expect(screen.getByRole('button', { name: 'Vorherige Folge' })).toBeDisabled();
+  });
+
+  it('tunes to the neighbouring episode with the arrow keys on the dial slider', async () => {
+    const user = userEvent.setup();
+    useAppStore.getState().setPicked('ddf', 'ddf-047');
+    renderAt('/ddf');
+    await findEpisodeHeading(47, '… und der giftige Gockel');
+
+    const slider = screen.getByRole('slider', { name: 'Folge einstellen' });
+    expect(slider).toHaveAttribute('aria-valuenow', '47');
+    slider.focus();
+    await user.keyboard('{ArrowRight}');
+    await findEpisodeHeading(48);
+    expect(pickedId()).toBe('ddf-048');
+    expect(useAppStore.getState().pickHistory.ddf).toEqual(['ddf-047', 'ddf-048']);
+    await user.keyboard('{ArrowLeft}');
+    await findEpisodeHeading(47);
+  });
+
+  it('tunes by dragging the dial and settles on the nearest episode', async () => {
+    useAppStore.getState().setPicked('ddf', 'ddf-047');
+    renderAt('/ddf');
+    await findEpisodeHeading(47, '… und der giftige Gockel');
+
+    const slider = screen.getByRole('slider', { name: 'Folge einstellen' });
+    const max = Number(slider.getAttribute('aria-valuemax'));
+    vi.spyOn(slider, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, max - 1, 20));
+    // 1px per episode: x = 81 is Folge 82, which is missing in the data → 81 (lower on a tie).
+    fireEvent.pointerDown(slider, { clientX: 10, pointerId: 1 });
+    fireEvent.pointerMove(slider, { clientX: 81, pointerId: 1 });
+    fireEvent.pointerUp(slider, { pointerId: 1 });
+    await findEpisodeHeading(81);
+    expect(pickedId()).toBe('ddf-081');
   });
 
   it('avoids the last picks of the series', async () => {
