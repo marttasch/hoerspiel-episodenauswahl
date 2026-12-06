@@ -2,10 +2,16 @@
 
 import re
 import time
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
 
 HEADERS = {"User-Agent": "hoerspiel-episodenauswahl-scraper"}
+# Smart link pages (*.lnk.to) only list the services for browser user agents.
+BROWSER_HEADERS = {**HEADERS, "User-Agent": "Mozilla/5.0 (compatible; hoerspiel-episodenauswahl-scraper)"}
+# Query parameters a link needs; everything else (tracking, affiliate tags
+# such as Amazon's `tag=`, Spotify's `si=`) is dropped.
+KEEP_PARAMS = {"list"}
 
 # Keys of Episode.links, matched against link URLs (first match wins).
 LINK_PATTERNS = {
@@ -41,6 +47,20 @@ def collect_links(hrefs):
         if key and key not in links:
             links[key] = href
     return dict(sorted(links.items()))
+
+
+def clean_link(href):
+    """Link without tracking/affiliate query parameters."""
+    parts = urlsplit(href)
+    query = urlencode([(k, v) for k, v in parse_qsl(parts.query) if k in KEEP_PARAMS])
+    return urlunsplit(parts._replace(query=query, fragment=""))
+
+
+def resolve_smartlink(session, url, delay):
+    """Platform → link from a smart link page (*.lnk.to). The services are
+    partly in attributes/scripts, so the whole HTML is searched for URLs."""
+    page = fetch(session, url, delay, BROWSER_HEADERS)
+    return {k: clean_link(v) for k, v in collect_links(re.findall(r"https://[^\"'\s<>\\]+", str(page))).items()}
 
 
 def page_count(soup):

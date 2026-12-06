@@ -16,7 +16,7 @@ Each series has a `source` in `config.py`, one module per website layout in
 |---|---|---|
 | `ddf-site` | dreifragezeichen.de, dreifragezeichen-kids.de | everything (list cards + detail page) |
 | `tkkg-site` | tkkg.de | list modals (title, number, description, links/smart link) + detail page (date); smart links (`*.lnk.to`) resolved into per-platform links. Lists only Folge 100+ |
-| `play-europa` | play-europa.de product lists | number, title, description, cover. Detail pages there are broken: no date, age or links |
+| `play-europa` | play-europa.de product lists | list: number, title, description, cover; detail page: "Jetzt anhören" smart link (`EUROPA.lnk.to`) resolved into per-platform links, page used as "Mehr Infos". No date or age there |
 
 `catalog.py` then completes series with a `catalog` entry (Deezer/Apple artist
 ids) from the public Deezer and iTunes APIs: missing dates and links of
@@ -24,6 +24,9 @@ website entries, and numbers the website doesn't list as entries of their own
 (`episode_source: "catalog"`, no description). Website values always win; the
 earliest catalog date is used (later ones are re-releases). Albums matching
 `CATALOG_EXCLUDE_PATTERNS` (film tie-ins, boxes, …) are ignored.
+
+Resolved smart links are cleaned of tracking and affiliate parameters
+(`clean_link` in `sources/common.py`, only `list=` is kept).
 
 ## Setup
 

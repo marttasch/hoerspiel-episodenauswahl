@@ -7,9 +7,7 @@ or a TKKG.lnk.to smart link). The release date is only on the detail page
 
 import re
 
-from .common import HEADERS, collect_links, fetch, page_count, safe, text
-
-BROWSER_HEADERS = {**HEADERS, "User-Agent": "Mozilla/5.0 (compatible; hoerspiel-episodenauswahl-scraper)"}
+from .common import collect_links, fetch, page_count, resolve_smartlink, safe, text
 
 
 def pages(session, cfg, delay):
@@ -63,8 +61,5 @@ def fill_detail(session, entry, cfg, delay):
             entry["episode_date"] = date.group(1)
     smartlink = entry.pop("episode_smartlink", "")
     if smartlink:
-        # The smart link page lists the album on every service (partly in
-        # attributes/scripts, so search the whole HTML for URLs).
-        page = fetch(session, smartlink, delay, BROWSER_HEADERS)
-        resolved = collect_links(re.findall(r"https://[^\"'\s<>\\]+", str(page)))
+        resolved = resolve_smartlink(session, smartlink, delay)
         entry["episode_links"] = dict(sorted({**resolved, **entry["episode_links"]}.items()))
