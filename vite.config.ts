@@ -43,8 +43,8 @@ export default defineConfig({
         injectRegister: false,
         includeAssets: [],
         manifest: {
-          name: 'Hörspiel-Episodenauswahl',
-          short_name: 'Episodenauswahl',
+          name: 'Hörspiel Suchlauf',
+          short_name: 'Suchlauf',
           description: 'Zufällige Folgen und Suche für Hörspielserien',
           lang: 'de',
           start_url: '/',

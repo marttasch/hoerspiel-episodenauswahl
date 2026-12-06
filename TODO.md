@@ -1,4 +1,4 @@
-# TODO – Rebuild Hörspiel-Episodenauswahl
+# TODO – Rebuild Hörspiel Suchlauf (formerly Hörspiel-Episodenauswahl)
 
 Status tracking across sessions. Each phase is done on its own branch off `main` and merged only after approval. Nothing is pushed without asking.
 
@@ -95,6 +95,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `fix/dial-needle-overlap` – the needle layer (full dial width, shifted right) covered the scan button once the needle was past the middle: taps on SUCHLAUF tuned the dial to the last episode. Needle layer is `pointer-events-none` now (user)
 - [x] `feat/hero-size` – `--cover: clamp(132px, 100dvh - 530px, 228px)`: cover grows back up to 228px as long as the description keeps ~150 CSS px (measured 412×640…915)
 - [x] `feat/favorites-bigger` – Favoriten cards: 128px cover, 19px Space Grotesk title, 3-line description, heart in the top-right corner
+- [x] `feat/app-icon-name` – new app icon "Suchlauf" (red retro radio, wide tuning scale + red needle, speaker + knob; picked from 5 concepts + 3 variants, user); app renamed "Hörspiel Suchlauf" (short name "Suchlauf"); localStorage key unchanged
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)
