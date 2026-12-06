@@ -15,12 +15,16 @@ function renderAt(path: string) {
   return router;
 }
 
-/** Text of each favourite row's link, top to bottom. */
+/** Text of each favourite row's link without the decorative description, top to bottom. */
 async function rows() {
   const list = await screen.findByRole('list');
   return within(list)
     .getAllByRole('listitem')
-    .map((item) => within(item).getByRole('link').textContent);
+    .map((item) => {
+      const link = within(item).getByRole('link').cloneNode(true) as HTMLElement;
+      link.querySelectorAll('[aria-hidden="true"]').forEach((el) => el.remove());
+      return link.textContent;
+    });
 }
 
 const favorites = () => selectFavorites('ddf')(useAppStore.getState());
@@ -60,6 +64,8 @@ describe('FavoritesPage', () => {
       'Folge 1 · 1979… und der Super-Papagei',
     ]);
     expect(screen.getByText('2 Folgen')).toBeInTheDocument();
+    // Short description under the title, hidden from the link's name.
+    expect(screen.getByText(/^"Millionen werden sterben!"/)).toHaveAttribute('aria-hidden', 'true');
     expect(within(screen.getByRole('list')).getAllByRole('link')[0]).toHaveAttribute('href', '/ddf/folge/47');
   });
 

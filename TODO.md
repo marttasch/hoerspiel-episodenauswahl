@@ -87,7 +87,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `feat/streaming-icons` – streaming links as icon + label chips (h-9), one horizontally scrollable row, right edge fades while more are hidden; brand glyphs from Simple Icons (CC0, `src/components/icons/platforms.tsx`), Amazon Music (not in Simple Icons) = music note, Hörspielplayer = headphones
 - [x] `feat/random-back` – ‹ button ("Vorherige Folge") left of the dial steps back through the stored picks (store action `stepBackPick`, no version bump); needle sweeps back like a scan
 - [x] `feat/more-info-in-description` – "Mehr Infos" centred below the description (inside the scroll field) on Zufall + Folge; Folge bottom row prev/next only
-- [ ] `feat/favorites-rows` – bigger covers + 2-line description in Favoriten rows
+- [x] `feat/favorites-rows` – 96px covers + 2-line description (aria-hidden, not part of the link name) in Favoriten rows
 - [ ] `feat/list-headers` – Suchen/Favoriten header higher up with the series logo instead of the eyebrow; Serien header height adapted
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
