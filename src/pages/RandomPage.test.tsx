@@ -170,6 +170,25 @@ describe('RandomPage', () => {
     expect(screen.getByRole('button', { name: 'Suchlauf starten' })).toBeEnabled();
   });
 
+  it('steps back to the previous pick with the back button', async () => {
+    const user = userEvent.setup();
+    useAppStore.getState().setPicked('ddf', 'ddf-010');
+    useAppStore.getState().setPicked('ddf', 'ddf-047');
+    renderAt('/ddf');
+    await findEpisodeHeading(47, '… und der giftige Gockel');
+
+    const back = screen.getByRole('button', { name: 'Vorherige Folge' });
+    expect(back).toBeEnabled();
+    await user.click(back);
+    await findEpisodeHeading(10);
+    expect(pickedId()).toBe('ddf-010');
+    expect(useAppStore.getState().pickHistory.ddf).toEqual(['ddf-010']);
+    expect(document.querySelector('[aria-live]')).toHaveTextContent(/^Folge 10: /);
+    expect(animateMock).toHaveBeenCalledTimes(1);
+    // Nothing older left.
+    expect(screen.getByRole('button', { name: 'Vorherige Folge' })).toBeDisabled();
+  });
+
   it('avoids the last picks of the series', async () => {
     const user = userEvent.setup();
     // Always draw the first remaining candidate.

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { animate, motionValue, useReducedMotion } from 'motion/react';
-import { RadioIcon } from '@/components/icons';
+import { ChevronLeftIcon, RadioIcon } from '@/components/icons';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { EpisodesState } from '@/components/EpisodesState';
 import { Description } from '@/components/episode/Description';
@@ -87,16 +87,23 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
     };
   }, []);
 
-  /** Draw a new episode, store it, run the needle there, then reveal it. */
+  /**
+   * Draw a new episode (or, with `back`, return to the previous pick), store
+   * it, run the needle there, then reveal it.
+   */
   const runScan = useCallback(
-    async (from: number) => {
+    async (from: number, back = false) => {
       const state = useAppStore.getState();
-      const next = pickRandomEpisode(episodes, { recent: state.pickHistory[series.id] });
+      const history = state.pickHistory[series.id];
+      const next = back
+        ? randomCandidates(episodes).find((e) => e.id === history?.at(-2))
+        : pickRandomEpisode(episodes, { recent: history });
       if (!next || next.number == null) {
         setScanning(false);
         return;
       }
-      setPicked(series.id, next.id);
+      if (back) state.stepBackPick(series.id);
+      else setPicked(series.id, next.id);
       const to = dialPosition(next.number, max);
       const cover = preloadImage(coverUrl(series, next));
 
@@ -140,6 +147,16 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
     if (scanning) return;
     setScanning(true);
     void runScan(position);
+  };
+
+  // The pick before the current one, if it is still in the data.
+  const previousId = useAppStore((s) => s.pickHistory[series.id]?.at(-2));
+  const canGoBack = !scanning && findCandidate(previousId) !== undefined;
+
+  const goBack = () => {
+    if (!canGoBack) return;
+    setScanning(true);
+    void runScan(position, true);
   };
 
   if (candidates.length === 0) {
@@ -199,7 +216,16 @@ function RandomPick({ series, episodes }: { series: SeriesConfig; episodes: Epis
       {/* Tuner + scan button in one compact row pinned to the bottom of the
           screen, below the episode (laid out like Folge); always fully visible
           above the tab bar. */}
-      <div className="flex shrink-0 items-center gap-4 px-1 pt-2 pb-3">
+      <div className="flex shrink-0 items-center gap-3 px-1 pt-2 pb-3">
+        <button
+          type="button"
+          onClick={goBack}
+          disabled={!canGoBack}
+          aria-label="Vorherige Folge"
+          className="flex size-11 shrink-0 items-center justify-center rounded-md border border-edge bg-glass text-text backdrop-blur-sm transition-[opacity,transform] active:scale-95 disabled:opacity-35"
+        >
+          <ChevronLeftIcon width={20} height={20} />
+        </button>
         <div className="min-w-0 flex-1">
           <Dial max={max} position={position} needleRef={needleRef} />
         </div>
