@@ -29,9 +29,14 @@ export function SeriesPickerPage() {
         const labelId = `gruppe-${group.id}`;
         return (
           <div key={group.id} className="flex flex-col gap-3">
-            <h2 id={labelId} className="label m-0 text-[11px] tracking-[0.2em] text-muted">
-              {group.label}
-            </h2>
+            {/* Group heading: bold label, accent tick, hairline to the edge. */}
+            <div className="flex items-center gap-3 pt-2">
+              <span aria-hidden="true" className="h-5 w-1 shrink-0 rounded-full bg-accent" />
+              <h2 id={labelId} className="label m-0 text-[15px] tracking-[0.18em] text-text">
+                {group.label}
+              </h2>
+              <span aria-hidden="true" className="h-px flex-1 bg-line" />
+            </div>
             <ul aria-labelledby={labelId} className="m-0 flex list-none flex-col gap-4 p-0">
               {members.map((series) => (
                 <li key={series.id}>
