@@ -11,8 +11,8 @@ export interface Episode {
   number: number | null;
   type: EpisodeType;
   title: string;
-  /** ISO date `YYYY-MM-DD`. */
-  date: string;
+  /** ISO date `YYYY-MM-DD`; `null` when unknown (no source had it). */
+  date: string | null;
   age: number | null;
   description: string;
   /** Relative to the series folder, e.g. `covers/ddf-047.webp`. */

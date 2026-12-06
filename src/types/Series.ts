@@ -1,11 +1,16 @@
 import type { StreamingPlatform } from './Episode';
 
+/** Section on the Serien screen: `klassiker` (all ages, also adults) or `kids`. */
+export type SeriesGroup = 'klassiker' | 'kids';
+
 export interface SeriesConfig {
   /** URL segment and data folder name, e.g. `ddf`. */
   id: string;
   /** Full display name, e.g. "Die drei ???". */
   name: string;
   shortName: string;
+  /** Section on the Serien screen. */
+  group: SeriesGroup;
   /** Signature glyph shown big in the background (phase 4). */
   symbol: string;
   /** Accent colour per resolved theme. White text is used on accent fills. */

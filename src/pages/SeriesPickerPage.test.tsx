@@ -40,11 +40,18 @@ describe('SeriesPickerPage', () => {
   it('marks the current series as active', () => {
     useAppStore.getState().setCurrentSeries('ddf-kids');
     renderAt('/serien');
-    const list = screen.getByRole('list');
-    const links = within(list).getAllByRole('link', { current: true });
+    const links = screen.getAllByRole('link', { current: true });
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveAttribute('href', '/ddf-kids');
     expect(within(links[0]).getByText('Aktiv')).toBeInTheDocument();
+  });
+
+  it('groups the series into Klassiker and Kids', () => {
+    renderAt('/serien');
+    const klassiker = screen.getByRole('list', { name: 'Klassiker' });
+    const kids = screen.getByRole('list', { name: 'Kids' });
+    expect(within(klassiker).getByRole('link', { name: /^Die drei \?\?\?(?! Kids)/ })).toHaveAttribute('href', '/ddf');
+    expect(within(kids).getByRole('link', { name: /Die drei \?\?\? Kids/ })).toHaveAttribute('href', '/ddf-kids');
   });
 
   it('switches the theme setting', async () => {

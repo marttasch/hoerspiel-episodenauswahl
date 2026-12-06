@@ -48,7 +48,9 @@ def validate(series_id):
                 errors.append(f"{e['id']}: number {e['number']} also used by {numbers[e['number']]}")
             else:
                 numbers[e["number"]] = e["id"]
-        if not e["date"] or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", e["date"]):
+        if e["date"] is None:
+            warnings.append(f"{e['id']}: no date")
+        elif not re.fullmatch(r"\d{4}-\d{2}-\d{2}", e["date"]):
             errors.append(f"{e['id']}: bad date {e['date']!r}")
         if not e["cover"]:
             errors.append(f"{e['id']}: no cover")

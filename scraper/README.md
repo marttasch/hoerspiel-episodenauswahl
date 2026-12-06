@@ -54,6 +54,7 @@ the publisher's CDN (`--no-download` disables downloading).
 - `id` is stable: `<series>-<number>` for regular episodes, `<series>-<type>-<title-slug>` otherwise.
 - `type`: `regular`, `special` or `box`. Only `regular` episodes are picked at random by default.
 - `number` is `null` for specials and boxes.
+- `date` is `null` when no source has it (validate warns); the app then sorts it as newest and shows no year.
 - `cover` is relative to the series folder.
 
 ## Adding a series

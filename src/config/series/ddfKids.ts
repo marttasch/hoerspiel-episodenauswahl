@@ -7,6 +7,7 @@ export const ddfKids: SeriesConfig = {
   id: 'ddf-kids',
   name: 'Die drei ??? Kids',
   shortName: 'Kids',
+  group: 'kids',
   symbol: '???',
   accent: { dark: '#0A6FC2', light: '#0A6FC2' },
   logo: { onDark: `${base}logo-on-dark.png`, onLight: `${base}logo-on-light.png` },
