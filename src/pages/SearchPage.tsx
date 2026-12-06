@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router';
 import { CloseIcon, SearchIcon, SortIcon } from '@/components/icons';
 import { EpisodesState } from '@/components/EpisodesState';
 import { PageHeading } from '@/components/PageHeading';
+import { SeriesLogo } from '@/components/SeriesLogo';
 import { EpisodeGrid } from '@/components/search/EpisodeGrid';
 import { SegmentedControl, SegmentedControlItem } from '@/components/ui/segmented-control';
 import {
@@ -111,7 +112,7 @@ function SearchView({ series }: { series: SeriesConfig }) {
           stuck ? 'border-line' : 'border-transparent',
         )}
       >
-        <PageHeading eyebrow={series.name}>Suchen</PageHeading>
+        <PageHeading eyebrow={<SeriesLogo series={series} />}>Suchen</PageHeading>
         <form role="search" onSubmit={submit} className="relative">
           <SearchIcon
             width={18}

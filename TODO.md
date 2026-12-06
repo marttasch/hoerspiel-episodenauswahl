@@ -88,7 +88,7 @@ Design canvas (private): https://claude.ai/artifact/SXwWJr9Q8w4wsBxs8xHVGv
 - [x] `feat/random-back` – ‹ button ("Vorherige Folge") left of the dial steps back through the stored picks (store action `stepBackPick`, no version bump); needle sweeps back like a scan
 - [x] `feat/more-info-in-description` – "Mehr Infos" centred below the description (inside the scroll field) on Zufall + Folge; Folge bottom row prev/next only
 - [x] `feat/favorites-rows` – 96px covers + 2-line description (aria-hidden, not part of the link name) in Favoriten rows
-- [ ] `feat/list-headers` – Suchen/Favoriten header higher up with the series logo instead of the eyebrow; Serien header height adapted
+- [x] `feat/list-headers` – `--page-top` = just below the status bar on every page; `PageHeading` has a 48px top row (level with the Zufall/Folge logo row) holding the series logo (`SeriesLogo`) on Suchen/Favoriten or the text eyebrow on Serien/404; heading 34px
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
 - [ ] Runtime cache for covers (offline)

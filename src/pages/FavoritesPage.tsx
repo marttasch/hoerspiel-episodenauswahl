@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { EpisodesState } from '@/components/EpisodesState';
 import { HeartIcon } from '@/components/icons';
 import { PageHeading } from '@/components/PageHeading';
+import { SeriesLogo } from '@/components/SeriesLogo';
 import { episodePath } from '@/data/episodeRoutes';
 import { useRouteSeries } from '@/hooks';
 import { displayTitle, episodeLabel } from '@/lib/format';
@@ -19,7 +20,7 @@ export function FavoritesPage() {
   const series = useRouteSeries();
   return (
     <section className="flex flex-col gap-5">
-      <PageHeading eyebrow={series.name}>Favoriten</PageHeading>
+      <PageHeading eyebrow={<SeriesLogo series={series} />}>Favoriten</PageHeading>
       <EpisodesState seriesId={series.id}>
         {/* Keyed per series: a pending undo never carries over. */}
         {(episodes) => <FavoritesList key={series.id} series={series} episodes={episodes} />}
