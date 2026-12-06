@@ -20,11 +20,12 @@ export function SeriesLogo({ series, className }: { series: SeriesConfig; classN
 }
 
 function Wordmark({ series, className }: { series: SeriesConfig; className?: string }) {
-  const at = series.name.toLowerCase().indexOf(series.symbol.toLowerCase());
+  const highlight = series.wordmarkHighlight ?? series.symbol;
+  const at = series.name.toLowerCase().indexOf(highlight.toLowerCase());
   const parts =
     at < 0
       ? [series.name]
-      : [series.name.slice(0, at), series.name.slice(at, at + series.symbol.length), series.name.slice(at + series.symbol.length)];
+      : [series.name.slice(0, at), series.name.slice(at, at + highlight.length), series.name.slice(at + highlight.length)];
   return (
     <span
       role="img"

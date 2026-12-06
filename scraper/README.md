@@ -29,7 +29,9 @@ website entries, and numbers the website doesn't list as entries of their own
 earliest catalog date is used (later ones are re-releases). Albums matching
 `CATALOG_EXCLUDE_PATTERNS` (film tie-ins, boxes, …) are ignored for number
 matching. Entries still without a date (specials, Adventskalender) get the
-earliest date of a catalog album whose title contains theirs. Catalog-only
+earliest date of a catalog album whose title contains theirs. Website numbers
+missing from the artist lists (Apple's lookup returns at most 200 albums) are
+searched on Apple by title. Catalog-only
 numbers more than 3 above the website's highest, and ones not released yet
 (pre-orders), are not added.
 
@@ -127,4 +129,29 @@ entry replaces a scraped regular episode with the same number.
 ]
 ```
 
-Known gaps (2026-12-06): DDF Folge 82; Kids Folgen 54 and 84; TKKG Folgen 19, 20 and 37 (not released again in the Retro-Archiv).
+## Known gaps
+
+As of 2026-12-06. Most are gaps in the sources themselves; check again after a
+re-scrape and add manual entries where a source turns up.
+
+| Series | Gap | Why |
+|---|---|---|
+| Die drei ??? | Folge 82 missing | not listed on dreifragezeichen.de |
+| Die drei ??? | one description starts with "Inhalt:" | fixed by build.py, applies at the next DDF build |
+| Die drei ??? Kids | Folgen 54 and 84 missing | not listed on dreifragezeichen-kids.de |
+| TKKG | Folgen 19, 20, 37 missing | not re-released in the Retro-Archiv, on no service |
+| TKKG | Folgen 222, 223, 234: no description | not on tkkg.de, added from the catalog |
+| TKKG | Folge 244 missing | pre-order (release 22.01.2027), added automatically once released |
+| TKKG | Folgen 14, 96: only Apple + Deezer | their play-europa detail pages are gone (404), no smart link |
+| TKKG | Folgen 164, 208: tkkg.de detail page loops | date filled from the catalog |
+| Die drei !!! | Folgen 82, 84, 85, 87, 89: no description | not on play-europa, added from the catalog |
+| Die drei !!! | no Spotify for Folgen 48, 50, 79 (+ the catalog ones) | not in Europa's smart link |
+| Die drei !!! | "Die Pony-Verschwörung" (special): no date | on no service |
+| Die drei !!! | Adventskalender "Die Marzipan-Mission" (2021) and "Geheimnisse zur Weihnachtszeit" (2022) missing | on Deezer/Apple but not on play-europa (catalog adds numbered albums only) |
+| Die drei !!! | Adventskalender "Das Weihnachtsrätsel" (website: 2017) dated 2016 | both services list 04.11.2016 |
+| Fünf Freunde | Folge 10 "im Nebel": no date | on no service |
+| Fünf Freunde | Folgen 49, 51, 81, 136, 151, 153 and the 3er-Box: no description | not on play-europa or without text there |
+| Fünf Freunde | no Spotify for Folgen 51, 81, 136, 151, 153, 160 | not in Europa's smart link / catalog-only |
+| Hedda Hex | no Spotify for Folge 5 | smart link only points to the artist |
+| Hedda Hex | Folgen 21, 27: only Apple + Deezer | no "Jetzt anhören" smart link on play-europa |
+| Wickie | not added yet | play-europa mixes the classic and the new series (numbers 1–15 twice) |

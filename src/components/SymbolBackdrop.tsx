@@ -18,7 +18,8 @@ const accentStyles = [
  * with the accent colour. Positioned against the app column and clipped to it.
  */
 export function SymbolBackdrop({ symbol, colors }: { symbol: string; colors?: 'logo' }) {
-  const glyphStyles = colors === 'logo' ? logoStyles : accentStyles;
+  // A single glyph (e.g. Fünf Freunde's "5") is filled, not just outlined.
+  const glyphStyles = colors === 'logo' ? logoStyles : symbol.length === 1 ? [accentStyles[1]] : accentStyles;
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden select-none">
       <div className="absolute top-[70px] -right-[70px] flex font-display text-[330px] leading-[0.8] font-bold tracking-[-0.06em]">

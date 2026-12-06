@@ -69,6 +69,6 @@ def fill_detail(session, entry, cfg, delay):
         # Some teasers link to a deleted page: "Mehr Infos" opens the series page.
         entry["episode_Pagelink"] = cfg.get("page_url", "")
         raise
-    smartlink = next((a["href"] for a in page.find_all("a", href=True) if ".lnk.to/" in a["href"].lower()), "")
+    smartlink = next((a["href"].strip() for a in page.find_all("a", href=True) if ".lnk.to/" in a["href"].lower()), "")
     if smartlink:
         entry["episode_links"] = dict(sorted({**resolve_smartlink(session, smartlink, delay), **entry["episode_links"]}.items()))

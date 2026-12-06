@@ -97,7 +97,7 @@ EXCLUDE_TITLE_PATTERNS = [
     r"kopfhörer[- ]hörspiel",
     r"\bliest\b",  # readings, e.g. "Uve Teschner liest ..."
     r"planetarium",
-    r"hörspiel zum kino-?film",
+    r"hörspiel zum (kino-?)?film",
     r"\(ep\)$",  # music EPs, e.g. Die drei !!! "California (EP)"
 ]
 EXCLUDE_DESCRIPTION_PATTERNS = [r"hörspiel zum (\w+ )*(drei \?\?\? )?kino-?film"]

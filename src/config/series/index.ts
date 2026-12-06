@@ -1,12 +1,13 @@
 import type { SeriesConfig, SeriesGroup } from '@/types';
 import { ddf } from './ddf';
 import { ddfKids } from './ddfKids';
+import { fuenfFreunde } from './fuenfFreunde';
 import { heddaHex } from './heddaHex';
 import { tkkg } from './tkkg';
 import { dreiAusrufezeichen } from './dreiAusrufezeichen';
 
 /** All series in display order. Add new series here. */
-export const seriesList: readonly SeriesConfig[] = [ddf, tkkg, dreiAusrufezeichen, ddfKids, heddaHex];
+export const seriesList: readonly SeriesConfig[] = [ddf, tkkg, dreiAusrufezeichen, fuenfFreunde, ddfKids, heddaHex];
 
 /** Sections of the Serien screen, in display order. */
 export const seriesGroups: readonly { id: SeriesGroup; label: string }[] = [

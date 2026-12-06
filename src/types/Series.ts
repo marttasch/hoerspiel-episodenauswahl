@@ -25,6 +25,8 @@ export interface SeriesConfig {
    * "???" of the DDF logos; default = outlines with the accent colour filled.
    */
   symbolColors?: 'logo';
+  /** Part of the name shown in accent in the wordmark (series without logo); default `symbol`. */
+  wordmarkHighlight?: string;
   /** URL of `episodes.json`. */
   dataUrl: string;
   /** Base URL that `Episode.cover` is relative to (ends with `/`). */
