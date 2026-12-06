@@ -64,11 +64,10 @@ function EpisodeDetails({
     <>
       {/* Same background as Zufall: the series symbol, against the app column. */}
       <SymbolBackdrop symbol={series.symbol} />
-      {/* Pinned to the top and filling <main>: the header sits right below the
-          status bar (cancels <main>'s top padding), the description gets the
-          remaining height and scrolls inside, the nav row sits on the tab bar
-          (cancels <main>'s bottom padding). */}
-      <article className="relative -mt-(--page-top) -mb-6 flex min-h-0 flex-1 flex-col overflow-hidden pt-[max(0.5rem,env(safe-area-inset-top))]">
+      {/* Filling <main>: the header sits right below the status bar, the
+          description gets the remaining height and scrolls inside, the nav row
+          sits on the tab bar (cancels <main>'s bottom padding). */}
+      <article className="relative -mb-6 flex min-h-0 flex-1 flex-col overflow-hidden">
         <div className="relative flex h-12 shrink-0 items-center gap-2">
           <button type="button" onClick={back} aria-label="Zurück" className={glassButton}>
             <ChevronLeftIcon width={22} height={22} />

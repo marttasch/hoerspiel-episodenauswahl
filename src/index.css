@@ -31,8 +31,9 @@
   --accent-tint: color-mix(in srgb, var(--accent) 13%, transparent);
   --grain-opacity: 0.45;
   --radius: 4px;
-  /* Layout: top padding of <main> and height of the bottom tab bar (pt-2 + h-13 + pb + 1px border). */
-  --page-top: max(3.5rem, env(safe-area-inset-top));
+  /* Layout: top padding of <main> (just below the status bar, same on every page)
+     and height of the bottom tab bar (pt-2 + h-13 + pb + 1px border). */
+  --page-top: max(0.5rem, env(safe-area-inset-top));
   --tabbar-h: calc(3.75rem + 1px + max(0.5rem, env(safe-area-inset-bottom)));
   /* Zufall/Folge: cover edge, 188px from ~870px viewport height, shrinking to
      132px on short screens so the description keeps room; the giant number scales along. */

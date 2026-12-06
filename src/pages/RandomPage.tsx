@@ -8,11 +8,12 @@ import { EpisodeHero } from '@/components/episode/EpisodeHero';
 import { ShareButton } from '@/components/episode/ShareButton';
 import { Dial } from '@/components/random/Dial';
 import { dialPosition, numberAt, preloadImage, scanPath } from '@/components/random/scan';
+import { SeriesLogo } from '@/components/SeriesLogo';
 import { SymbolBackdrop } from '@/components/SymbolBackdrop';
 import { StreamingLinks } from '@/components/StreamingLinks';
 import { episodePath } from '@/data/episodeRoutes';
 import { pickRandomEpisode, randomCandidates } from '@/data/random';
-import { useResolvedTheme, useRouteSeries } from '@/hooks';
+import { useRouteSeries } from '@/hooks';
 import { displayTitle, formatDate } from '@/lib/format';
 import { useAppStore } from '@/store/useAppStore';
 import type { Episode, SeriesConfig } from '@/types';
@@ -21,21 +22,15 @@ import type { Episode, SeriesConfig } from '@/types';
 /** Zufall: random pick with the radio dial ("Suchlauf"). */
 export function RandomPage() {
   const series = useRouteSeries();
-  const resolved = useResolvedTheme();
 
   return (
     <>
       <SymbolBackdrop symbol={series.symbol} />
-      {/* Pinned to the top like Folge and filling <main> exactly: the header sits
-          right below the status bar (cancels <main>'s top padding), the page
-          never scrolls, only the description does. */}
-      <section className="relative -mt-(--page-top) -mb-6 flex min-h-0 flex-1 flex-col overflow-hidden pt-[max(0.5rem,env(safe-area-inset-top))]">
+      {/* Fills <main> exactly (cancels its bottom padding): the header sits right
+          below the status bar, the page never scrolls, only the description does. */}
+      <section className="relative -mb-6 flex min-h-0 flex-1 flex-col overflow-hidden">
         <div className="flex h-12 shrink-0 items-center">
-          <img
-            src={resolved === 'dark' ? series.logo.onDark : series.logo.onLight}
-            alt={series.name}
-            className="h-auto max-h-11 w-auto max-w-[180px]"
-          />
+          <SeriesLogo series={series} />
         </div>
         <EpisodesState seriesId={series.id}>
           {/* Keyed per series: switching series never carries a pick or scan over. */}
