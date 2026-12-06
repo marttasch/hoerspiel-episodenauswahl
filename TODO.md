@@ -4,6 +4,19 @@ Status tracking across sessions. Each phase is done on its own branch off `main`
 
 Rollback point: tag `legacy-v1` (the app before the rebuild).
 
+## ▶ Next session (handover 2026-12-06)
+
+State: `main` = live site with 6 series (DDF, TKKG, Die drei !!!, Fünf Freunde, DDF Kids, Hedda Hex), pushed and deployed. Branch `chore/todo-more-series` (TODO updates only) is not merged yet: ask, then merge `--no-ff`.
+
+Open, in suggested order:
+1. **Minions & Gru** (Phase 4c): 7 film Hörspiele, manual entries + Deezer/Apple catalog, descriptions = short film summaries. Details below. Propose accent/symbol/logo with screenshots.
+2. **Wickie** (Phase 4c): classic series only; play-europa mixes classic and new (numbers 1–15 twice), catalog has 15.
+3. Optional checks: the filled "5" backdrop of Fünf Freunde (user may want an outline); rebuild DDF once to strip its one leading "Inhalt:" (`build.py --series ddf`).
+4. Data gaps of all series: `scraper/README.md` → "Known gaps".
+5. Ideas noted earlier: Phase 5 (PWA & polish), "Later".
+
+Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests in a row → use `--delay 1.0`; full scrapes go to a scratch folder (`--out`), then `catalog.py --raw`, copy into `scraper/raw/`, `build.py`, `validate.py`. Screenshots: headless Chromium (playwright-core) against the LAN dev server (`npx vite --host 0.0.0.0 --port 3001`).
+
 ## Phase 0 – Setup (`chore/project-setup`)
 - [x] Tag current main as `legacy-v1`
 - [x] Add TODO.md (this file)
@@ -109,6 +122,10 @@ Sources: own series site where usable (tkkg.de), else play-europa.de product lis
 - [x] `feat/series-drei-ausrufezeichen` – Die drei !!! (Klassiker, 100 regular + 12 specials; logo cut from play-europa's header, `logos.py` threshold per source; accent purple `#9D6FD6` dark / `#582885` light; symbol !!!). Year-numbered Adventskalender = specials, Kinofilm (500) and "California (EP)" excluded; catalog finds dates of specials by title; 82, 84, 85, 87, 89 from the catalog (not on play-europa, no description)
 - [x] `feat/series-fuenf-freunde` – Fünf Freunde (Klassiker, 173 regular + 1 special + 1 box; wordmark with "Fünf" in accent via `wordmarkHighlight`; accent lime `#9CCB2C` dark / green `#3D7A16` light; symbol 5, a single glyph is filled). Catalog searches Apple by title for numbers the capped artist lookup misses (Folge 8); "Hörspiel zum Film" excluded; smart link hrefs trimmed; build strips a leading "Inhalt" from descriptions. Gaps: Folge 10 without date; 49, 51, 81, 136, 151, 153 without description
 - [ ] One branch per remaining series: Wickie (data, covers, logos, config: accent, symbol, group)
+- [ ] More series (requested 2026-12-06, researched the same day):
+  - [ ] "Minions & Gru": the 7 Original-Hörspiele zum Kinofilm in release order: Ich – Einfach unverbesserlich 1–4 (2010, 2013, 2017, 2024), Minions (2015), Minions 2 (2022), Minions & Monster (2026). Not a Europa series, no website with an episode list: entries by hand in `scraper/manual/`, dates/links/covers from Deezer + Apple (artists "Minions", "Ich - Einfach unverbesserlich"; filter "Original-Hörspiel zum Kinofilm"), description = a short summary of the film's premise written by hand, nothing invented beyond the film's known plot (decision 2026-12-06; no source has texts). Group probably Kids
+  - School of Talents: dropped (decision 2026-12-06) – an audiobook (one reader, Hörbuch Hamburg), not a Hörspiel
+  - Ghostsitter: dropped (decision 2026-12-06) – Audible Original, Folgen 1–18 only on Audible
 - Known data gaps of all series: `scraper/README.md` → "Known gaps"
 
 ## Phase 5 – PWA & polish (`feat/pwa`)
