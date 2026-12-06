@@ -212,7 +212,8 @@ def build(series_id, download):
             "title": title,
             "date": iso_date(raw.get("episode_date")),
             "age": int(age) if age.isdigit() else None,
-            "description": " ".join((raw.get("episode_description") or "").split()),
+            # Some sites start the text with their "Inhalt" heading.
+            "description": re.sub(r"^Inhalt:?\s+", "", " ".join((raw.get("episode_description") or "").split())),
             "cover": cover_rel,
             "links": raw.get("episode_links", {}),
             "pageLink": raw.get("episode_Pagelink"),

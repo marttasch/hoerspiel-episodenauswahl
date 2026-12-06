@@ -77,17 +77,27 @@ def apple_albums(session, artist_id):
     results = session.get("https://itunes.apple.com/lookup", params=params, headers=HEADERS, timeout=30).json()["results"]
     albums = [r for r in results if r.get("wrapperType") == "collection"]
     if len(albums) >= APPLE_LIMIT:
-        print(f"  apple artist {artist_id}: {len(albums)} albums, list may be cut off", file=sys.stderr)
-    return [
-        {
-            "title": r["collectionName"],
-            "date": (r.get("releaseDate") or "")[:10] or None,
-            "link": r["collectionViewUrl"].split("?")[0],
-            "cover": (r.get("artworkUrl100") or "").replace("100x100bb", "600x600bb") or None,
-            "service": "apple",
-        }
-        for r in albums
-    ]
+        print(f"  apple artist {artist_id}: {len(albums)} albums, list may be cut off (missing numbers are searched)", file=sys.stderr)
+    return [apple_album(r) for r in albums]
+
+
+def apple_album(r):
+    return {
+        "title": r["collectionName"],
+        "date": (r.get("releaseDate") or "")[:10] or None,
+        "link": r["collectionViewUrl"].split("?")[0],
+        "cover": (r.get("artworkUrl100") or "").replace("100x100bb", "600x600bb") or None,
+        "service": "apple",
+    }
+
+
+def apple_search(session, term, artist_ids):
+    """Albums of the given artists found by an iTunes search (for albums the
+    capped artist lookup leaves out)."""
+    params = {"term": term, "entity": "album", "country": "de", "limit": 25}
+    results = session.get("https://itunes.apple.com/search", params=params, headers=HEADERS, timeout=30).json()["results"]
+    time.sleep(0.5)
+    return [apple_album(r) for r in results if r.get("artistId") in artist_ids]
 
 
 def normalize(title):
@@ -104,18 +114,24 @@ def build_catalog(session, cfg):
     for fetch_albums, artist_id in sources:
         for album in fetch_albums(session, artist_id):
             albums.append(album)
-            parsed = parse_album(album["title"], cfg["title_prefixes"])
-            if not parsed:
-                continue
-            number, title = parsed
-            entry = catalog.setdefault(number, {"title": title, "date": None, "links": {}, "cover": None})
-            entry["links"].setdefault(album["service"], album["link"])
-            if album["date"] and (entry["date"] is None or album["date"] < entry["date"]):
-                entry["date"] = album["date"]
-            # Prefer Apple's cover (600 px, same artwork as the CD); Deezer's as fallback.
-            if album["cover"] and (entry["cover"] is None or album["service"] == "apple"):
-                entry["cover"] = album["cover"]
+            add_album(catalog, album, cfg)
     return catalog, albums
+
+
+def add_album(catalog, album, cfg):
+    """Add a numbered album to the catalog (number → title, date, links, cover)."""
+    parsed = parse_album(album["title"], cfg["title_prefixes"])
+    if not parsed:
+        return None
+    number, title = parsed
+    entry = catalog.setdefault(number, {"title": title, "date": None, "links": {}, "cover": None})
+    entry["links"].setdefault(album["service"], album["link"])
+    if album["date"] and (entry["date"] is None or album["date"] < entry["date"]):
+        entry["date"] = album["date"]
+    # Prefer Apple's cover (600 px, same artwork as the CD); Deezer's as fallback.
+    if album["cover"] and (entry["cover"] is None or album["service"] == "apple"):
+        entry["cover"] = album["cover"]
+    return number
 
 
 def date_by_title(title, albums):
@@ -142,7 +158,18 @@ def enrich(series_id, raw_dir):
         raw = json.load(f)
     site = [e for e in raw if e.get("episode_source") != "catalog"]
 
-    catalog, albums = build_catalog(requests.Session(), cfg)
+    session = requests.Session()
+    catalog, albums = build_catalog(session, cfg)
+    # Website numbers the artist lists don't have (Apple's lookup is capped at
+    # 200 albums): search Apple by title.
+    apple_ids = cfg["catalog"].get("apple", [])
+    for e in site:
+        number = e.get("episode_number") or ""
+        if apple_ids and number.isdigit() and int(number) not in catalog:
+            title = strip_prefixes(e["episode_title"], cfg["title_prefixes"])
+            for album in apple_search(session, f"{cfg['name']} {title}", apple_ids):
+                if add_album(catalog, album, cfg) == int(number):
+                    print(f"[{series_id}] found by search: Folge {number} {album['title']}")
     print(f"[{series_id}] catalog: {len(catalog)} numbered albums")
 
     site_numbers, dated, linked = set(), 0, 0

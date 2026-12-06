@@ -29,7 +29,9 @@ website entries, and numbers the website doesn't list as entries of their own
 earliest catalog date is used (later ones are re-releases). Albums matching
 `CATALOG_EXCLUDE_PATTERNS` (film tie-ins, boxes, …) are ignored for number
 matching. Entries still without a date (specials, Adventskalender) get the
-earliest date of a catalog album whose title contains theirs. Catalog-only
+earliest date of a catalog album whose title contains theirs. Website numbers
+missing from the artist lists (Apple's lookup returns at most 200 albums) are
+searched on Apple by title. Catalog-only
 numbers more than 3 above the website's highest, and ones not released yet
 (pre-orders), are not added.
 
