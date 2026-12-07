@@ -150,8 +150,11 @@ the Deezer/Apple APIs and the label pages instead of `catalog.py`.
 Manual entries can also replace scraped episodes whose data is unusable: Wickie's
 15 classics are listed on play-europa but without date or description (and the
 catalog dates are 2015 re-releases), so `manual/wickie.json` replaces all 15 with
-hand-researched fontana years and summaries; titles, links, covers and "Mehr
-Infos" pages were copied from the 2026-12 scrape.
+hand-written summaries; titles, links, covers and "Mehr
+Infos" pages were copied from the 2026-12 scrape. All 15 carry `date: null`
+(decision 2026-12-07): the fontana LP years of Folgen 1–6 were dropped again —
+a year-only fact would have shown up as a made-up "01.01.1974" in the Folge
+meta line.
 
 ## Known gaps
 
@@ -178,7 +181,7 @@ re-scrape and add manual entries where a source turns up.
 | Fünf Freunde | no Spotify for Folgen 51, 81, 136, 151, 153, 160 | not in Europa's smart link / catalog-only |
 | Hedda Hex | no Spotify for Folge 5 | smart link only points to the artist |
 | Hedda Hex | Folgen 21, 27: only Apple + Deezer | no "Jetzt anhören" smart link on play-europa |
-| Wickie | Folgen 7–15: no date | CD-only compilations of TV episodes; the original fontana LPs (Folgen 1–6) are documented at hoerspielforscher.de, these are not |
+| Wickie | all 15: no date | CD-only compilations of TV episodes without documented release dates; the fontana LP years of Folgen 1–6 were removed again (decision 2026-12-07, a year-only fact showed up as "01.01.1974") |
 | Wickie | no age ratings | no source has them |
 | Wickie | Apple lists the CGI remakes without the "(CGI)" suffix ("Folge N: …") | harmless while the play-europa smart links cover all platforms (they win) and catalog dates are off; watch it if a link ever has to be filled from the catalog |
 | Minions & Gru | Folge 7 "Minions & Monster": no Spotify or YouTube Music link | Edel Kids release without a resolvable smart link; no direct album URLs found (add once discoverable) |
