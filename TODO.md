@@ -4,19 +4,27 @@ Status tracking across sessions. Each phase is done on its own branch off `main`
 
 Rollback point: tag `legacy-v1` (the app before the rebuild).
 
-## ▶ Next session (handover 2026-12-06)
+## ▶ Next session (handover 2026-12-07, review round 1)
 
-State: `main` = live site with 6 series (DDF, TKKG, Die drei !!!, Fünf Freunde, DDF Kids, Hedda Hex), pushed and deployed. Branch `chore/todo-more-series` (TODO updates only) is not merged yet: ask, then merge `--no-ff`.
+State: `main` = live site with 6 series, 5 local commits ahead of origin (TODO merge `5cb0028`; `chore/todo-more-series` is merged, branch deletable). `chore/todo-handover` (`e2ce168`, night handover) is superseded by this section — deletable. Nothing pushed.
 
-Open, in suggested order:
-1. **Review Minions & Gru** (Phase 4c): branch `feat/series-minions-gru` is done, not merged. Screenshots (dark mode) under `/tmp/opencode/minions-gru/`: `serien.png`, `zufall.png`, `folge-5.png`. Design proposals to confirm: group `kids`, accent minion yellow `#FFE23E`/ochre `#9A7B00`, symbol `M&G`, wordmark highlight "Minions". Details in the Phase 4c result line.
-2. **Review Wickie** (Phase 4c): branch `feat/series-wickie` (stacked on Minions & Gru) is done, not merged. Screenshots (dark mode) under `/tmp/opencode/wickie/`: `serien.png`, `zufall.png`, `folge-1.png`. ~~Proposals to confirm: group `kids` (series is from the 1970s), accent nordic sea blue `#4FA8C9`/teal `#0F5F7A`, symbol `W`, short name "Wickie", fontana dates as `YYYY-01-01`.~~ Dates resolved: all 15 Wickie episodes get `date: null` (`fix/wickie-no-dates`, decision 2026-12-07). Details in the Phase 4c result line.
-3. **Review Asterix** (Phase 4c): branch `feat/series-asterix` (stacked on Wickie) is done, not merged. Screenshots (dark mode) under `/tmp/opencode/asterix/`: `serien.png`, `zufall.png`, `folge-1.png`, `special.png`. ~~Proposals to confirm: group `klassiker`, accent Asterix yellow `#FFC61E`/ochre `#8A6E00` (third yellow next to TKKG and Minions), symbol `*`, wordmark fully in accent.~~ Yellow/symbol/wordmark resolved 2026-12-07 (`feat/asterix-look`): accent → gaulish forest green, blurred official-lettering image backdrop instead of the `*`, header logo = the lettering itself. Group `klassiker` still to confirm; details + flagged decisions in the Review fixes entry.
-4. Optional checks: the filled "5" backdrop of Fünf Freunde (user may want an outline); rebuild DDF once to strip its one leading "Inhalt:" (`build.py --series ddf`).
-5. Data gaps of all series: `scraper/README.md` → "Known gaps".
-6. Ideas noted earlier: Phase 5 (PWA & polish), "Later".
+Review round 1 done (owner checked on his phone, decisions recorded below under "Review fixes"). All work is stacked; after approval merge `--no-ff` in this order:
 
-Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests in a row → use `--delay 1.0`; full scrapes go to a scratch folder (`--out`), then `catalog.py --raw`, copy into `scraper/raw/`, `build.py`, `validate.py`. Screenshots: headless Chromium (playwright-core) against the LAN dev server (`npx vite --host 0.0.0.0 --port 3001`).
+1. `feat/series-minions-gru` → 2. `feat/series-wickie` → 3. `feat/series-asterix` (tip `edb3bd4` already includes the approved Fünf Freunde outline merge) → 4. `fix/series-card-collage` → 5. `fix/drei-ausrufezeichen-backdrop` → 6. `fix/wickie-no-dates` → 7. `feat/fuenf-freunde-accent` → 8. `feat/asterix-look` (current tip)
+9. Independent, off `main`: `chore/ddf-strip-inhalt` (data-only, one line: ddf-115 loses "Inhalt: "). When merging it, drop the now-stale "Inhalt:" row in `scraper/README.md` → "Known gaps".
+10. Push after approval (deploys the 9-series Serien picker with the new looks).
+
+Screenshots: `~/Schreibtisch/suchlauf-review/` (night shots) + `~/Schreibtisch/suchlauf-review/review1|review2/` (round-1 fixes; originals in `/tmp/opencode/review1|2/`, scratch scripts outside those). Phone checks: dev server on the stack tip, `npm run dev -- --host 0.0.0.0 --port 3000` → `http://192.168.0.188:3000`.
+
+Flags from round 1 still to confirm:
+- Backdrop glyph-fit removed the "bleed off the right edge" look for **all** series (DDF ~20% smaller, ends at the edge) — inherent to "every glyph must be visible".
+- Asterix light-mode backdrop scrim 70% (warm-grey wash; 60% more poster, 85% more subtle) + header logo on-light in official red (alternative: dark ink + red asterisk).
+- Asterix group `klassiker` (proposed, unconfirmed).
+- Minions Folge 7 without Spotify/YouTube links (data gap, tracked in Known gaps).
+
+Still open afterwards: data gaps of all series (`scraper/README.md` → "Known gaps"), Phase 5 (PWA & polish), "Later" ideas.
+
+Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests in a row → use `--delay 1.0`; full scrapes go to a scratch folder (`--out`), then `catalog.py --raw`, copy into `scraper/raw/`, `build.py`, `validate.py`. Screenshots: headless Chromium (playwright-core) against the LAN dev server (`npx vite --host 0.0.0.0 --port 3001`). New source: kassettenkiste.de (Asterix) – small hobby site, use `--delay 1.0`.
 
 ## Review fixes (2026-12-07, stacked branches off `feat/series-asterix`)
 - [x] `fix/series-card-collage` – Serien poster cards: `collageEpisodes` now cycles covers through all 15 slots when a series has fewer regular covers (Minions & Gru has 7), so the tilted collage fills the card background. Series with enough covers pick exactly the same covers as before (verified pixel-identical DDF card). Screenshots: `/tmp/opencode/review1/collage/` (minions before/after, ddf after control).
