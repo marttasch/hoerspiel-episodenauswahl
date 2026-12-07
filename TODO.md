@@ -20,6 +20,7 @@ Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests
 
 ## Review fixes (2026-12-07, stacked branches off `feat/series-asterix`)
 - [x] `fix/series-card-collage` – Serien poster cards: `collageEpisodes` now cycles covers through all 15 slots when a series has fewer regular covers (Minions & Gru has 7), so the tilted collage fills the card background. Series with enough covers pick exactly the same covers as before (verified pixel-identical DDF card). Screenshots: `/tmp/opencode/review1/collage/` (minions before/after, ddf after control).
+- [x] `fix/drei-ausrufezeichen-backdrop` – `SymbolBackdrop` glyphs were anchored 70px past the app column, clipping the last glyph away (only two "!" of Die drei !!! visible on Folge; TKKG's "T" was fully cut). The glyph row now sits inside the column and is scaled down around its right edge (measured, re-fit after font load/resize) so every symbol fits: "!!!", "???", TKKG, M&G, HEX, W, 5, * all fully visible on Zufall + Folge at 360/412/1000px (54 page checks). Single-glyph symbols keep their size, wide ones shrink to fit. Screenshots: `/tmp/opencode/review1/backdrop/` (three-! Folge before/after + Zufall, DDF + TKKG after).
 
 
 ## Phase 0 – Setup (`chore/project-setup`)
