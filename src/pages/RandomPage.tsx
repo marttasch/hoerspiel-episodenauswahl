@@ -16,7 +16,7 @@ import { ShareButton } from '@/components/episode/ShareButton';
 import { Dial } from '@/components/random/Dial';
 import { dialPosition, nearestByNumber, numberAt, preloadImage, scanPath } from '@/components/random/scan';
 import { SeriesLogo } from '@/components/SeriesLogo';
-import { SymbolBackdrop } from '@/components/SymbolBackdrop';
+import { SeriesBackdrop } from '@/components/SeriesBackdrop';
 import { StreamingLinks } from '@/components/StreamingLinks';
 import { episodePath } from '@/data/episodeRoutes';
 import { pickRandomEpisode, randomCandidates } from '@/data/random';
@@ -32,7 +32,7 @@ export function RandomPage() {
 
   return (
     <>
-      <SymbolBackdrop symbol={series.symbol} colors={series.symbolColors} />
+      <SeriesBackdrop series={series} />
       {/* Fills <main> exactly (cancels its bottom padding): the header sits right
           below the status bar, the page never scrolls, only the description does. */}
       <section className="relative -mb-6 flex min-h-0 flex-1 flex-col overflow-hidden">

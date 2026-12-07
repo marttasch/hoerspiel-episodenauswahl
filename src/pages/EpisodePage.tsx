@@ -6,7 +6,7 @@ import { EpisodesState } from '@/components/EpisodesState';
 import { FavoriteButton } from '@/components/FavoriteButton';
 import { ChevronLeftIcon, ChevronRightIcon } from '@/components/icons';
 import { StreamingLinks } from '@/components/StreamingLinks';
-import { SymbolBackdrop } from '@/components/SymbolBackdrop';
+import { SeriesBackdrop } from '@/components/SeriesBackdrop';
 import { episodePath, neighbourEpisodes, resolveEpisode } from '@/data/episodeRoutes';
 import { useRouteSeries } from '@/hooks';
 import { displayTitle, episodeLabel, formatDate } from '@/lib/format';
@@ -62,8 +62,8 @@ function EpisodeDetails({
 
   return (
     <>
-      {/* Same background as Zufall: the series symbol, against the app column. */}
-      <SymbolBackdrop symbol={series.symbol} colors={series.symbolColors} />
+      {/* Same background as Zufall (symbol or image), against the app column. */}
+      <SeriesBackdrop series={series} />
       {/* Filling <main>: the header sits right below the status bar, the
           description gets the remaining height and scrolls inside, the nav row
           sits on the tab bar (cancels <main>'s bottom padding). */}

@@ -11,6 +11,8 @@ describe('onAccentFor', () => {
     expect(onAccentFor('#582885')).toBe('#FFFFFF'); // Die drei !!! purple (light mode)
     expect(onAccentFor('#D9A24B')).toBe('#16171C'); // Fünf Freunde amber (dark mode)
     expect(onAccentFor('#87571F')).toBe('#FFFFFF'); // Fünf Freunde sepia brown (light mode)
+    expect(onAccentFor('#3E9B4F')).toBe('#16171C'); // Asterix forest green (dark mode)
+    expect(onAccentFor('#2E6B3E')).toBe('#FFFFFF'); // Asterix forest green (light mode)
   });
 
   it('keeps white text for the existing series accents', () => {
