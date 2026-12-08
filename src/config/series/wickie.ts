@@ -4,7 +4,7 @@ const base = `${import.meta.env.BASE_URL}series/wickie/`;
 
 /**
  * No clean official wordmark exists (play-europa only offers CGI-era
- * character art): own text logo in Luckiest Guy (`scraper/text_logos.py`),
+ * character art): own text logo in Luckiest Guy, amber with dark outline (`scraper/text_logos.py`),
  * also the unblurred page backdrop.
  */
 export const wickie: SeriesConfig = {
@@ -13,11 +13,11 @@ export const wickie: SeriesConfig = {
   shortName: 'Wickie',
   group: 'kids',
   symbol: 'W',
-  // Nordic sea blue of the classic cover art (bright in dark mode: dark ink
-  // via --on-accent), deep teal on light.
   logo: { onDark: `${base}logo-on-dark.png`, onLight: `${base}logo-on-light.png` },
   backdrop: { type: 'logo' },
-  accent: { dark: '#4FA8C9', light: '#0F5F7A' },
+  // Amber of the cover lettering (owner decision 2026-12-08, was nordic
+  // blue): bright in dark mode (dark ink via --on-accent), burnt amber on light.
+  accent: { dark: '#E8820C', light: '#A35400' },
   dataUrl: `${base}episodes.json`,
   assetBase: base,
   // Only the platforms the episodes actually link to.

@@ -3,7 +3,11 @@ import { defaultPlatforms } from './platforms';
 
 const base = `${import.meta.env.BASE_URL}series/fuenf-freunde/`;
 
-/** No clean official logo available: wordmark with "Fünf" in accent. */
+/**
+ * Official lettering ("Enid Blyton / Fünf Freunde"), keyed out of
+ * play-europa's series tile in `scraper/text_logos.py`: white on dark, dark
+ * ink on light.
+ */
 export const fuenfFreunde: SeriesConfig = {
   id: 'fuenf-freunde',
   name: 'Fünf Freunde',
@@ -14,6 +18,7 @@ export const fuenfFreunde: SeriesConfig = {
   // (single glyphs are filled by default).
   symbolColors: 'outline',
   wordmarkHighlight: 'Fünf',
+  logo: { onDark: `${base}logo-on-dark.png`, onLight: `${base}logo-on-light.png` },
   // Old sepia/amber: aged-paper, case-file feel for the detective series
   // (owner decision 2026-12-07, was the lime green of play-europa's header).
   // Amber in dark mode (dark ink via --on-accent), sepia brown on light.

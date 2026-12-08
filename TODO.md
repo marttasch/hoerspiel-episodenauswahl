@@ -38,6 +38,7 @@ Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests
   - Screenshots (dark + light): `/tmp/opencode/review2/asterix/` (`zufall-*`, `folge-1-*`, `serien-*` incl. card close-ups, `ddf-zufall-control-*`).
 
 - [x] `feat/text-logos` (stacked on `feat/asterix-look`, owner request 2026-12-08): Asterix logo = word only (asterisk removed in `scraper/asterix_logo.py`). New backdrop mode `backdrop: { type: 'logo' }`: the theme's logo unblurred at the top of Zufall/Folge (faded 40–45%). Wickie (Luckiest Guy, Apache 2.0) + Hedda Hex (Griffy, OFL) get own text logos (`scraper/text_logos.py`, fonts + licences in `scraper/fonts/`), used for header, Serien card and backdrop. `public/series/asterix/backdrop.png` is now unused (delete? ask owner).
+  - Round 2 (owner, 2026-12-08): Wickie logo + accent → cover amber (`#E8820C` dark / `#A35400` light, dark outline on the logo; close to Fünf Freunde's `#D9A24B` — flag). Hedda Hex logo: "Hedda" lila + "Hex" cyan with dark outline like the cover (accent stays magenta). Fünf Freunde: official "Enid Blyton / Fünf Freunde" lettering keyed out of play-europa's 300 px series tile (`scraper/logos/fuenf-freunde-kachel.jpg`, 4x upscaled, slightly soft) as header/Serien logo; backdrop stays the "5".
 
 ## Phase 0 – Setup (`chore/project-setup`)
 - [x] Tag current main as `legacy-v1`
