@@ -37,6 +37,7 @@ Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests
   - **Header/Serien logo** – the same lettering now also serves as the header `logo` (was a wordmark fully in accent): `logo-on-dark.png` = yellow letters + red asterisk, `logo-on-light.png` = the official red lettering (on-light alternative not taken: dark ink + red asterisk, like logos.py treats coloured logos). Precached like the other series' logos. Flagged for review.
   - Screenshots (dark + light): `/tmp/opencode/review2/asterix/` (`zufall-*`, `folge-1-*`, `serien-*` incl. card close-ups, `ddf-zufall-control-*`).
 
+- [x] `feat/text-logos` (stacked on `feat/asterix-look`, owner request 2026-12-08): Asterix logo = word only (asterisk removed in `scraper/asterix_logo.py`). New backdrop mode `backdrop: { type: 'logo' }`: the theme's logo unblurred at the top of Zufall/Folge (faded 40–45%). Wickie (Luckiest Guy, Apache 2.0) + Hedda Hex (Griffy, OFL) get own text logos (`scraper/text_logos.py`, fonts + licences in `scraper/fonts/`), used for header, Serien card and backdrop. `public/series/asterix/backdrop.png` is now unused (delete? ask owner).
 
 ## Phase 0 – Setup (`chore/project-setup`)
 - [x] Tag current main as `legacy-v1`

@@ -80,7 +80,8 @@ def logo(src, letter_colour, star_colour):
     canvas = Image.new("RGBA", BAND, (0, 0, 0, 0))
     letters = lettering(src, letter_colour)
     canvas.paste(letters, (0, 0), letters)
-    asterisk(canvas, star_colour)
+    if star_colour:
+        asterisk(canvas, star_colour)
     return canvas.crop(canvas.getbbox())
 
 
@@ -90,8 +91,9 @@ def main():
 
     # Header logo: classic yellow letters + red asterisk on dark backgrounds,
     # the official red lettering on light ones.
-    logo(src, YELLOW, RED).save(os.path.join(OUT_DIR, "logo-on-dark.png"), optimize=True)
-    logo(src, RED, RED).save(os.path.join(OUT_DIR, "logo-on-light.png"), optimize=True)
+    # Owner decision 2026-12-08: only the word, no asterisk.
+    logo(src, YELLOW, None).save(os.path.join(OUT_DIR, "logo-on-dark.png"), optimize=True)
+    logo(src, RED, None).save(os.path.join(OUT_DIR, "logo-on-light.png"), optimize=True)
 
     # Page backdrop: the same classic colourway on a black band.
     band = Image.new("RGB", BAND, (0, 0, 0))
