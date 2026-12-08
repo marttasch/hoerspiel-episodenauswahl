@@ -1,0 +1,718 @@
+{
+  "series": "asterix",
+  "episodes": [
+    {
+      "id": "asterix-001",
+      "number": 1,
+      "type": "regular",
+      "title": "Asterix der Gallier",
+      "date": "1997-09-24",
+      "age": null,
+      "description": "Zenturio Gaius Bonus will endlich wissen, woher die Gallier ihre übermenschlichen Kräfte haben, und schleust den Legionär Caligula Minus als Spion ins Dorf ein. Der entlarvt zwar den Zaubertrank, wird aber ertappt und kann nur dank der neuen Kraft entkommen. Um nun doch an das Rezept zu kommen, wird der Druide Miraculix entführt und nach Kleinbonum verschleppt – doch weder Folter noch Überredung bringen ihn zum Reden. Asterix macht sich auf, seinen Druiden zu befreien.",
+      "cover": "covers/asterix-001.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSJ9NHV",
+        "apple": "https://music.apple.com/de/album/01-asterix-der-gallier/1686063678",
+        "deezer": "https://www.deezer.com/de/album/218409122",
+        "spotify": "https://open.spotify.com/album/3cMI5Kfy8sIWn5gBbwZfIl"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/01-asterix-der-gallier"
+    },
+    {
+      "id": "asterix-002",
+      "number": 2,
+      "type": "regular",
+      "title": "Asterix und Kleopatra",
+      "date": "1997-09-26",
+      "age": null,
+      "description": "Cäsar behauptet gegenüber Kleopatra, das ägyptische Volk sei dekadent und müsse von Rom regiert werden. Wütend wettet die Königin, innerhalb von drei Monaten einen prunkvollen Palast in Alexandria bauen zu lassen – dem Architekten Numerobis droht bei Misserfolg der Krokodilsgraben. Numerobis holt Miraculix, Asterix und Obelix nach Ägypten, die den Bau mit Zaubertrank vorantreiben, während der Konkurrent Pyradonis das Projekt nach Kräften sabotiert. Drei Monate später steht der Palast tatsächlich, und Cäsar muss seine Ansage schlucken.",
+      "cover": "covers/asterix-002.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSKDHKB",
+        "apple": "https://music.apple.com/de/album/02-asterix-und-kleopatra/1686122679",
+        "deezer": "https://www.deezer.com/de/album/218412362",
+        "spotify": "https://open.spotify.com/album/2vbXxZSstQB0YiQP38Uno4"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/02-asterix-und-kleopatra"
+    },
+    {
+      "id": "asterix-003",
+      "number": 3,
+      "type": "regular",
+      "title": "Asterix als Gladiator",
+      "date": "1997-10-02",
+      "age": null,
+      "description": "Der römische Präfekt Galliens will Cäsar einen der unbeugsamen Gallier schenken und lässt dafür den Barden Troubadix entführen. Asterix und Obelix folgen ihm nach Rom, lassen sich zu Gladiatoren ausbilden und dringen so in den Zirkus vor. Statt blutiger Kämpfe zeigen sie den Gladiatoren Ratespielchen – und nach einer Prügelei mit Cäsars besten Legionären schenkt der Kaiser den Galliern die Freiheit. Zurück im Dorf hängt Troubadix beim Festmahl wie üblich gefesselt am Baum.",
+      "cover": "covers/asterix-003.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSJ9H4M",
+        "apple": "https://music.apple.com/de/album/03-asterix-als-gladiator/1686062948",
+        "deezer": "https://www.deezer.com/de/album/218391742",
+        "spotify": "https://open.spotify.com/album/7J5Wl79hVANm6hACyxr30w"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/03-asterix-als-gladiator"
+    },
+    {
+      "id": "asterix-004",
+      "number": 4,
+      "type": "regular",
+      "title": "Der Kampf der Häuptlinge",
+      "date": "1997-10-10",
+      "age": null,
+      "description": "Die Römer zwingen den romfreundlichen Häuptling Augenblix, Majestix zum traditionellen Kampf der Häuptlinge herauszufordern – und entführen vorher den Druiden Miraculix, damit kein Zaubertrank mehr gebraut werden kann. Bei dem Entführungsversuch trifft Obelix’ Hinkelstein allerdings ausgerechnet den Druiden, der daraufhin sein Gedächtnis verliert. Während die Gallier alles versuchen, ihn zu heilen, rückt der Kampf immer näher, und Majestix muss ohne Zaubertrank antreten. Obelix bleibt als letzte Idee nur noch ein zweiter, gut platzierter Hinkelstein.",
+      "cover": "covers/asterix-004.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSJSHNM",
+        "apple": "https://music.apple.com/de/album/04-der-kampf-der-h%C3%A4uptlinge/1686062067",
+        "deezer": "https://www.deezer.com/de/album/218395282",
+        "spotify": "https://open.spotify.com/album/3ReWwZddwx9jvkxnBhaWX4"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/04-der-kampf-der-haeuptlinge"
+    },
+    {
+      "id": "asterix-005",
+      "number": 5,
+      "type": "regular",
+      "title": "Die goldene Sichel",
+      "date": "1997-10-17",
+      "age": null,
+      "description": "Miraculix zerbricht beim Mistelschneiden seine goldene Sichel – ausgerechnet vor dem Jahrestreffen der Druiden, zu dem er ohne standesgemäße Sichel nicht erscheinen kann. Asterix und Obelix reisen nach Lutetia, um bei dem Sichelschmied Talentix eine neue zu kaufen, doch der ist spurlos verschwunden. Ihre Nachfrage schreckt überall Wirtshäuser und Patrouillen auf, und bald ist klar: In Lutetia regiert eine Goldsichel-Mafia.",
+      "cover": "covers/asterix-005.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSJ7FY9",
+        "apple": "https://music.apple.com/de/album/05-die-goldene-sichel/1686123716",
+        "deezer": "https://www.deezer.com/de/album/218394412",
+        "spotify": "https://open.spotify.com/album/6aMxJp4Hdi14ITvcOycOyE"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/05-die-goldene-sichel"
+    },
+    {
+      "id": "asterix-006",
+      "number": 6,
+      "type": "regular",
+      "title": "Tour De France",
+      "date": "1997-10-24",
+      "age": null,
+      "description": "Der Sonderbeauftragte Nichtsalsverdrus lässt das Dorf der unbeugsamen Gallier von einer Palisade einschließen. Asterix wettet mit ihm, dass er trotzdem durch ganz Gallien reisen kann, und will von jeder Etappe eine Spezialität mitbringen. Die Römer geben in allen Städten Alarm, aber keine Seele verrät ihnen, wo die beiden gerade stecken. Und in Lutetia schließt sich den Galliern vor einer Metzgerei ein kleiner weißer Hund an: Idefix’ erster Auftritt.",
+      "cover": "covers/asterix-006.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSJ6NMT",
+        "apple": "https://music.apple.com/de/album/06-tour-de-france/1686109476",
+        "deezer": "https://www.deezer.com/de/album/218429922",
+        "spotify": "https://open.spotify.com/album/7ChvfAuETcNZ818E4h9m30"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/06-tour-de-france"
+    },
+    {
+      "id": "asterix-007",
+      "number": 7,
+      "type": "regular",
+      "title": "Asterix und die Goten",
+      "date": "1998-02-27",
+      "age": null,
+      "description": "Miraculix gewinnt beim Treffen der Druiden im Karnutenwald mit seinem Zaubertrank den Wettstreit – und wird im selben Moment von Goten entführt, die mit seiner Hilfe erst Gallien und dann das Römische Reich erobern wollen. Asterix und Obelix nehmen die Spur auf und brechen ins Land der Goten ein. Dort geraten die Eroberer untereinander so mächtig in Streit, dass an einen Feldzug bald nicht mehr zu denken ist.",
+      "cover": "covers/asterix-007.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSJMMR9",
+        "apple": "https://music.apple.com/de/album/07-asterix-und-die-goten/1686085336",
+        "deezer": "https://www.deezer.com/de/album/218399672",
+        "spotify": "https://open.spotify.com/album/5pJpXKAPgl20w0TZpMfmK5"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/07-asterix-und-die-goten"
+    },
+    {
+      "id": "asterix-008",
+      "number": 8,
+      "type": "regular",
+      "title": "Asterix bei den Briten",
+      "date": "1998-03-06",
+      "age": null,
+      "description": "Cäsars Legionen stehen in Britannien vor einem kleinen Dorf, das – wie das der Gallier – weiter Widerstand leistet. Der Brite Teefax, ein Vetter von Asterix, reist nach Gallien, um Zaubertrank zu holen. Doch unterwegs geht das Fass gleich zwei Mal verloren, und die Suche führt mitten in ein rugbyartiges Ballspiel. Am Ende vertrauen die Briten dem Trank, den Asterix ihnen kredenzt – und Miraculix rückt am Festmahl heraus, was wirklich drin war: Tee.",
+      "cover": "covers/asterix-008.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSHNRTP",
+        "apple": "https://music.apple.com/de/album/08-asterix-bei-den-briten/1686078896",
+        "deezer": "https://www.deezer.com/de/album/218434432",
+        "spotify": "https://open.spotify.com/album/3T6NXNEnipIGYYwczV2YOT"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/08-asterix-bei-den-briten"
+    },
+    {
+      "id": "asterix-009",
+      "number": 9,
+      "type": "regular",
+      "title": "Asterix und die Normannen",
+      "date": "1998-03-13",
+      "age": null,
+      "description": "Majestix’ Neffe Grautvornix, ein großmäuliger junger Lutetia-Fahrer, soll im Dorf abgehärtet werden – ausgerechnet als die Normannen anrücken. Die kennen nämlich keine Angst und wollen von den Galliern lernen, denn Angst verleiht angeblich Flügel. Als Grautvornix in Panik gerät, halten die Normannen ihn für den Weltmeister im Angsthaben und nehmen ihn gefangen; Asterix und Obelix folgen ihnen über das Meer. Am Ende lernen die furchtlosen Krieger doch noch das Fürchten – dank des Gesangs von Barde Troubadix.",
+      "cover": "covers/asterix-009.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSRW2TR",
+        "apple": "https://music.apple.com/de/album/09-asterix-und-die-normannen/1686058366",
+        "deezer": "https://www.deezer.com/de/album/218427312",
+        "spotify": "https://open.spotify.com/album/6uos5ZakxcYgzHvaXfsza3"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/09-asterix-und-die-normannen"
+    },
+    {
+      "id": "asterix-010",
+      "number": 10,
+      "type": "regular",
+      "title": "Asterix als Legionär",
+      "date": "1999-03-12",
+      "age": null,
+      "description": "Obelix verliebt sich in die hübsche Falbala – doch deren Verlobter Tragicomix wurde zwangsweise in die römische Armee eingezogen und nach Afrika verschifft. Asterix und Obelix treten der Legion kurzerhand selbst bei, absolvieren die Grundausbildung in einem Trupp aus Freiwilligen aus aller Welt und verfolgen die Spur bis zu Cäsars Lager. Bei der Befreiung von Tragicomix lösen sie ungewollt die Schlacht aus, in der Cäsar über Scipio siegt – und dürfen zum Dank mit Tragicomix nach Hause.",
+      "cover": "covers/asterix-010.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSRRFJ9",
+        "apple": "https://music.apple.com/de/album/10-asterix-als-legion%C3%A4r/1686088606",
+        "deezer": "https://www.deezer.com/de/album/218423452",
+        "spotify": "https://open.spotify.com/album/059Dk8ReLqKxpZUU3dEOGM"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/10-asterix-als-legionaer"
+    },
+    {
+      "id": "asterix-011",
+      "number": 11,
+      "type": "regular",
+      "title": "Asterix und der Arvernerschild",
+      "date": "1999-03-19",
+      "age": null,
+      "description": "Vercingetorix’ Rundschild ist nach der Schlacht um Alesia verschwunden und durch viele Hände gewandert. Als Majestix wegen eines Leberleidens zur Kur ins Arvernerland muss, begleiten ihn Asterix und Obelix – und lösen dort mit ihren Essgewohnheiten erst einmal eine Krise in der Kuranstalt aus. Auf der anschließenden Rundreise geraten sie an den Wein- und Kohlenhändler Alkoholix, und die Spur des Arvernerschilds führt mitten durchs Land – Cäsar hätte sie am liebsten für immer begraben.",
+      "cover": "covers/asterix-011.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMJRZX",
+        "apple": "https://music.apple.com/de/album/11-asterix-und-der-arvernerschild/1686119251",
+        "deezer": "https://www.deezer.com/de/album/218392692",
+        "spotify": "https://open.spotify.com/album/35oDyjvfowZ8QFgNT5UKBr"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/11-asterix-und-der-arvernerschild"
+    },
+    {
+      "id": "asterix-012",
+      "number": 12,
+      "type": "regular",
+      "title": "Asterix bei den Olympischen Spielen",
+      "date": "1999-03-26",
+      "age": null,
+      "description": "Als die Gallier von den Olympischen Spielen hören, wollen sie teilnehmen – als „Römer“, denn dank Zaubertrank wären sie unbesiegbar. Die römischen Athleten verlieren vor den gallischen Kraftdemonstrationen jede Motivation, doch dann verbietet der olympische Magistrat kraftfördernde Mittel: Obelix tritt zurück, und Asterix muss ohne Trank antreten. Miraculix stellt den Römern daraufhin eine Falle: Beim Wettlauf siegen zwar sämtliche römische Läufer – doch als Gedopte werden sie disqualifiziert, und der langsamste Gallier geht als Sieger durchs Ziel.",
+      "cover": "covers/asterix-012.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSQ2YZ4",
+        "apple": "https://music.apple.com/de/album/12-asterix-bei-den-olympischen-spielen/1686130484",
+        "deezer": "https://www.deezer.com/de/album/218408682",
+        "spotify": "https://open.spotify.com/album/42t97Gk0LCtyHIQNVae6NA"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/12-asterix-bei-den-olympischen-spielen"
+    },
+    {
+      "id": "asterix-013",
+      "number": 13,
+      "type": "regular",
+      "title": "Asterix und der Kupferkessel",
+      "date": "2014-10-17",
+      "age": null,
+      "description": "Häuptling Moralelastix gibt den Galliern einen Kupferkessel voller Sesterzen zur Verwahrung, damit er keine römischen Steuern zahlen muss. Doch über Nacht wird das Geld aus Asterix’ Haus gestohlen, die Ehre des Dorfes ist verletzt – und Asterix wird verbannt. Mit Obelix versucht er, den Kessel wieder zu füllen: durch Wildschweinverkauf, Schauspielerei und sogar einen Banküberfall. Am Ende zeigt sich, dass der Dieb das Geld nie aus den Augen verloren hatte.",
+      "cover": "covers/asterix-013.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSQ8TN3",
+        "apple": "https://music.apple.com/de/album/13-asterix-und-der-kupferkessel/1686127733",
+        "deezer": "https://www.deezer.com/de/album/218426792",
+        "spotify": "https://open.spotify.com/album/1Gg3SkZZJyIzjlnfpf8BDi"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/13-asterix-und-der-kupferkessel"
+    },
+    {
+      "id": "asterix-014",
+      "number": 14,
+      "type": "regular",
+      "title": "Asterix in Spanien",
+      "date": "2014-10-24",
+      "age": null,
+      "description": "Cäsar nimmt den kleinen Pepe, Sohn des Häuptlings eines hispanischen Widerstandsdorfes, als Geisel, um den Vater zur Kooperation zu zwingen. Doch Pepe entwischt den Legionären in Gallien und hängt sich an Asterix und Obelix. Als er sich im Dorf endgültig unmöglich macht, bringen die beiden den Jungen zurück nach Spanien – verfolgt von Zenturio Bockschus, der Pepe um jeden Preis wieder einsperren will.",
+      "cover": "covers/asterix-014.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSLDPQ3",
+        "apple": "https://music.apple.com/de/album/14-asterix-in-spanien/1686318807",
+        "deezer": "https://www.deezer.com/de/album/224878252",
+        "spotify": "https://open.spotify.com/album/4uMOdahQOonHsoUHr2JK34"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/14-asterix-in-spanien"
+    },
+    {
+      "id": "asterix-015",
+      "number": 15,
+      "type": "regular",
+      "title": "Streit um Asterix",
+      "date": "2014-12-12",
+      "age": null,
+      "description": "Cäsar setzt den Römer Destructivus auf die Gallier an, der mit Intrigen jede Gruppe spalten kann. Im Dorf überreicht dieser ausgerechnet Asterix das Geschenk für „den wichtigsten Mann“ – schon streiten sich alle aus Neid und Missgunst, bis Asterix des Verrats verdächtigt wird. Asterix, Obelix und Miraculix verlassen aus Protest das Dorf, und die Römer rücken an. In letzter Sekunde bringt Miraculix die Gallier zur Vernunft: Die Römer werden verprügelt, und Destructivus reist als vermeintlicher Verräter zurück nach Rom.",
+      "cover": "covers/asterix-015.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMRJCY",
+        "apple": "https://music.apple.com/de/album/15-streit-um-asterix/1686082023",
+        "deezer": "https://www.deezer.com/de/album/218407142",
+        "spotify": "https://open.spotify.com/album/4Ikq0EIVYuAgNSN691o0YH"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/15-streit-um-asterix"
+    },
+    {
+      "id": "asterix-016",
+      "number": 16,
+      "type": "regular",
+      "title": "Asterix bei den Schweizern",
+      "date": "2014-12-19",
+      "age": null,
+      "description": "Der Statthalter Agrippus Virus vergiftet den ehrlichen Quästor Claudius Incorruptus, der seine betrügerischen Abrechnungen prüfen will. Nur Miraculix kann ihn retten – wozu er ein Edelweiss aus der Provinz Helvetien braucht. Asterix und Obelix brechen in die Schweiz auf, wo sie mit Bankgeheimnis, Käsefondue und behäbiger Neutralität konfrontiert werden, während der Statthalter von Genf jede Suche torpediert. Am Ende nimmt der genesene Römer als erster seines Volkes am gallischen Festmahl teil.",
+      "cover": "covers/asterix-016.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMSC6M",
+        "apple": "https://music.apple.com/de/album/16-asterix-bei-den-schweizern/1686072297",
+        "deezer": "https://www.deezer.com/de/album/218423782",
+        "spotify": "https://open.spotify.com/album/6cY6YDevg6md9VpPtqEghZ"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/16-asterix-bei-den-schweizern"
+    },
+    {
+      "id": "asterix-017",
+      "number": 17,
+      "type": "regular",
+      "title": "Die Trabantenstadt",
+      "date": "2015-02-27",
+      "age": null,
+      "description": "Cäsar will das Dorf der unbeugsamen Gallier mit einer römischen Trabantenstadt direkt nebenan in die Knie zwingen. Doch die Rodung scheitert an Bäumen, die über Nacht nachwachsen, und die angesiedelten Römer decken sich bald lieber im gallischen Dorf ein. Asterix und Obelix greifen ein: Zaubertrank für die Sklaven, ein „wahnsinniger“ Obelix unter der Aufsicht seines „Wärters“ – und in die freigewordene Wohnung am Ende zieht Troubadix ein.",
+      "cover": "covers/asterix-017.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSQYKBR",
+        "apple": "https://music.apple.com/de/album/17-die-trabantenstadt/1686127579",
+        "deezer": "https://www.deezer.com/de/album/218395312",
+        "spotify": "https://open.spotify.com/album/2TAgKAAfgIaRhslwoWqEN1"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/17-die-trabantenstadt"
+    },
+    {
+      "id": "asterix-018",
+      "number": 18,
+      "type": "regular",
+      "title": "Die Lorbeeren des Cäsar",
+      "date": "2015-06-26",
+      "age": null,
+      "description": "Majestix wettet betrunken mit seinem Schwager Homöopatix in Lutetia, dass er den Lorbeerkranz aus Cäsars Palast in einem Ragout kochen werde. Asterix und Obelix reisen nach Rom, lassen sich von einem Sklavenhändler verkaufen und gelangen so in den Kaiserhaushalt. Nach einem nächtlichen Ausbruch werden sie als vermeintliche Attentäter verurteilt und sollen den wilden Tieren vorgeworfen werden – doch erst als Cäsar der Arena beiwohnt, spielt die Vorstellung ihre Wirkung, und der Kranz wechselt die Seite.",
+      "cover": "covers/asterix-018.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSN54DD",
+        "apple": "https://music.apple.com/de/album/18-die-lorbeeren-des-c%C3%A4sar/1686121598",
+        "deezer": "https://www.deezer.com/de/album/218399662",
+        "spotify": "https://open.spotify.com/album/2e1oblKeyiKlBTaKFVdk3l"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/18-die-lorbeeren-des-caesar"
+    },
+    {
+      "id": "asterix-019",
+      "number": 19,
+      "type": "regular",
+      "title": "Der Seher",
+      "date": "2016-02-26",
+      "age": null,
+      "description": "Während eines Unwetters taucht ein Fremder im Dorf auf: der Seher Lügfix. Alle außer Asterix glauben seinen Vorhersagen – zumal der Regen tatsächlich aufhört und es prompt Streit gibt. Von den Römern gefasst, gesteht Lügfix, ein Hochstapler zu sein, und soll die Gallier nun mit einer schrecklichen Weissagung aus ihrem Dorf treiben. Doch Asterix glaubt dem Seher kein Wort – und behält Recht.",
+      "cover": "covers/asterix-019.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMM7LM",
+        "apple": "https://music.apple.com/de/album/19-der-seher/1686127283",
+        "deezer": "https://www.deezer.com/de/album/218392532",
+        "spotify": "https://open.spotify.com/album/4m6xuqkTB4twbidcmygJwR"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/19-der-seher"
+    },
+    {
+      "id": "asterix-020",
+      "number": 20,
+      "type": "regular",
+      "title": "Asterix auf Korsika",
+      "date": "2016-05-27",
+      "age": null,
+      "description": "Zum Jahrestag der Schlacht von Gergovia laden die Gallier ihre Freunde ein – und finden im eigentlich geräumten Lager Babaorum den verbannten Korsen Osolemirnix vor. Der will zurück in seine Heimat, und Asterix und Obelix begleiten ihn. Auf Korsika, wo die Römer meist strafversetzt und apathisch ihren Dienst schieben, gelingt Asterix die unerhörte Leistung, die zerstrittenen Sippenoberhäupter der Insel zum gemeinsamen – und siegreichen – Kampf gegen die Römer zu bewegen.",
+      "cover": "covers/asterix-020.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSNXFB5",
+        "apple": "https://music.apple.com/de/album/20-asterix-auf-korsika/1686094461",
+        "deezer": "https://www.deezer.com/de/album/218428072",
+        "spotify": "https://open.spotify.com/album/43UF0mVUWpoh2Zqx2bisvv"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/20-asterix-auf-korsika"
+    },
+    {
+      "id": "asterix-021",
+      "number": 21,
+      "type": "regular",
+      "title": "Das Geschenk Cäsars",
+      "date": "2016-12-09",
+      "age": null,
+      "description": "Cäsar schenkt einem Legionär zur Strafe ausgerechnet das gallische Dorf. Der versetzt die Besitzurkunde in einer Kneipe an den Wirt Orthopädix, der daraufhin mit Familie anreist und im Dorf ein Gasthaus eröffnet. Der Streit um die Führung des Dorfes eskaliert in einer Wahl, während der alte „Eigentümer“ mit römischer Hilfe seinen Besitz zurückfordert. Am Ende zerstört Orthopädix selbst die Plakette mit Cäsars Siegel und zieht nach Lutetia.",
+      "cover": "covers/asterix-021.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMTLTL",
+        "apple": "https://music.apple.com/de/album/21-das-geschenk-c%C3%A4sars/1686128106",
+        "deezer": "https://www.deezer.com/de/album/218436542",
+        "spotify": "https://open.spotify.com/album/7uAPDGxmcrhzCVqMeWU2E1"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/21-das-geschenk-caesars"
+    },
+    {
+      "id": "asterix-022",
+      "number": 22,
+      "type": "regular",
+      "title": "Die große Überfahrt",
+      "date": "2017-03-03",
+      "age": null,
+      "description": "Weil der Karren mit frischem Fisch aus Lutetia streikt, fahren Asterix und Obelix selbst auf das Meer hinaus – und geraten in Stürme, bis sie die Orientierung verlieren. Nach der langen Überfahrt landen sie in Amerika, wo sie in einen Indianerstamm aufgenommen werden und der Häuptling Obelix gern zum Schwiegersohn machen würde. Heimlich brechen sie nachts auf – und treffen an der Küste auf Wikinger unter Erik dem Blonden, mit denen es zurück über das Meer geht.",
+      "cover": "covers/asterix-022.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSRRVXY",
+        "apple": "https://music.apple.com/de/album/22-die-gro%C3%9Fe-%C3%BCberfahrt/1686067226",
+        "deezer": "https://www.deezer.com/de/album/218423582",
+        "spotify": "https://open.spotify.com/album/74e8inuOZY5abyH2hoj4qs"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/22-die-grosse-ueberfahrt"
+    },
+    {
+      "id": "asterix-023",
+      "number": 23,
+      "type": "regular",
+      "title": "Obelix GmbH & Co. KG",
+      "date": "2017-06-09",
+      "age": null,
+      "description": "Cäsar will die Gallier per Dekadenz ruhigstellen: Sein Berater Technokratus kauft Obelix unbegrenzt Hinkelsteine ab, bis dieser sich als wichtigster Mann des Dorfes feiern lässt und Wildschweinjagd und Freundschaft vernachlässigt. Asterix und Miraculix kontern, indem auch andere Dorfbewohner Hinkelsteine produzieren, bis in Rom das Geld ausgeht. Als Römer und Nachbarvölker ins Geschäft einsteigen, fallen die Preise ins Bodenlose – und am Ende nimmt alles wieder seinen gewohnten Gang.",
+      "cover": "covers/asterix-023.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMNBTT",
+        "apple": "https://music.apple.com/de/album/23-obelix-gmbh-co-kg/1686263719",
+        "deezer": "https://www.deezer.com/de/album/218395572",
+        "spotify": "https://open.spotify.com/album/5RIU9cvkoI9ArwsPu6NtP9"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/23-obelix-gmbh-co-kg"
+    },
+    {
+      "id": "asterix-024",
+      "number": 24,
+      "type": "regular",
+      "title": "Asterix bei den Belgiern",
+      "date": "2017-08-25",
+      "age": null,
+      "description": "Cäsar behauptet in seinem Kriegsbericht, die Belgier seien die Tapfersten unter den Galliern. Majestix fühlt sich in seiner Ehre gekränkt und will mit Asterix und Obelix in Belgien beweisen, dass sein Stamm die Allertapfersten sind. Gallier und Belgier verwüsten in einem Wettstreit römische Lager, bis Caesar höchstpersönlich erscheint und es zur turbulenten Schlacht kommt. Nach der Niederlage verliert der Kaiser die Fassung und ruft das berühmte „Ihr spinnt alle miteinander!“",
+      "cover": "covers/asterix-024.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSRW6H5",
+        "apple": "https://music.apple.com/de/album/24-asterix-bei-den-belgiern/1686203328",
+        "deezer": "https://www.deezer.com/de/album/218386912",
+        "spotify": "https://open.spotify.com/album/3AV3PSud9LfuQv3oP8yZV1"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/24-asterix-bei-den-belgiern"
+    },
+    {
+      "id": "asterix-025",
+      "number": 25,
+      "type": "regular",
+      "title": "Der große Graben",
+      "date": "2017-10-06",
+      "age": null,
+      "description": "Ein gallisches Dorf ist von einem Graben in zwei verfeindete Hälften geteilt, die je ihren eigenen Häuptling stellen. Als eine Seite die Römer zu Hilfe holt und dafür versklavt wird, schickt die andere den Sohn des Häuptlings zum Dorf von Asterix. Miraculix bietet sich mit Asterix und Obelix den Römern als Küchensklaven an und macht die Gefangenen mit „Suppe“ unbesiegbar. Am Ende stehen die beiden Dorfhälften wieder zusammen – gegen die Römer.",
+      "cover": "covers/asterix-025.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSRP7Y2",
+        "apple": "https://music.apple.com/de/album/25-der-gro%C3%9Fe-graben/1686237258",
+        "deezer": "https://www.deezer.com/de/album/218390322",
+        "spotify": "https://open.spotify.com/album/5GNBdlc9wYqzFo3txG8TTE"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/25-der-grosse-graben"
+    },
+    {
+      "id": "asterix-026",
+      "number": 26,
+      "type": "regular",
+      "title": "Die Odyssee",
+      "date": "2018-08-17",
+      "age": null,
+      "description": "Cäsar schickt seinen besten Agenten Nullnullsix ins Dorf, um das Geheimrezept des Zaubertranks auszuspähen – inklusive dressierter Fliege und verwandelbarem Untersatz. Währenddessen ist Miraculix schlecht gelaunt, weil der phönizische Händler Epidemais das bestellte Steinöl vergessen hat, und bekommt einen Herzanfall. Asterix und Obelix machen sich auf die Suche nach einem Druiden, der ihn heilen kann – und treffen dabei ausgerechnet auf den „Druiden“ Nullnullsix.",
+      "cover": "covers/asterix-026.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSPYFQZ",
+        "apple": "https://music.apple.com/de/album/26-die-odyssee/1686052593",
+        "deezer": "https://www.deezer.com/de/album/218389392",
+        "spotify": "https://open.spotify.com/album/2fT2wcicCe7sXhQBiKTkPV"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/26-die-odyssee"
+    },
+    {
+      "id": "asterix-027",
+      "number": 27,
+      "type": "regular",
+      "title": "Der Sohn des Asterix",
+      "date": "2018-09-28",
+      "age": null,
+      "description": "Kleopatra bringt ihren Sohn Caesarion ins gallische Dorf, um ihn vor Brutus, Cäsars Adoptivsohn, in Sicherheit zu bringen. Asterix findet den Jungen auf seiner Türschwelle – versehentlich hat der Kleine schon Zaubertrank getrunken und sorgt mächtig für Unruhe. Brutus’ Entführungsversuche scheitern kläglich, bis er das ganze Dorf niederbrennen lässt und das Baby aufs Meer entführt. Am Ende tauchen Cäsar und Kleopatra auf, Brutus fliegt auf, und die römischen Truppen bauen das Dorf wieder auf.",
+      "cover": "covers/asterix-027.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMHNRH",
+        "apple": "https://music.apple.com/de/album/27-der-sohn-des-asterix/1686093255",
+        "deezer": "https://www.deezer.com/de/album/218397992",
+        "spotify": "https://open.spotify.com/album/2JW8o93xhBdvFix8VM6BcG"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/27-der-sohn-des-asterix"
+    },
+    {
+      "id": "asterix-028",
+      "number": 28,
+      "type": "regular",
+      "title": "Asterix im Morgenland",
+      "date": "2018-10-26",
+      "age": null,
+      "description": "Der Fakir Erindyah bittet die Gallier um Hilfe: In seiner Heimat am Ganges ist der Monsun ausgeblieben, und der Guru Daisayah will die Tochter des Radschas opfern. Also reisen Troubadix – dessen „wettermachender“ Gesang sich bis Indien herumgesprochen hat –, Asterix und Obelix auf dem fliegenden Teppich ins Morgenland. Unterwegs zwingt Obelix’ Hunger zu ständigem Zwischenlanden, und ein Gesang von Troubadix bringt sie über dem Mittelmeer ab. Daisayah hegt unterdessen einen finsteren Plan: Nach der Prinzessin soll auch der Radscha dran glauben.",
+      "cover": "covers/asterix-028.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMBXFZ",
+        "apple": "https://music.apple.com/de/album/28-asterix-im-morgenland/1686192611",
+        "deezer": "https://www.deezer.com/de/album/218389702",
+        "spotify": "https://open.spotify.com/album/7o8lHa9KyLrQmdJSKqpoQC"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/28-asterix-im-morgenland"
+    },
+    {
+      "id": "asterix-029",
+      "number": 29,
+      "type": "regular",
+      "title": "Asterix und Maestria",
+      "date": "2018-11-23",
+      "age": null,
+      "description": "Weil die Jungen des Dorfes die Mädchen nicht mitspielen lassen, kriselt es überall – und der Barde Troubadix wird durch die selbstbewusste Bardin Maestria ersetzt. Die ist bei den Männern sofort verhasst, während die Frauen in ihr ein Vorbild sehen und Hosen tragen. Caesar hat unterdessen eine nur aus Frauen bestehende Super-Spezial-Zenturie aufgestellt – weil gewalttätige Handlungen an Frauen bei den Galliern streng tabu sind.",
+      "cover": "covers/asterix-029.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSRP2TR",
+        "apple": "https://music.apple.com/de/album/29-asterix-und-maestria/1686182697",
+        "deezer": "https://www.deezer.com/de/album/218391822",
+        "spotify": "https://open.spotify.com/album/58RCOoFsYBDfhVOrvWdYOY"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/29-asterix-und-maestria"
+    },
+    {
+      "id": "asterix-030",
+      "number": 30,
+      "type": "regular",
+      "title": "Obelix auf Kreuzfahrt",
+      "date": "2019-05-10",
+      "age": null,
+      "description": "Ein Schiff Cäsars ist von Sklaven gestohlen worden, die damit ins gallische Dorf segeln wollen. Bei der Verteilung des Zaubertranks geht Obelix wie üblich leer aus – und als er schmollend im Dorf zurückbleibt, wird er versteinert aufgefunden. Kein Trank und kein Wildschweinbraten helfen, doch schließlich erwacht er hungrig aus der Versteinerung: als kleines Kind. Die geflohenen Sklaven sind unterdessen im Dorf angekommen, und die Galeere wird herbeigeschafft.",
+      "cover": "covers/asterix-030.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMYDR4",
+        "apple": "https://music.apple.com/de/album/30-obelix-auf-kreuzfahrt/1686279004",
+        "deezer": "https://www.deezer.com/de/album/218427912",
+        "spotify": "https://open.spotify.com/album/0zQ5SgloZdA5CaBcC0TMec"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/30-obelix-auf-kreuzfahrt"
+    },
+    {
+      "id": "asterix-031",
+      "number": 31,
+      "type": "regular",
+      "title": "Asterix und Latraviata",
+      "date": "2019-09-06",
+      "age": null,
+      "description": "Zum gemeinsamen Geburtstag überraschen die Mütter von Asterix und Obelix das Dorf – und mischen gleich in allem mit. Währenddessen lässt der Präfekt von Condate ihre Männer festnehmen, weil Schwert und Helm aus Cäsars Besitz gestohlen worden sein sollen. Um die gestohlenen Stücke zurückzuholen, schiebt der Zenturio Pompejus die Schauspielerin Latraviata als Falbala ins Dorf, Obelix’ heimliche Liebe. Die Täuschung fliegt auf, es kommt zu Prügeleien – und am Ende rechnen alle Beteiligten miteinander ab.",
+      "cover": "covers/asterix-031.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSPQS9N",
+        "apple": "https://music.apple.com/de/album/31-asterix-und-latraviata/1686285935",
+        "deezer": "https://www.deezer.com/de/album/218394922",
+        "spotify": "https://open.spotify.com/album/4NOaEdhZJPIPIw7UlvPprG"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/31-asterix-und-latraviata"
+    },
+    {
+      "id": "asterix-032",
+      "number": 32,
+      "type": "regular",
+      "title": "Asterix plaudert aus der Schule",
+      "date": "2019-11-29",
+      "age": null,
+      "description": "Diesmal keine zusammenhängende Geschichte, sondern eine Sammlung kurzer Abenteuer rund ums Dorf, eingerahmt von einer „Pressekonferenz“ des Häuptlings. Asterix und Obelix sammeln die Schulkinder ein, Miraculix erklärt, warum Lernen so wichtig ist, und die kleinen Gallier haben mächtig eigene Ideen. Dazu kommen kleine Fehden, Feste und ein Blick darauf, wie man Asterix künftig zeichnen könnte.",
+      "cover": "covers/asterix-032.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSJZY37",
+        "apple": "https://music.apple.com/de/album/32-asterix-plaudert-aus-der-schule/1686266494",
+        "deezer": "https://www.deezer.com/de/album/218706142",
+        "spotify": "https://open.spotify.com/album/2vLhCA6PV0W0gK3egjW5o9"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/32-asterix-plaudert-aus-der-schule"
+    },
+    {
+      "id": "asterix-033",
+      "number": 33,
+      "type": "regular",
+      "title": "Gallien in Gefahr",
+      "date": "2020-07-24",
+      "age": null,
+      "description": "Asterix und Obelix bemerken, dass alles Leben wie erstarrt scheint – ein UFO hat in der Nähe gelandet. Der Außerirdische Tuun hat schlicht vergessen, sein lähmendes Antikollisionsmagnetfeld abzuschalten, und bittet die Gallier nun um Hilfe im Kampf gegen die Nagmas, eine andere außerirdische Macht. Beide Seiten haben es auf den Zaubertrank abgesehen und liefern sich eine Massenschlägerei, in der auch die Helden stecken. Am Ende wächst der Trank bei den Fremden zur Riesengröße, und Tuun verwischt die Erinnerung der Dorfbewohner an den seltsamen Besuch.",
+      "cover": "covers/asterix-033.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSMCBXP",
+        "apple": "https://music.apple.com/de/album/33-gallien-in-gefahr/1686219407",
+        "deezer": "https://www.deezer.com/de/album/218704582",
+        "spotify": "https://open.spotify.com/album/1JERvjvC27ciO2xDMs7cq7"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/33-gallien-in-gefahr"
+    },
+    {
+      "id": "asterix-034",
+      "number": 34,
+      "type": "regular",
+      "title": "Asterix & Obelix feiern Geburtstag",
+      "date": "2020-12-04",
+      "age": null,
+      "description": "Ein Jubiläumsband: Autor Albert Uderzo lässt die Helden kurz altern – doch nachdem Obelix ihn verprügelt hat, besinnt er sich eines Besseren. Dann ist Geburtstag, und Asterix und Obelix bekommen von allen Figuren ihrer Abenteuer Besuch und Geschenke; nur den Brief von Falbala kann Obelix nicht lesen. Troubadix richtet unterdessen die Castingshow „Gallien sucht den Superbarden“ aus – und Cäsars Racheakt mit Rizinusöl-Wein wird von Miraculix vereitelt.",
+      "cover": "covers/asterix-034.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSNXQQJ",
+        "apple": "https://music.apple.com/de/album/34-asterix-obelix-feiern-geburtstag/1686244962",
+        "deezer": "https://www.deezer.com/de/album/219041382",
+        "spotify": "https://open.spotify.com/album/6Vx0vK5VcR2cCknyapllBw"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/34-asterix-obelix-feiern-geburtstag"
+    },
+    {
+      "id": "asterix-035",
+      "number": 35,
+      "type": "regular",
+      "title": "Asterix bei den Pikten",
+      "date": "2021-03-05",
+      "age": null,
+      "description": "Asterix und Obelix finden am Strand einen eingefrorenen Mann: einen Pikten aus Kaledonien, dem heutigen Schottland. Im Dorf aufgetaut bringt er zunächst nur moderne Liedtitel hervor, und die Frauen sind von dem Fremden ganz angetan – das Dorf erfährt eine Umgestaltung mit Tartanmustern und neuer Mode. Als der Pikte Mac Aphon sich dank Miraculix’ Genesungstrunk wieder erinnert, begleiten ihn die Gallier in seine Heimat, wo die Clans seit dem Tod des letzten Königs zerstritten sind.",
+      "cover": "covers/asterix-035.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSPTFDQ",
+        "apple": "https://music.apple.com/de/album/35-asterix-bei-den-pikten/1686245310",
+        "deezer": "https://www.deezer.com/de/album/219042422",
+        "spotify": "https://open.spotify.com/album/2pGSPUtNWNhdpky1fYxMPD"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/35-asterix-bei-den-pikten"
+    },
+    {
+      "id": "asterix-036",
+      "number": 36,
+      "type": "regular",
+      "title": "Der Papyrus des Cäsar",
+      "date": "2015-12-18",
+      "age": null,
+      "description": "In Cäsars „De bello gallico“ fehlt auf einmal ein Kapitel: „Rückschläge im Kampf gegen die unbeugsamen Gallier“. Der numidische Schreiber Bigdatha gibt eine Abschrift der unzensierten Rolle an den Kolporteur Polemix, der sie ins Dorf bringt – Gutemine drängt, die Unwahrheit zu bekämpfen. Caesars Verleger Syndicus versucht mit Spionage, den Papyrus zurückzuholen, und lässt Polemix gefangennehmen. Doch das gallische Nachrichtennetzwerk alarmiert die abwesenden Helden, und es kommt zum Kampf um die Rolle.",
+      "cover": "covers/asterix-036.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSP2DY1",
+        "apple": "https://music.apple.com/de/album/36-der-papyrus-des-c%C3%A4sar/1686068118",
+        "deezer": "https://www.deezer.com/de/album/218456542",
+        "spotify": "https://open.spotify.com/album/1te20zvwrYLiT7FLPy2yeN"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/36-der-papyrus-des-caesar"
+    },
+    {
+      "id": "asterix-037",
+      "number": 37,
+      "type": "regular",
+      "title": "Asterix in Italien",
+      "date": "2019-02-22",
+      "age": null,
+      "description": "Der korrupte Senator Lactus Bifidus lenkt mit einem Wagenrennen quer durch Italien davon ab, dass er die Gelder für die Straßen veruntreut hat. Obelix, dem eine Wahrsagerin den Sieg prophezeit hat, fährt als Wagenlenker mit, Asterix gibt die Begleitung. Nach einer unerklärlichen Häufung von Unfällen decken die Gallier auf, dass das Rennen manipuliert ist. Obelix gewinnt am Ende den Pokal – und gibt ihn weiter, bis er bei den Lusitanern landet, deren Wagen ständig kaputt ist.",
+      "cover": "covers/asterix-037.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSPN618",
+        "apple": "https://music.apple.com/de/album/37-asterix-in-italien/1686270826",
+        "deezer": "https://www.deezer.com/de/album/218395022",
+        "spotify": "https://open.spotify.com/album/1qAf38FEbsBPopGn7NYT1P"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/37-asterix-in-italien"
+    },
+    {
+      "id": "asterix-038",
+      "number": 38,
+      "type": "regular",
+      "title": "Die Tochter des Vercingetorix",
+      "date": "2021-06-04",
+      "age": null,
+      "description": "Adrenaline, die Tochter des Vercingetorix, taucht mit zwei Arverner-Häuptlingen im Dorf auf – auf der Flucht vor den Römern. Die rebellische Teenagerin mit rotem Zopf ist kaum zu bändigen, und ihre kritischste Eigenschaft: Sie haut gerne ab. Caesar will neben dem Mädchen vor allem ihren Halsring, das Symbol des gallischen Widerstands. Als Adrenaline mit der Dorfjugend zur sagenumwobenen Insel Thule aufbrechen will, startet das Dorf eine groß angelegte Rettungsaktion auf offener See.",
+      "cover": "covers/asterix-038.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MSPFCYK",
+        "apple": "https://music.apple.com/de/album/38-die-tochter-des-vercingetorix/1686271921",
+        "deezer": "https://www.deezer.com/de/album/225200992",
+        "spotify": "https://open.spotify.com/album/69GsPW0ekc7AXnc5zCP3CH"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/38-die-tochter-des-vercingetorix"
+    },
+    {
+      "id": "asterix-039",
+      "number": 39,
+      "type": "regular",
+      "title": "Asterix und der Greif",
+      "date": "2022-02-18",
+      "age": null,
+      "description": "Cäsar schickt eine Expedition ins unerforschte Barbaricum, um dort einen Greif zu fangen und in Rom zur Schau zu stellen. Der Schamane Terrine ersieht das Unheil und bittet seinen Freund Miraculix in einem Traum um Hilfe: Der Greif ist das heiligste Tier seines Stammes. Asterix, Obelix und Miraculix reisen zu den Sarmaten, bei denen die Frauen als kriegerische Nomadinnen leben und die Männer den Haushalt schmeißen. Als die Römer Terrines Nichte als Führerin gefangen nehmen, setzt Asterix auf „gallische Diplomatie“ – bevor die Frauen angreifen.",
+      "cover": "covers/asterix-039.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09RTV8PQ3",
+        "apple": "https://music.apple.com/de/album/39-asterix-und-der-greif/1686269459",
+        "deezer": "https://www.deezer.com/de/album/293153082",
+        "spotify": "https://open.spotify.com/album/4hxu6Gmh28aHojCcTFGXGt"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/39-asterix-und-der-greif"
+    },
+    {
+      "id": "asterix-040",
+      "number": 40,
+      "type": "regular",
+      "title": "Die weiße Iris",
+      "date": "2024-02-02",
+      "age": null,
+      "description": "Die Römer starten einen neuen Versuch: Der Arzt Visusversus bringt den Galliern positives Denken, Achtsamkeit und gesunde Ernährung bei – die „weiße Iris“ als Symbol. Der übliche Dorfstreit verstummt, Verleihnix angelt plötzlich selbst frisch, und die Gallier schwören der Gewalt ab. Doch Visusversus macht auch die Legionäre von Babaorum kampffit und entführt schließlich Gutemine nach Lutetia, um sie an Cäsar auszuliefern. Majestix reist ihr hinterher – und am Ende finden sich die beiden im Publikum eines Theaters wieder.",
+      "cover": "covers/asterix-040.webp",
+      "links": {
+        "amazon": "http://www.amazon.de/dp/https://www.amazon.de/dp/B0CTCX6DYT",
+        "apple": "https://music.apple.com/de/album/40-die-weisse-iris/1727717723",
+        "deezer": "https://www.deezer.com/de/album/540094322",
+        "spotify": "https://open.spotify.com/album/2ZqMGWvlljUKos4t9S3j6v"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/40-die-weisse-iris"
+    },
+    {
+      "id": "asterix-041",
+      "number": 41,
+      "type": "regular",
+      "title": "Asterix in Lusitanien",
+      "date": "2025-12-19",
+      "age": null,
+      "description": "Der ehemalige Sklave Schnurres bittet die Gallier um Hilfe: Sein Freund Schãoprozes, ein Garum-Produzent aus Lusitanien, sitzt zu Unrecht im Hochsicherheitsgefängnis von Olisipo – angeblich hat er Cäsar vergiften wollen. Asterix und Obelix segeln mit dem phönizischen Händler Epidemais los, um ihn zu befreien und seine Unschuld zu beweisen. Unterwegs staunt Obelix über einen Steinbruch ohne Hinkelsteine. Doch hinter der Anschuldigung steckt ein Konkurrent, der Cäsar für seine eigene Garum-Firma zu gewinnen versucht.",
+      "cover": "covers/asterix-041.webp",
+      "links": {
+        "apple": "https://music.apple.com/de/album/41-asterix-in-lusitanien/1862733401",
+        "deezer": "https://www.deezer.com/album/880889092",
+        "spotify": "https://open.spotify.com/album/0iXw4Qg5jVG6RZjSLgwJG4"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/41-asterix-in-lusitanien"
+    },
+    {
+      "id": "asterix-special-der-goldene-hinkelstein",
+      "number": null,
+      "type": "special",
+      "title": "Der goldene Hinkelstein",
+      "date": "2020-10-21",
+      "age": null,
+      "description": "Troubadix will am Bardenwettstreit um den Goldenen Hinkelstein im Karnutenwald teilnehmen – Asterix und Obelix begleiten ihn als Leibwächter. Der römische General Eucalyptus lässt unterdessen einen guten Barden entführen, der für ihn singen soll: Ausgerechnet Troubadix gerät so ins Lager Babaorum und weigert sich standhaft, zu singen. Die Spur des beschrifteten Helms eines Zenturios führt die Gallier dorthin, wo sie den Barden befreien. Als Troubadix schließlich doch anhebt, bietet der General nur zu gern Waffenstillstand an – und im Dorf gibt es ein Festmahl.",
+      "cover": "covers/asterix-special-der-goldene-hinkelstein.webp",
+      "links": {
+        "amazon": "https://www.amazon.de/dp/B09MS3Y5NC",
+        "apple": "https://music.apple.com/de/album/der-goldene-hinkelstein/1686247373",
+        "deezer": "https://www.deezer.com/de/album/219041822",
+        "spotify": "https://open.spotify.com/album/1ujvJk1h8yqceFlJmtZd7d"
+      },
+      "pageLink": "https://kassettenkiste.de/hoerspiele/asterix/der-goldene-hinkelstein"
+    }
+  ]
+}

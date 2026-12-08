@@ -21,10 +21,12 @@ export interface SeriesConfig {
    */
   logo?: { onDark: string; onLight: string };
   /**
-   * Colours of the background symbol: `logo` = white/red/blue like the
-   * "???" of the DDF logos; default = outlines with the accent colour filled.
+   * Style of the background symbol: `logo` = white/red/blue like the "???" of
+   * the DDF logos; `outline` = every glyph as a faint outline (no filled
+   * glyph); default = outlines with the middle glyph filled in accent
+   * (a single glyph is filled).
    */
-  symbolColors?: 'logo';
+  symbolColors?: 'logo' | 'outline';
   /** Part of the name shown in accent in the wordmark (series without logo); default `symbol`. */
   wordmarkHighlight?: string;
   /** URL of `episodes.json`. */

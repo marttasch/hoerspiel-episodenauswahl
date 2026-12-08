@@ -17,6 +17,12 @@ Each series has a `source` in `config.py`, one module per website layout in
 | `ddf-site` | dreifragezeichen.de, dreifragezeichen-kids.de | everything (list cards + detail page) |
 | `tkkg-site` | tkkg.de | list modals (title, number, description, links/smart link) + detail page (date); smart links (`*.lnk.to`) resolved into per-platform links. Lists only Folge 100+ |
 | `play-europa` | play-europa.de product lists | list: number, title, description, cover; detail page: "Jetzt anhören" smart link (`EUROPA.lnk.to`) resolved into per-platform links, page used as "Mehr Infos". No date or age there |
+| `kassettenkiste` | kassettenkiste.de series pages | list rows (cover, "NN: Titel") + detail page: Erschienen (DD.MM.YYYY), Spotify/Deezer/Amazon Music links. No description or age; the amzn.to/audible buttons are identical series-level placeholders on every page and are dropped |
+
+Kassettenkiste keeps its unnumbered Sonderfolgen on a separate page
+(`specials_url` in config.py), which the source scrapes before the regular
+list: the incremental scrape stops early at known episodes, and a new special
+must not be missed because of that.
 
 A series can have `extra_sources` (more lists, each a dict merged over the
 series config): TKKG takes Folge 100+ from tkkg.de and the Retro-Archiv
@@ -116,7 +122,8 @@ remake is numbered like the classic series).
 
 Episodes the websites don't list can be added by hand in
 `scraper/manual/<series>.json`: a list of entries in the raw format. A manual
-entry replaces a scraped regular episode with the same number.
+entry replaces a scraped regular episode with the same number or the same
+page (`episode_key`; Asterix' unnumbered special has no number to match).
 
 ```json
 [
@@ -176,3 +183,7 @@ re-scrape and add manual entries where a source turns up.
 | Wickie | Apple lists the CGI remakes without the "(CGI)" suffix ("Folge N: …") | harmless while the play-europa smart links cover all platforms (they win) and catalog dates are off; watch it if a link ever has to be filled from the catalog |
 | Minions & Gru | Folge 7 "Minions & Monster": no Spotify or YouTube Music link | Edel Kids release without a resolvable smart link; no direct album URLs found (add once discoverable) |
 | Minions & Gru | entries not verifiable against any episode list | no website lists them; dates/links/covers taken once from Deezer/Apple + the label pages (Karussell, Edel Kids) |
+| Asterix | Folge 41 "Asterix in Lusitanien": no Amazon Music link | kassettenkiste carries only generic placeholders there (dropped by the source), and the catalogs fill Deezer/Apple links only |
+| Asterix | titles/dates/links frozen in `manual/asterix.json` | the 42 descriptions are hand-written (German Wikipedia album plots), so the manual entries replace all scraped ones (Wickie pattern); re-scrapes update only `raw/` until the file is refreshed |
+| Asterix | `age` always null | no source has age ratings for the series |
+| Asterix | album articles must be matched by title, never by navbox position | Wikipedia's Asterix navbox is ordered by French numbering, which differs from the German/Hörspiel order for bands 2–7 (German: 2 Kleopatra, 5 Goldene Sichel, 7 Goten) |

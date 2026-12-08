@@ -110,8 +110,16 @@ def load_raw(series_id):
         with open(manual_path, encoding="utf-8") as f:
             manual = json.load(f)
         numbers = {e["episode_number"] for e in manual if e.get("episode_number")}
-        # A manual entry replaces a scraped regular episode with the same number.
-        raw_list = [e for e in raw_list if e.get("episode_number", "").split("_")[0] not in numbers] + manual
+        # Also matched by page: unnumbered specials have no number to match
+        # (Asterix' "Der goldene Hinkelstein").
+        keys = {e["episode_key"] for e in manual if e.get("episode_key")}
+        # A manual entry replaces a scraped regular episode with the same
+        # number or the same page.
+        raw_list = [
+            e
+            for e in raw_list
+            if e.get("episode_number", "").split("_")[0] not in numbers and e.get("episode_key") not in keys
+        ] + manual
     return raw_list
 
 

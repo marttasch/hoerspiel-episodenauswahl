@@ -94,6 +94,18 @@ SERIES = {
             "exclude_patterns": [r"\(\s*cgi\s*\)$", r"seemannslieder", r"start from the day", r"\bnew way\b"],
         },
     },
+    "asterix": {
+        "name": "Asterix",
+        "source": "kassettenkiste",
+        "root_url": "https://kassettenkiste.de",
+        "list_url": "https://kassettenkiste.de/hoerspiele/asterix",
+        # The unnumbered Sonderfolge ("Der goldene Hinkelstein") has its own page.
+        "specials_url": "https://kassettenkiste.de/hoerspiele/asterix/sonderfolgen",
+        # Titles are the real album titles and may start with "Asterix"
+        # ("Asterix und Kleopatra") - nothing to strip.
+        "title_prefixes": [],
+        "catalog": {"deezer": [64859], "apple": [29282350]},
+    },
     "minions-gru": {
         "name": "Minions & Gru",
         # Not an Europa series and no website lists these as episodes: all 7

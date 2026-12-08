@@ -10,6 +10,9 @@ export const fuenfFreunde: SeriesConfig = {
   shortName: 'Fünf Freunde',
   group: 'klassiker',
   symbol: '5',
+  // Backdrop "5" as a faint outline like the other series' symbols
+  // (single glyphs are filled by default).
+  symbolColors: 'outline',
   wordmarkHighlight: 'Fünf',
   // Lime green of the series header on play-europa.de (darker on light for contrast).
   accent: { dark: '#9CCB2C', light: '#3D7A16' },
