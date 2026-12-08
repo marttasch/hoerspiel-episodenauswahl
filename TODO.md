@@ -6,13 +6,13 @@ Rollback point: tag `legacy-v1` (the app before the rebuild).
 
 ## ▶ Next session (handover 2026-12-08, after review round 3)
 
-State: everything merged into `main` (`--no-ff`, TODO order + `feat/text-logos` + `chore/ddf-strip-inhalt`) and pushed 2026-12-08 → live site has all 9 series with the new looks. Merged branches are deletable (ask first); `chore/todo-handover` is superseded, never merged — deletable.
+State: everything merged into `main` (`--no-ff`, TODO order + `feat/text-logos` + `chore/ddf-strip-inhalt`) and pushed 2026-12-08 → live site has all 9 series with the new looks. Merged local branches and `chore/todo-handover` deleted (2026-12-08).
 
 Screenshots: `~/Schreibtisch/suchlauf-review/` (night shots) + `~/Schreibtisch/suchlauf-review/review1|review2/` (round-1 fixes; originals in `/tmp/opencode/review1|2/`, scratch scripts outside those). Phone checks: dev server on the stack tip, `npm run dev -- --host 0.0.0.0 --port 3000` → `http://192.168.0.188:3000`.
 
 Flags from round 1 still to confirm:
 - Backdrop glyph-fit removed the "bleed off the right edge" look for **all** series (DDF ~20% smaller, ends at the edge) — inherent to "every glyph must be visible".
-- Asterix: backdrop is now the unblurred logo (no scrim, no asterisk); `public/series/asterix/backdrop.png` is unused — delete? (ask owner).
+- Asterix: backdrop is now the unblurred logo (no scrim, no asterisk); the old blurred `backdrop.png` is deleted (2026-12-08).
 - Hedda Hex lila accent is close to Die drei !!!'s purple.
 - Asterix group `klassiker` (proposed, unconfirmed).
 - Minions Folge 7 without Spotify/YouTube links (data gap, tracked in Known gaps).
