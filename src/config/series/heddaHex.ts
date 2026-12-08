@@ -9,8 +9,12 @@ export const heddaHex: SeriesConfig = {
   shortName: 'Hedda Hex',
   group: 'kids',
   symbol: 'HEX',
-  accent: { dark: '#C02C86', light: '#B0237A' },
-  // No clean logo file available: headers show a wordmark.
+  // Lila of the logo's "Hedda" (owner decision 2026-12-08, was magenta).
+  accent: { dark: '#B05CD6', light: '#7B2E9E' },
+  // No clean logo file available: own text logo in Griffy
+  // (`scraper/text_logos.py`), also the unblurred page backdrop.
+  logo: { onDark: `${base}logo-on-dark.png`, onLight: `${base}logo-on-light.png` },
+  backdrop: { type: 'logo' },
   dataUrl: `${base}episodes.json`,
   assetBase: base,
   platforms: defaultPlatforms,
