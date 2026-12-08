@@ -27,6 +27,13 @@ export interface SeriesConfig {
    * (a single glyph is filled).
    */
   symbolColors?: 'logo' | 'outline';
+  /**
+   * Page background behind the hero on Zufall/Folge. Default (unset): the
+   * series symbol as giant glyphs. `image`: the given bitmap (e.g. a series'
+   * lettering logo) instead of the glyph, shown blurred and dimmed — it is
+   * the backdrop, not content.
+   */
+  backdrop?: { type: 'image'; src: string };
   /** Part of the name shown in accent in the wordmark (series without logo); default `symbol`. */
   wordmarkHighlight?: string;
   /** URL of `episodes.json`. */

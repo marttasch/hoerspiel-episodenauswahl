@@ -4,25 +4,38 @@ Status tracking across sessions. Each phase is done on its own branch off `main`
 
 Rollback point: tag `legacy-v1` (the app before the rebuild).
 
-## ▶ Next session (handover 2026-12-06)
+## ▶ Next session (handover 2026-12-07, review round 1)
 
-State: `main` = live site with 6 series (DDF, TKKG, Die drei !!!, Fünf Freunde, DDF Kids, Hedda Hex), pushed and deployed. Branch `chore/todo-more-series` (TODO updates only) is not merged yet: ask, then merge `--no-ff`.
+State: `main` = live site with 6 series, 5 local commits ahead of origin (TODO merge `5cb0028`; `chore/todo-more-series` is merged, branch deletable). `chore/todo-handover` (`e2ce168`, night handover) is superseded by this section — deletable. Nothing pushed.
 
-Open, in suggested order:
-1. **Review Minions & Gru** (Phase 4c): branch `feat/series-minions-gru` is done, not merged. Screenshots (dark mode) under `/tmp/opencode/minions-gru/`: `serien.png`, `zufall.png`, `folge-5.png`. Design proposals to confirm: group `kids`, accent minion yellow `#FFE23E`/ochre `#9A7B00`, symbol `M&G`, wordmark highlight "Minions". Details in the Phase 4c result line.
-2. **Review Wickie** (Phase 4c): branch `feat/series-wickie` (stacked on Minions & Gru) is done, not merged. Screenshots (dark mode) under `/tmp/opencode/wickie/`: `serien.png`, `zufall.png`, `folge-1.png`. ~~Proposals to confirm: group `kids` (series is from the 1970s), accent nordic sea blue `#4FA8C9`/teal `#0F5F7A`, symbol `W`, short name "Wickie", fontana dates as `YYYY-01-01`.~~ Dates resolved: all 15 Wickie episodes get `date: null` (`fix/wickie-no-dates`, decision 2026-12-07). Details in the Phase 4c result line.
-3. **Review Asterix** (Phase 4c): branch `feat/series-asterix` (stacked on Wickie) is done, not merged. Screenshots (dark mode) under `/tmp/opencode/asterix/`: `serien.png`, `zufall.png`, `folge-1.png`, `special.png`. Proposals to confirm: group `klassiker`, accent Asterix yellow `#FFC61E`/ochre `#8A6E00` (third yellow next to TKKG and Minions), symbol `*`, wordmark fully in accent. Details + flagged decisions in the Phase 4c result line.
-4. Optional checks: the filled "5" backdrop of Fünf Freunde (user may want an outline); rebuild DDF once to strip its one leading "Inhalt:" (`build.py --series ddf`).
-5. Data gaps of all series: `scraper/README.md` → "Known gaps".
-6. Ideas noted earlier: Phase 5 (PWA & polish), "Later".
+Review round 1 done (owner checked on his phone, decisions recorded below under "Review fixes"). All work is stacked; after approval merge `--no-ff` in this order:
 
-Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests in a row → use `--delay 1.0`; full scrapes go to a scratch folder (`--out`), then `catalog.py --raw`, copy into `scraper/raw/`, `build.py`, `validate.py`. Screenshots: headless Chromium (playwright-core) against the LAN dev server (`npx vite --host 0.0.0.0 --port 3001`).
+1. `feat/series-minions-gru` → 2. `feat/series-wickie` → 3. `feat/series-asterix` (tip `edb3bd4` already includes the approved Fünf Freunde outline merge) → 4. `fix/series-card-collage` → 5. `fix/drei-ausrufezeichen-backdrop` → 6. `fix/wickie-no-dates` → 7. `feat/fuenf-freunde-accent` → 8. `feat/asterix-look` (current tip)
+9. Independent, off `main`: `chore/ddf-strip-inhalt` (data-only, one line: ddf-115 loses "Inhalt: "). When merging it, drop the now-stale "Inhalt:" row in `scraper/README.md` → "Known gaps".
+10. Push after approval (deploys the 9-series Serien picker with the new looks).
+
+Screenshots: `~/Schreibtisch/suchlauf-review/` (night shots) + `~/Schreibtisch/suchlauf-review/review1|review2/` (round-1 fixes; originals in `/tmp/opencode/review1|2/`, scratch scripts outside those). Phone checks: dev server on the stack tip, `npm run dev -- --host 0.0.0.0 --port 3000` → `http://192.168.0.188:3000`.
+
+Flags from round 1 still to confirm:
+- Backdrop glyph-fit removed the "bleed off the right edge" look for **all** series (DDF ~20% smaller, ends at the edge) — inherent to "every glyph must be visible".
+- Asterix light-mode backdrop scrim 70% (warm-grey wash; 60% more poster, 85% more subtle) + header logo on-light in official red (alternative: dark ink + red asterisk).
+- Asterix group `klassiker` (proposed, unconfirmed).
+- Minions Folge 7 without Spotify/YouTube links (data gap, tracked in Known gaps).
+
+Still open afterwards: data gaps of all series (`scraper/README.md` → "Known gaps"), Phase 5 (PWA & polish), "Later" ideas.
+
+Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests in a row → use `--delay 1.0`; full scrapes go to a scratch folder (`--out`), then `catalog.py --raw`, copy into `scraper/raw/`, `build.py`, `validate.py`. Screenshots: headless Chromium (playwright-core) against the LAN dev server (`npx vite --host 0.0.0.0 --port 3001`). New source: kassettenkiste.de (Asterix) – small hobby site, use `--delay 1.0`.
 
 ## Review fixes (2026-12-07, stacked branches off `feat/series-asterix`)
 - [x] `fix/series-card-collage` – Serien poster cards: `collageEpisodes` now cycles covers through all 15 slots when a series has fewer regular covers (Minions & Gru has 7), so the tilted collage fills the card background. Series with enough covers pick exactly the same covers as before (verified pixel-identical DDF card). Screenshots: `/tmp/opencode/review1/collage/` (minions before/after, ddf after control).
 - [x] `fix/drei-ausrufezeichen-backdrop` – `SymbolBackdrop` glyphs were anchored 70px past the app column, clipping the last glyph away (only two "!" of Die drei !!! visible on Folge; TKKG's "T" was fully cut). The glyph row now sits inside the column and is scaled down around its right edge (measured, re-fit after font load/resize) so every symbol fits: "!!!", "???", TKKG, M&G, HEX, W, 5, * all fully visible on Zufall + Folge at 360/412/1000px (54 page checks). Single-glyph symbols keep their size, wide ones shrink to fit. Screenshots: `/tmp/opencode/review1/backdrop/` (three-! Folge before/after + Zufall, DDF + TKKG after).
 - [x] `fix/wickie-no-dates` – Wickie: all 15 episodes get `date: null` (owner decision 2026-12-07): the fontana years (`YYYY-01-01`) went away — a year-only fact showed up as a made-up "01.01.1974" in the Folge meta line. `scraper/manual/wickie.json` cleared, rebuilt (`build.py --series wickie`), validate shows the expected 15 "no date" warnings (tracked, fine). Meta line shows "FOLGE N" only, no year anywhere. Kids group confirmed, unchanged.
 - [x] `feat/fuenf-freunde-accent` – Fünf Freunde accent → old sepia/amber (owner decision 2026-12-07, was lime/green): dark `#D9A24B` (bright amber, dark ink via `--on-accent`), light `#87571F` (sepia brown). Aged-paper, vintage case-file feel for the detective series; clearly browner than TKKG's gold `#FED915`, no clash with Hedda's magenta. Wordmark highlight "Fünf" follows the accent automatically (verified). Screenshots (dark + light): `/tmp/opencode/review2/fuenf-freunde/` (`zufall-*`, `serien-*` incl. card close-ups).
+- [x] `feat/asterix-look` – Asterix look (owner decisions 2026-12-07, stacked on the accent branch):
+  - **Accent** → gaulish forest green (was the third yellow): dark `#3E9B4F` (lively, dark ink via `--on-accent`), light `#2E6B3E`. Distinct from Wickie's nordic blue; the yellow lives on in the backdrop and header logo. Covered by `onAccentFor` tests.
+  - **Backdrop** – new config option `backdrop: { type: 'image', src }` on `SeriesConfig` (`src/types/Series.ts`): when set, Zufall + Folge show the image blurred + scrimmed instead of the giant glyph (`SeriesBackdrop` picks, new `BackdropImage`). All other series unchanged (DDF control screenshot). For Asterix: the official German lettering as a public-domain vector (Wikimedia Commons `File:AsterixDeutsch.svg`, render committed as `scraper/logos/asterix-lettering.png`) — recoloured to the album yellow `#FFC61E`, ® mark cut away, red asterisk `#E2001A` drawn after the X, on a black band (`scraper/asterix_logo.py` → `public/series/asterix/backdrop.png`, 1500×477, ~50 KB, **not precached** — vite precaches only `series/*/logo-*.png`). Rendered blurred (64 px) + scrim (`bg-bg/70` light / `45` dark), `object-right` so the X + asterisk stay in view; text contrast checked (dark ≥ 10:1, light ≥ 5:1).
+  - **Header/Serien logo** – the same lettering now also serves as the header `logo` (was a wordmark fully in accent): `logo-on-dark.png` = yellow letters + red asterisk, `logo-on-light.png` = the official red lettering (on-light alternative not taken: dark ink + red asterisk, like logos.py treats coloured logos). Precached like the other series' logos. Flagged for review.
+  - Screenshots (dark + light): `/tmp/opencode/review2/asterix/` (`zufall-*`, `folge-1-*`, `serien-*` incl. card close-ups, `ddf-zufall-control-*`).
 
 
 ## Phase 0 – Setup (`chore/project-setup`)
@@ -208,3 +221,4 @@ Sources: own series site where usable (tkkg.de), else play-europa.de product lis
 - 2026-12-05: Favoriten: list layout, last added first, remove with 5 s undo, empty state with hint + buttons (user).
 - 2026-12-05: Zufall header: heart button top right (user); scan goes directly to the target with a small wobble instead of the end-to-end sweep (user).
 - 2026-12-07: Fünf Freunde accent = old sepia/amber, not green (owner): dark `#D9A24B`, light `#87571F`.
+- 2026-12-07: Asterix accent = gaulish forest green (owner): dark `#3E9B4F`, light `#2E6B3E`; the "*" backdrop is replaced by the official lettering as a blurred image (new `backdrop: { type: 'image' }` series option).

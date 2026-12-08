@@ -62,6 +62,7 @@ python scraper/catalog.py --series all    # fill dates/links/missing episodes fr
 python scraper/build.py --series all      # raw → episodes.json + WebP covers
 python scraper/validate.py                # consistency checks (exit 1 on errors)
 python scraper/logos.py                   # light/dark logo variants (sources: scraper/logos/, one-off)
+python scraper/asterix_logo.py            # Asterix lettering → logo variants + blurred backdrop image
 ```
 
 `build.py` only creates covers that don't exist yet. Originals come from
