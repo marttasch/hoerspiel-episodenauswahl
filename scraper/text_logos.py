@@ -8,9 +8,9 @@ free display font (committed in scraper/fonts/, licences next to them):
     hedda-hex  Griffy (OFL)               – witchy hand lettering, "Hedda" lila,
                                           "Hex" cyan with dark outline (cover look)
 
-Fünf Freunde gets its official lettering instead: keyed out of play-europa's
-series tile (scraper/logos/fuenf-freunde-kachel.jpg, white on green, 300 px),
-upscaled 4x – white on dark, dark ink on light.
+Fünf Freunde gets its official lettering instead (mask keyed from three
+1500 px covers, scraper/logos/fuenf-freunde-lettering.png) – white on dark,
+dark ink on light.
 
 The logos serve the header, the Serien card and (unblurred) the Zufall/Folge
 backdrop (`backdrop: { type: 'logo' }`).
@@ -83,29 +83,22 @@ def main():
     fuenf_freunde()
 
 
-FF_TILE = os.path.join(ROOT, "scraper", "logos", "fuenf-freunde-kachel.jpg")
-FF_BOX = (4, 70, 296, 166)  # lettering incl. "Enid Blyton" and the TM mark
-FF_SCALE = 4
-# The tile's green has blue <= 71, the white lettering ~255: the blue channel
-# gives the coverage (anti-aliased edges keep partial alpha).
-FF_BG_BLUE, FF_FULL_BLUE = 80, 235
+# Keyed lettering mask (L = coverage), committed. Made once from the 1500 px
+# play-europa covers of Folge 171–173 (same lettering position on all three):
+# per-pixel minimum of min(R, G, B) over the covers keeps only the white
+# lettering (the varying artwork underneath drops out), then a ramp
+# 150 → 225 gives the alpha, cropped above the episode subtitle.
+FF_LETTERING = os.path.join(ROOT, "scraper", "logos", "fuenf-freunde-lettering.png")
 
 
 def fuenf_freunde():
-    src = Image.open(FF_TILE).convert("RGB").crop(FF_BOX)
-    src = src.resize((src.width * FF_SCALE, src.height * FF_SCALE), Image.LANCZOS)
+    mask = Image.open(FF_LETTERING).convert("L")
     out = os.path.join(ROOT, "public", "series", "fuenf-freunde")
     for theme, colour in (("dark", (255, 255, 255)), ("light", INK)):
-        im = Image.new("RGBA", src.size)
-        src_px, px = src.load(), im.load()
-        for y in range(src.height):
-            for x in range(src.width):
-                b = src_px[x, y][2]
-                a = max(0.0, min(1.0, (b - FF_BG_BLUE) / (FF_FULL_BLUE - FF_BG_BLUE)))
-                if a:
-                    px[x, y] = (*colour, round(a * 255))
+        im = Image.new("RGBA", mask.size, (*colour, 0))
+        im.putalpha(mask)
         path = os.path.join(out, f"logo-on-{theme}.png")
-        im.crop(im.getbbox()).save(path, optimize=True)
+        im.save(path, optimize=True)
         print(path)
 
 
