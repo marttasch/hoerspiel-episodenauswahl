@@ -18,6 +18,10 @@ Open, in suggested order:
 
 Scraper tips: play-europa smart links (`*.lnk.to`) rate-limit after ~80 requests in a row → use `--delay 1.0`; full scrapes go to a scratch folder (`--out`), then `catalog.py --raw`, copy into `scraper/raw/`, `build.py`, `validate.py`. Screenshots: headless Chromium (playwright-core) against the LAN dev server (`npx vite --host 0.0.0.0 --port 3001`).
 
+## Review fixes (2026-12-07, stacked branches off `feat/series-asterix`)
+- [x] `fix/series-card-collage` – Serien poster cards: `collageEpisodes` now cycles covers through all 15 slots when a series has fewer regular covers (Minions & Gru has 7), so the tilted collage fills the card background. Series with enough covers pick exactly the same covers as before (verified pixel-identical DDF card). Screenshots: `/tmp/opencode/review1/collage/` (minions before/after, ddf after control).
+
+
 ## Phase 0 – Setup (`chore/project-setup`)
 - [x] Tag current main as `legacy-v1`
 - [x] Add TODO.md (this file)

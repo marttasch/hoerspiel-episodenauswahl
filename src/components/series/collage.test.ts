@@ -11,8 +11,14 @@ describe('collageEpisodes', () => {
     expect(collageEpisodes(episodes, 3).map((e) => e.number)).toEqual([9, 5, 1]);
   });
 
-  it('returns all regular episodes when there are fewer than asked for', () => {
-    expect(collageEpisodes([regular(1), regular(2), special('a')], 5).map((e) => e.number)).toEqual([2, 1]);
+  it('cycles covers through all slots when there are fewer than asked for', () => {
+    expect(collageEpisodes([regular(2), regular(1), special('a')], 5).map((e) => e.number)).toEqual([
+      2, 1, 2, 1, 2,
+    ]);
+  });
+
+  it('returns nothing without regular episodes', () => {
+    expect(collageEpisodes([special('a')], 5)).toEqual([]);
   });
 });
 

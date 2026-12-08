@@ -84,9 +84,9 @@ function CoverCollage({ series, episodes }: { series: SeriesConfig; episodes: Ep
         data-testid="cover-collage"
         className="absolute top-[-55%] left-[-18%] grid w-[136%] -rotate-[8deg] grid-cols-5 gap-1.5 transition-transform duration-700 ease-out group-hover:scale-105"
       >
-        {covers.map((episode) => (
+        {covers.map((episode, i) => (
           <img
-            key={episode.id}
+            key={`${episode.id}-${i}`}
             src={`${series.assetBase}${episode.cover}`}
             alt=""
             decoding="async"
