@@ -84,8 +84,17 @@ def detect_type(raw, series_id):
     return "regular"
 
 
-def is_excluded(raw):
+def is_excluded(raw, series_id, ep_type):
+    """Should the build leave this entry out? The global patterns drop only
+    specials and boxes - regular episodes are never excluded (decision
+    2026-12-05) - while a series' own `exclude_title_patterns` drop every
+    entry, regular ones included (Wickie: the CGI remake is numbered like the
+    classic series)."""
     title = raw["episode_title"].lower()
+    if any(re.search(p, title) for p in SERIES[series_id].get("exclude_title_patterns", [])):
+        return True
+    if ep_type == "regular":
+        return False
     description = (raw.get("episode_description") or "")[:120].lower()
     return any(re.search(p, title) for p in EXCLUDE_TITLE_PATTERNS) or any(
         re.search(p, description) for p in EXCLUDE_DESCRIPTION_PATTERNS
@@ -173,7 +182,7 @@ def build(series_id, download):
     episodes, problems, used_ids, seen, excluded = [], [], set(), set(), 0
     for raw in raw_list:
         ep_type = detect_type(raw, series_id)
-        if ep_type != "regular" and is_excluded(raw):
+        if is_excluded(raw, series_id, ep_type):
             excluded += 1
             continue
         same = (raw["episode_title"], raw.get("episode_date"))

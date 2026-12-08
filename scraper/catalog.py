@@ -48,10 +48,10 @@ def strip_prefixes(title, prefixes):
     return title
 
 
-def parse_album(title, prefixes):
+def parse_album(title, prefixes, excludes=()):
     """(number, episode title) of a catalog album, or None."""
     title = strip_prefixes(" ".join(title.split()), prefixes)
-    if any(re.search(p, title, re.I) for p in CATALOG_EXCLUDE_PATTERNS):
+    if any(re.search(p, title, re.I) for p in [*CATALOG_EXCLUDE_PATTERNS, *excludes]):
         return None
     match = NUMBERED.match(title)
     if not match:
@@ -120,7 +120,8 @@ def build_catalog(session, cfg):
 
 def add_album(catalog, album, cfg):
     """Add a numbered album to the catalog (number → title, date, links, cover)."""
-    parsed = parse_album(album["title"], cfg["title_prefixes"])
+    excludes = cfg.get("catalog", {}).get("exclude_patterns", [])
+    parsed = parse_album(album["title"], cfg["title_prefixes"], excludes)
     if not parsed:
         return None
     number, title = parsed
@@ -171,6 +172,9 @@ def enrich(series_id, raw_dir):
                 if add_album(catalog, album, cfg) == int(number):
                     print(f"[{series_id}] found by search: Folge {number} {album['title']}")
     print(f"[{series_id}] catalog: {len(catalog)} numbered albums")
+    # A series can disable catalog dates (Wickie: only uniform 2015
+    # re-release and placeholder dates there); links are still filled.
+    fill_dates = cfg["catalog"].get("dates", True)
 
     site_numbers, dated, linked = set(), 0, 0
     for e in site:
@@ -179,7 +183,7 @@ def enrich(series_id, raw_dir):
             continue
         site_numbers.add(number)
         found = catalog[number]
-        if not e.get("episode_date") and found["date"]:
+        if fill_dates and not e.get("episode_date") and found["date"]:
             e["episode_date"] = german_date(found["date"])
             dated += 1
         merged = {**found["links"], **e.get("episode_links", {})}
@@ -188,14 +192,15 @@ def enrich(series_id, raw_dir):
             linked += 1
 
     by_title = 0
-    for e in site:
-        if not e.get("episode_date"):
-            found = date_by_title(e["episode_title"], albums)
-            if found:
-                e["episode_date"] = german_date(found)
-                by_title += 1
-    if by_title:
-        print(f"[{series_id}] {by_title} dates found by title")
+    if fill_dates:
+        for e in site:
+            if not e.get("episode_date"):
+                found = date_by_title(e["episode_title"], albums)
+                if found:
+                    e["episode_date"] = german_date(found)
+                    by_title += 1
+        if by_title:
+            print(f"[{series_id}] {by_title} dates found by title")
 
     listed = {int(e["episode_number"]) for e in site if (e.get("episode_number") or "").isdigit()}
     added = []
