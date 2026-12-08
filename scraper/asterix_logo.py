@@ -5,21 +5,15 @@ Wikimedia Commons (File:AsterixDeutsch.svg – the wordmark shapes without the
 French accent). scraper/logos/asterix-lettering.png is its 1280 px render:
 the letters in the plain logo red on transparency, plus a small ® mark.
 
-From that one render this writes three committed files:
+From that one render this writes two committed files (header, Serien card
+and, unblurred, the Zufall/Folge backdrop):
 
-    public/series/asterix/backdrop.png    page background for Zufall/Folge:
-                                          yellow letters + red asterisk on a
-                                          black band, heavily blurred by the
-                                          app (BackdropImage). NOT precached
-                                          (vite.config.ts precaches logo-*).
-    public/series/asterix/logo-on-dark.png   classic colourway: yellow
-    public/series/asterix/logo-on-light.png  letters + red asterisk (dark) /
-                                          official red lettering (light),
-                                          transparent background.
+    public/series/asterix/logo-on-dark.png   album yellow lettering
+    public/series/asterix/logo-on-light.png  official red lettering
+                                             (transparent background)
 
-The classic album look is yellow lettering with the red asterisk, on black;
-the asterisk (the name-giving pun: astérisque) is drawn here – the vector
-carries only the letters and the ® mark, which is cut away.
+The ® mark is cut away. Word only (owner decision 2026-12-08): `logo()` can
+still draw the red asterisk (the name-giving pun) but no longer does.
 
 Usage:
     python scraper/asterix_logo.py
@@ -36,7 +30,7 @@ OUT_DIR = os.path.join(ROOT, "public", "series", "asterix")
 
 YELLOW = (255, 198, 30)  # Asterix yellow of the album covers (#FFC61E)
 RED = (226, 0, 26)  # official logo red (#E2001A, fill of the PD vector)
-# Black band around the lettering for the backdrop; the star gets the space
+# Canvas around the lettering; the star (if drawn) gets the space
 # the ® mark frees up at the top right.
 BAND = (1500, 477)
 ASTERISK_CENTER = (1352, 168)
@@ -94,13 +88,7 @@ def main():
     # Owner decision 2026-12-08: only the word, no asterisk.
     logo(src, YELLOW, None).save(os.path.join(OUT_DIR, "logo-on-dark.png"), optimize=True)
     logo(src, RED, None).save(os.path.join(OUT_DIR, "logo-on-light.png"), optimize=True)
-
-    # Page backdrop: the same classic colourway on a black band.
-    band = Image.new("RGB", BAND, (0, 0, 0))
-    band.paste(lettering(src, YELLOW), (0, 0), lettering(src, YELLOW))
-    asterisk(band, RED)
-    band.save(os.path.join(OUT_DIR, "backdrop.png"), optimize=True)
-    print(f"logo-on-dark, logo-on-light, backdrop ({BAND[0]}x{BAND[1]}) -> {OUT_DIR}")
+    print(f"logo-on-dark, logo-on-light -> {OUT_DIR}")
 
 
 if __name__ == "__main__":
