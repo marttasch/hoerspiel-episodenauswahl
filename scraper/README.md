@@ -129,6 +129,12 @@ entry replaces a scraped regular episode with the same number.
 ]
 ```
 
+A series no website lists at all (Minions & Gru) is manual-only: `raw/<series>.json`
+is an empty list, every entry lives in `manual/<series>.json` (with
+`episode_image_name`, since catalog cover URLs all end in the same file name).
+`scrape.py` skips series without a `list_url`; dates/links/covers were taken from
+the Deezer/Apple APIs and the label pages instead of `catalog.py`.
+
 ## Known gaps
 
 As of 2026-12-06. Most are gaps in the sources themselves; check again after a
@@ -155,3 +161,5 @@ re-scrape and add manual entries where a source turns up.
 | Hedda Hex | no Spotify for Folge 5 | smart link only points to the artist |
 | Hedda Hex | Folgen 21, 27: only Apple + Deezer | no "Jetzt anhören" smart link on play-europa |
 | Wickie | not added yet | play-europa mixes the classic and the new series (numbers 1–15 twice) |
+| Minions & Gru | Folge 7 "Minions & Monster": no Spotify or YouTube Music link | Edel Kids release without a resolvable smart link; no direct album URLs found (add once discoverable) |
+| Minions & Gru | entries not verifiable against any episode list | no website lists them; dates/links/covers taken once from Deezer/Apple + the label pages (Karussell, Edel Kids) |

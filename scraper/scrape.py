@@ -113,6 +113,11 @@ def main():
 
     ids = list(SERIES) if args.series == "all" else [args.series]
     for series_id in ids:
+        cfg = SERIES[series_id]
+        if not cfg.get("list_url"):
+            # Manual-only series (no website with an episode list).
+            print(f"[{series_id}] no website source, only manual entries, skipped")
+            continue
         scrape(series_id, args.out, args.full, args.delay)
 
 
