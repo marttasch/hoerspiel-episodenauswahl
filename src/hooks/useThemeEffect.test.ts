@@ -9,6 +9,8 @@ describe('onAccentFor', () => {
     expect(onAccentFor('#0A2D73')).toBe('#FFFFFF'); // TKKG navy
     expect(onAccentFor('#9D6FD6')).toBe('#16171C'); // Die drei !!! light purple (dark mode)
     expect(onAccentFor('#582885')).toBe('#FFFFFF'); // Die drei !!! purple (light mode)
+    expect(onAccentFor('#D9A24B')).toBe('#16171C'); // Fünf Freunde amber (dark mode)
+    expect(onAccentFor('#87571F')).toBe('#FFFFFF'); // Fünf Freunde sepia brown (light mode)
   });
 
   it('keeps white text for the existing series accents', () => {

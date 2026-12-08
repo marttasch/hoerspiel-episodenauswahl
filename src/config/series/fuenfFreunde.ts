@@ -14,8 +14,10 @@ export const fuenfFreunde: SeriesConfig = {
   // (single glyphs are filled by default).
   symbolColors: 'outline',
   wordmarkHighlight: 'Fünf',
-  // Lime green of the series header on play-europa.de (darker on light for contrast).
-  accent: { dark: '#9CCB2C', light: '#3D7A16' },
+  // Old sepia/amber: aged-paper, case-file feel for the detective series
+  // (owner decision 2026-12-07, was the lime green of play-europa's header).
+  // Amber in dark mode (dark ink via --on-accent), sepia brown on light.
+  accent: { dark: '#D9A24B', light: '#87571F' },
   dataUrl: `${base}episodes.json`,
   assetBase: base,
   platforms: defaultPlatforms,
