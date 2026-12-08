@@ -165,7 +165,6 @@ re-scrape and add manual entries where a source turns up.
 | Series | Gap | Why |
 |---|---|---|
 | Die drei ??? | Folge 82 missing | not listed on dreifragezeichen.de |
-| Die drei ??? | one description starts with "Inhalt:" | fixed by build.py, applies at the next DDF build |
 | Die drei ??? Kids | Folgen 54 and 84 missing | not listed on dreifragezeichen-kids.de |
 | TKKG | Folgen 19, 20, 37 missing | not re-released in the Retro-Archiv, on no service |
 | TKKG | Folgen 222, 223, 234: no description | not on tkkg.de, added from the catalog |

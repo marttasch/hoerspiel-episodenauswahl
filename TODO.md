@@ -4,21 +4,16 @@ Status tracking across sessions. Each phase is done on its own branch off `main`
 
 Rollback point: tag `legacy-v1` (the app before the rebuild).
 
-## ▶ Next session (handover 2026-12-07, review round 1)
+## ▶ Next session (handover 2026-12-08, after review round 3)
 
-State: `main` = live site with 6 series, 5 local commits ahead of origin (TODO merge `5cb0028`; `chore/todo-more-series` is merged, branch deletable). `chore/todo-handover` (`e2ce168`, night handover) is superseded by this section — deletable. Nothing pushed.
-
-Review round 1 done (owner checked on his phone, decisions recorded below under "Review fixes"). All work is stacked; after approval merge `--no-ff` in this order:
-
-1. `feat/series-minions-gru` → 2. `feat/series-wickie` → 3. `feat/series-asterix` (tip `edb3bd4` already includes the approved Fünf Freunde outline merge) → 4. `fix/series-card-collage` → 5. `fix/drei-ausrufezeichen-backdrop` → 6. `fix/wickie-no-dates` → 7. `feat/fuenf-freunde-accent` → 8. `feat/asterix-look` (current tip)
-9. Independent, off `main`: `chore/ddf-strip-inhalt` (data-only, one line: ddf-115 loses "Inhalt: "). When merging it, drop the now-stale "Inhalt:" row in `scraper/README.md` → "Known gaps".
-10. Push after approval (deploys the 9-series Serien picker with the new looks).
+State: everything merged into `main` (`--no-ff`, TODO order + `feat/text-logos` + `chore/ddf-strip-inhalt`) and pushed 2026-12-08 → live site has all 9 series with the new looks. Merged branches are deletable (ask first); `chore/todo-handover` is superseded, never merged — deletable.
 
 Screenshots: `~/Schreibtisch/suchlauf-review/` (night shots) + `~/Schreibtisch/suchlauf-review/review1|review2/` (round-1 fixes; originals in `/tmp/opencode/review1|2/`, scratch scripts outside those). Phone checks: dev server on the stack tip, `npm run dev -- --host 0.0.0.0 --port 3000` → `http://192.168.0.188:3000`.
 
 Flags from round 1 still to confirm:
 - Backdrop glyph-fit removed the "bleed off the right edge" look for **all** series (DDF ~20% smaller, ends at the edge) — inherent to "every glyph must be visible".
-- Asterix light-mode backdrop scrim 70% (warm-grey wash; 60% more poster, 85% more subtle) + header logo on-light in official red (alternative: dark ink + red asterisk).
+- Asterix: backdrop is now the unblurred logo (no scrim, no asterisk); `public/series/asterix/backdrop.png` is unused — delete? (ask owner).
+- Hedda Hex lila accent is close to Die drei !!!'s purple.
 - Asterix group `klassiker` (proposed, unconfirmed).
 - Minions Folge 7 without Spotify/YouTube links (data gap, tracked in Known gaps).
 
